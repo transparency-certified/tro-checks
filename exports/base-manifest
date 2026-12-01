@@ -89,6 +89,8 @@ versions/trace-2026-04-19/unicode-escapes-spell-whole-characters.parse.json vers
 versions/trace-2026-04-19/utf8-encoded.parse.json versions/trace-2026-04-19/utf8-encoded.parse.json versions/trace-2026-04-19/utf8-encoded.parse.json
 versions/trace-main/tiers.json versions/trace-main/tiers.json versions/trace-main/tiers.json
 versions/trace-main/creators-person-or-organization.schema.json versions/trace-main/creators-person-or-organization.schema.json versions/trace-main/creators-person-or-organization.schema.json
+versions/trace-main/hash-algorithms-permitted.schema.json versions/trace-main/hash-algorithms-permitted.schema.json versions/trace-main/hash-algorithms-permitted.schema.json
+versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json
 versions/trace-main/performance-attribute-warrants-absolute.schema.json versions/trace-main/performance-attribute-warrants-absolute.schema.json versions/trace-main/performance-attribute-warrants-absolute.schema.json
 versions/trace-main/times-zoned.schema.json versions/trace-main/times-zoned.schema.json versions/trace-main/times-zoned.schema.json
 versions/trace-main/trov-terms-known.schema.json versions/trace-main/trov-terms-known.schema.json versions/trace-main/trov-terms-known.schema.json

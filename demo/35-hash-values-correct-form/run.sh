@@ -5,11 +5,12 @@ source "${REPRO_MNT}/demo/cells.sh"
 mkdir -p tmp
 
 report_on() {
+    local version="${2:-trace-2026-04-19}"
     cat "$1"
     echo
-    check-tro --target-tier USES-TROV-CORRECTLY --compact --candidate "$1" --report "tmp/${1%.jsonld}.md"
+    check-tro --target-tier USES-TROV-CORRECTLY --target-version "$version" --compact --candidate "$1" --report "tmp/${1%.jsonld}__to__tier-4__of__${version}.md"
     echo
-    cat "tmp/${1%.jsonld}.md"
+    cat "tmp/${1%.jsonld}__to__tier-4__of__${version}.md"
 }
 
 title "tro-checks  ·  demo 35: hash-values-correct-form (Tier 4 - USES-TROV-CORRECTLY)"
@@ -25,5 +26,11 @@ show "expectation unmet: a sha256 value is written in uppercase" \
 
 show "expectation unmet: a sha512 value has 64 digits, not 128" \
     report_on instance-sha512-too-short.jsonld
+
+show "expectation met at version trace-main: an hmac-sha256 value is lowercase hexadecimal of 64 digits" \
+    report_on instance-hmac-sha256.jsonld trace-main
+
+show "expectation unmet at version trace-main: an hmac-sha256 value has 40 digits, not 64" \
+    report_on instance-hmac-sha256-too-short.jsonld trace-main
 
 exit 0

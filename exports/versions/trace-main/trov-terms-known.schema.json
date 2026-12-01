@@ -79,6 +79,7 @@
                     "trov:hasPolicy",
                     "trov:hash",
                     "trov:hashAlgorithm",
+                    "trov:hashKeyId",
                     "trov:hashValue",
                     "trov:mimeType",
                     "trov:path",

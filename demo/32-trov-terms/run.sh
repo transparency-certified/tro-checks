@@ -45,4 +45,10 @@ show "expectation met at version trace-2026-04-19: the TRS's trov:name is a pre-
 show "expectation unmet at version trace-main: trov:name is not defined by TROV" \
     report_on instance-trs-name.jsonld trace-main
 
+show "expectation unmet at version trace-2026-04-19: trov:hashKeyId on a keyed hash is not defined by TROV" \
+    report_on instance-hash-key-id.jsonld trace-2026-04-19
+
+show "expectation met at version trace-main: trov:hashKeyId is defined by TROV" \
+    report_on instance-hash-key-id.jsonld trace-main
+
 exit 0
