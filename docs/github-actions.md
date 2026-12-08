@@ -173,8 +173,7 @@ An install or update overwrites the files it writes, including any edits made to
 | `.github/scripts/candidates-changed` | Says whether the candidates changed since the reports were last generated |
 | `.github/scripts/hash-candidate-dependencies` | Hashes the candidates' dependencies |
 | `.github/scripts/candidate-dependencies-changed` | Says whether the candidates' dependencies changed since the candidates were last generated |
-| `.github/scripts/resolve-pull-list` | Finds the commit and manifest entry of each candidate in `pull-list.json` |
-| `.github/scripts/copy-pulled-candidates` | Copies the pulled candidates into `candidates/` |
+| `.github/scripts/pull-candidates.js` | Finds the commit and manifest entry of each candidate in `pull-list.json`, checks they can be pulled, and copies them into `candidates/` |
 | `.github/versions/<version>/tiers.json` | The tiers of each TRACE version tro-checks has |
 
 Which workflows use which of these is described in the workflow catalog, [`exports/workflow-catalog.json`](../exports/workflow-catalog.json).
@@ -186,6 +185,7 @@ Which workflows use which of these is described in the workflow catalog, [`expor
 | Target | What it does |
 |---|---|
 | `make generate-candidates` | Runs `generate-candidates.sh`, then writes `candidates/last-generated.json` |
+| `make pull-candidates` | Pulls the candidates `pull-list.json` names, as *Pull candidates* does, without generating the reports; needs *Pull candidates* installed |
 | `make generate-tro-reports` | Deletes the reports on single TRO declarations (`reports/*__to__*.md`), then writes one report per target of each candidate, `reports/README.md`, `reports/integrated-report.md` and `reports/last-generated.json` |
 | `make clean-tro-reports` | Deletes the reports on single TRO declarations |
 | `make list-tro-checks-gha` | Lists the workflows tro-checks provides, and which are installed |

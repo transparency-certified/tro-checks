@@ -21,6 +21,10 @@ update-tro-checks-gha: session
 generate-candidates: session
 	$(RUN_IN_REPRO) 'bash generate-candidates.sh && record-last-generated candidates'
 
+## pull-candidates:   Pull the candidates pull-list.json names from other repositories.
+pull-candidates: session
+	$(RUN_IN_REPRO) 'node .github/scripts/pull-candidates.js pull'
+
 ## generate-tro-reports: Generate the reports on the candidates, first deleting the old ones.
 generate-tro-reports: session clean-tro-reports
 	$(RUN_IN_REPRO) 'make --no-print-directory -C ${REPRO_MNT}/.tro-checks -f report-makefile build-report'
