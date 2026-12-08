@@ -36,11 +36,7 @@ jobs:
       - name: Find the commit and manifest entry of each candidate in the pull list
         id: resolve
         run: |
-          if [ ! -f pull-list.json ]; then
-            echo "resolved-pull-list=[]" >> "$GITHUB_OUTPUT"
-            exit
-          fi
-          resolved=$(bash .github/scripts/resolve-pull-list)
+          resolved=$(node .github/scripts/pull-candidates.js resolve)
           echo "resolved-pull-list=$(jq -c . <<< "$resolved")" >> "$GITHUB_OUTPUT"
           {
             echo "pulled-rows<<END_OF_ROWS"
@@ -65,19 +61,9 @@ jobs:
         env:
           RESOLVED: ${{ steps.resolve.outputs.resolved-pull-list }}
         run: |
-          if [ ! -f pull-list.json ]; then
-            echo "Failed in $GITHUB_JOB: there is no pull-list.json." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          manifest=$(cat candidates/manifest.json 2> /dev/null || echo '{}')
-          problems=$(jq -r --argjson manifest "$manifest" '
-            (.[] | select(.commit == "") | "Could not find \(.ref // "the default branch") of \(.source)."),
-            (.[] | select(.commit != "" and .entry == null) | "\(.source) has no candidate \(.candidate)."),
-            (group_by(.name)[] | select(length > 1) | "More than one candidate would be named \(.[0].name)."),
-            (.[].name as $name | $manifest[$name] | select(. != null and .["pulled-from"] == null) |
-              "A candidate made here is already named \($name).")' <<< "$RESOLVED")
-          if [ -n "$problems" ]; then
-            { echo "Failed in $GITHUB_JOB:"; echo; sed "s/^/- /" <<< "$problems"; } | tee -a "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "$RESOLVED" > "$RUNNER_TEMP/resolved-pull-list.json"
+          if ! node .github/scripts/pull-candidates.js check "$RUNNER_TEMP/resolved-pull-list.json" 2> "$RUNNER_TEMP/problems.txt"; then
+            echo "Failed in $GITHUB_JOB: $(sed 's/^pull-candidates: //' "$RUNNER_TEMP/problems.txt")" | tee -a "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
 
@@ -94,7 +80,7 @@ jobs:
           RESOLVED: ${{ needs.check-preconditions.outputs.resolved-pull-list }}
         run: |
           printf '%s\n' "$RESOLVED" > "$RUNNER_TEMP/resolved-pull-list.json"
-          bash .github/scripts/copy-pulled-candidates "$RUNNER_TEMP/resolved-pull-list.json"
+          node .github/scripts/pull-candidates.js copy "$RUNNER_TEMP/resolved-pull-list.json"
 
       - name: Hand the candidates to generate-reports
         uses: actions/upload-artifact@v7

@@ -18,11 +18,10 @@ gha/actions/check-tro-declaration/action.yml gha/actions/check-tro-declaration/a
 gha/scripts/candidate-file gha/scripts/candidate-file gha/scripts/candidate-file
 gha/scripts/candidate-dependencies-changed gha/scripts/candidate-dependencies-changed gha/scripts/candidate-dependencies-changed
 gha/scripts/candidates-changed gha/scripts/candidates-changed gha/scripts/candidates-changed
-gha/scripts/copy-pulled-candidates gha/scripts/copy-pulled-candidates gha/scripts/copy-pulled-candidates
+gha/scripts/pull-candidates.js gha/scripts/pull-candidates.js gha/scripts/pull-candidates.js
 gha/scripts/describe-tro-checks gha/scripts/describe-tro-checks gha/scripts/describe-tro-checks
 gha/scripts/hash-candidates gha/scripts/hash-candidates gha/scripts/hash-candidates
 gha/scripts/hash-candidate-dependencies gha/scripts/hash-candidate-dependencies gha/scripts/hash-candidate-dependencies
-gha/scripts/resolve-pull-list gha/scripts/resolve-pull-list gha/scripts/resolve-pull-list
 gha/scripts/tier-title gha/scripts/tier-title gha/scripts/tier-title
 gha/scripts/version-tiers gha/scripts/version-tiers gha/scripts/version-tiers
 gha/actions/show-run-record/action.yml gha/actions/show-run-record/action.yml gha/actions/show-run-record/action.yml

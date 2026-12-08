@@ -96,7 +96,7 @@ function findReferencesIn(installedFile, topOfClone) {
     for (const match of text.matchAll(/\.\/\.github\/actions\/([\w-]+)/g)) {
         references.push(`.github/actions/${match[1]}/action.yml`)
     }
-    for (const match of text.matchAll(/(?<!\.\/)\.github\/scripts\/([\w-]+)/g)) {
+    for (const match of text.matchAll(/(?<!\.\/)\.github\/scripts\/([\w-]+(?:\.js)?)/g)) {
         references.push(`.github/scripts/${match[1]}`)
     }
     for (const match of text.matchAll(/\$\(dirname "\$0"\)\/([\w-]+|\.\.\/[\w-]+)/g)) {

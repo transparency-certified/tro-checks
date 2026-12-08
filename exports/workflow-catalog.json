@@ -48,9 +48,8 @@
         "file": "gha/workflows/pull-candidates.yml",
         "uses": [
             "gha/actions/show-run-record/action.yml",
-            "gha/scripts/copy-pulled-candidates",
             "gha/scripts/describe-tro-checks",
-            "gha/scripts/resolve-pull-list"
+            "gha/scripts/pull-candidates.js"
         ]
     }
 }
