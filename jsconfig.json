@@ -10,6 +10,7 @@
     },
     "include": [
         "exports/*.js",
-        "tests/*.js"
+        "tests/*.js",
+        "exports/gha/scripts/*.js"
     ]
 }
