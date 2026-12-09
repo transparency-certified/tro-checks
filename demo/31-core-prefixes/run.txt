@@ -94,7 +94,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `core-prefixes-pinned` | `trov` is declared and is the only prefix for a TROV namespace; `rdf`, `rdfs` and `schema` prefixes, if declared, are the standard ones | ✅ met |
 | `trov-terms-known` | Every term with the `trov:` prefix is one TROV defines | ✅ met |
 | `trov-version-known` | The TRO declares, in `trov:vocabularyVersion`, a known version of TROV | ✅ met |
-| `hash-algorithms-permitted` | Every hash names an algorithm TRACE permits: a collision-resistant digest from the SHA-2, SHA-3 or BLAKE families | ✅ met |
+| `hash-algorithms-permitted` | Every hash names an algorithm TRACE permits | ✅ met |
 | `hash-values-correct-form` | Every hash value is lowercase hexadecimal of the length its algorithm produces | ✅ met |
 | `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | ✅ met |
 | `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | ✅ met |
@@ -218,7 +218,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `core-prefixes-pinned` | `trov` is declared and is the only prefix for a TROV namespace; `rdf`, `rdfs` and `schema` prefixes, if declared, are the standard ones | ❌ not met |
 | `trov-terms-known` | Every term with the `trov:` prefix is one TROV defines | not assessed |
 | `trov-version-known` | The TRO declares, in `trov:vocabularyVersion`, a known version of TROV | not assessed |
-| `hash-algorithms-permitted` | Every hash names an algorithm TRACE permits: a collision-resistant digest from the SHA-2, SHA-3 or BLAKE families | not assessed |
+| `hash-algorithms-permitted` | Every hash names an algorithm TRACE permits | not assessed |
 | `hash-values-correct-form` | Every hash value is lowercase hexadecimal of the length its algorithm produces | not assessed |
 | `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | not assessed |
 | `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | not assessed |
@@ -349,7 +349,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `core-prefixes-pinned` | `trov` is declared and is the only prefix for a TROV namespace; `rdf`, `rdfs` and `schema` prefixes, if declared, are the standard ones | ❌ not met |
 | `trov-terms-known` | Every term with the `trov:` prefix is one TROV defines | not assessed |
 | `trov-version-known` | The TRO declares, in `trov:vocabularyVersion`, a known version of TROV | not assessed |
-| `hash-algorithms-permitted` | Every hash names an algorithm TRACE permits: a collision-resistant digest from the SHA-2, SHA-3 or BLAKE families | not assessed |
+| `hash-algorithms-permitted` | Every hash names an algorithm TRACE permits | not assessed |
 | `hash-values-correct-form` | Every hash value is lowercase hexadecimal of the length its algorithm produces | not assessed |
 | `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | not assessed |
 | `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | not assessed |
@@ -474,7 +474,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `core-prefixes-pinned` | `trov` is declared and is the only prefix for a TROV namespace; `rdf`, `rdfs` and `schema` prefixes, if declared, are the standard ones | ❌ not met |
 | `trov-terms-known` | Every term with the `trov:` prefix is one TROV defines | not assessed |
 | `trov-version-known` | The TRO declares, in `trov:vocabularyVersion`, a known version of TROV | not assessed |
-| `hash-algorithms-permitted` | Every hash names an algorithm TRACE permits: a collision-resistant digest from the SHA-2, SHA-3 or BLAKE families | not assessed |
+| `hash-algorithms-permitted` | Every hash names an algorithm TRACE permits | not assessed |
 | `hash-values-correct-form` | Every hash value is lowercase hexadecimal of the length its algorithm produces | not assessed |
 | `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | not assessed |
 | `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | not assessed |
@@ -606,7 +606,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `core-prefixes-pinned` | `trov` is declared and is the only prefix for a TROV namespace; `rdf`, `rdfs` and `schema` prefixes, if declared, are the standard ones | ❌ not met |
 | `trov-terms-known` | Every term with the `trov:` prefix is one TROV defines | not assessed |
 | `trov-version-known` | The TRO declares, in `trov:vocabularyVersion`, a known version of TROV | not assessed |
-| `hash-algorithms-permitted` | Every hash names an algorithm TRACE permits: a collision-resistant digest from the SHA-2, SHA-3 or BLAKE families | not assessed |
+| `hash-algorithms-permitted` | Every hash names an algorithm TRACE permits | not assessed |
 | `hash-values-correct-form` | Every hash value is lowercase hexadecimal of the length its algorithm produces | not assessed |
 | `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | not assessed |
 | `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | not assessed |
