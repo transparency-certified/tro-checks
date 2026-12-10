@@ -92,5 +92,8 @@ versions/trace-main/hash-algorithms-permitted.schema.json versions/trace-main/ha
 versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json
 versions/trace-main/performance-attribute-warrants-absolute.schema.json versions/trace-main/performance-attribute-warrants-absolute.schema.json versions/trace-main/performance-attribute-warrants-absolute.schema.json
 versions/trace-main/times-zoned.schema.json versions/trace-main/times-zoned.schema.json versions/trace-main/times-zoned.schema.json
+versions/trace-main/trov-capabilities-predefined.schema.json versions/trace-main/trov-capabilities-predefined.schema.json versions/trace-main/trov-capabilities-predefined.schema.json
+versions/trace-main/trov-performance-attributes-predefined.schema.json versions/trace-main/trov-performance-attributes-predefined.schema.json versions/trace-main/trov-performance-attributes-predefined.schema.json
 versions/trace-main/trov-terms-known.schema.json versions/trace-main/trov-terms-known.schema.json versions/trace-main/trov-terms-known.schema.json
+versions/trace-main/trov-tro-attributes-predefined.schema.json versions/trace-main/trov-tro-attributes-predefined.schema.json versions/trace-main/trov-tro-attributes-predefined.schema.json
 versions/trace-main/trs-id-absolute.schema.json versions/trace-main/trs-id-absolute.schema.json versions/trace-main/trs-id-absolute.schema.json
