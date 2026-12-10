@@ -72,37 +72,28 @@
                         },
                         "then": {
                             "items": {
-                                "if": {
-                                    "type": "string",
-                                    "pattern": "^trov:"
-                                },
-                                "then": {
-                                    "enum": [
-                                        "trov:InternetIsolation",
-                                        "trov:InternetAccessRecording"
-                                    ],
-                                    "errorMessage": {
-                                        "enum": "a performance attribute's trov: type is one TROV predefines"
-                                    }
-                                }
+                                "$ref": "#/$defs/attributeType"
                             }
                         },
                         "else": {
-                            "if": {
-                                "type": "string",
-                                "pattern": "^trov:"
-                            },
-                            "then": {
-                                "enum": [
-                                    "trov:InternetIsolation",
-                                    "trov:InternetAccessRecording"
-                                ],
-                                "errorMessage": {
-                                    "enum": "a performance attribute's trov: type is one TROV predefines"
-                                }
-                            }
+                            "$ref": "#/$defs/attributeType"
                         }
                     }
+                }
+            }
+        },
+        "attributeType": {
+            "if": {
+                "type": "string",
+                "pattern": "^trov:"
+            },
+            "then": {
+                "enum": [
+                    "trov:InternetIsolation",
+                    "trov:InternetAccessRecording"
+                ],
+                "errorMessage": {
+                    "enum": "a performance attribute's trov: type is one TROV predefines"
                 }
             }
         }

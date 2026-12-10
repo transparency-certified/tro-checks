@@ -76,26 +76,26 @@
                         },
                         "then": {
                             "contains": {
-                                "enum": [
-                                    "schema:Person",
-                                    "schema:Organization"
-                                ]
+                                "$ref": "#/$defs/creatorType"
                             },
                             "errorMessage": {
                                 "contains": "a schema:creator node is typed schema:Person or schema:Organization"
                             }
                         },
                         "else": {
-                            "enum": [
-                                "schema:Person",
-                                "schema:Organization"
-                            ],
-                            "errorMessage": {
-                                "enum": "a schema:creator node is typed schema:Person or schema:Organization"
-                            }
+                            "$ref": "#/$defs/creatorType"
                         }
                     }
                 }
+            }
+        },
+        "creatorType": {
+            "enum": [
+                "schema:Person",
+                "schema:Organization"
+            ],
+            "errorMessage": {
+                "enum": "a schema:creator node is typed schema:Person or schema:Organization"
             }
         }
     }
