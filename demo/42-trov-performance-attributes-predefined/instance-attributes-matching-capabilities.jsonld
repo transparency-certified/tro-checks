@@ -1,0 +1,106 @@
+{
+    "@context": {
+        "trov": "https://w3id.org/trace/trov/0.1#"
+    },
+    "@graph": [
+        {
+            "@id": "tro",
+            "@type": "trov:TransparentResearchObject",
+            "trov:vocabularyVersion": "0.1",
+            "trov:wasAssembledBy": {
+                "@id": "https://trs.example.org/demo/",
+                "@type": "trov:TrustedResearchSystem",
+                "trov:hasCapability": [
+                    {
+                        "@id": "https://trs.example.org/demo/capability/0",
+                        "@type": "trov:CanPreventAuthorIntervention"
+                    },
+                    {
+                        "@id": "https://trs.example.org/demo/capability/1",
+                        "@type": "trov:CanProvideInternetIsolation"
+                    },
+                    {
+                        "@id": "https://trs.example.org/demo/capability/2",
+                        "@type": "trov:CanRecordInternetAccess"
+                    },
+                    {
+                        "@id": "https://trs.example.org/demo/capability/3",
+                        "@type": "trov:CanIsolateEnvironment"
+                    },
+                    {
+                        "@id": "https://trs.example.org/demo/capability/4",
+                        "@type": "trov:CanEnforceCapabilitiesTechnically"
+                    },
+                    {
+                        "@id": "https://trs.example.org/demo/capability/5",
+                        "@type": "trov:CanRequireInputDataLocalBeforeRun"
+                    },
+                    {
+                        "@id": "https://trs.example.org/demo/capability/6",
+                        "@type": "trov:CanRecordSoftwareEnvironment"
+                    }
+                ]
+            },
+            "trov:hasPerformance": [
+                {
+                    "@id": "trp/0",
+                    "@type": "trov:TrustedResearchPerformance",
+                    "trov:wasConductedBy": {
+                        "@id": "https://trs.example.org/demo/"
+                    },
+                    "trov:hasPerformanceAttribute": [
+                        {
+                            "@id": "trp/0/attribute/0",
+                            "@type": "trov:NonInteractiveExecution",
+                            "trov:warrantedBy": {
+                                "@id": "https://trs.example.org/demo/capability/0"
+                            }
+                        },
+                        {
+                            "@id": "trp/0/attribute/1",
+                            "@type": "trov:InternetIsolation",
+                            "trov:warrantedBy": {
+                                "@id": "https://trs.example.org/demo/capability/1"
+                            }
+                        },
+                        {
+                            "@id": "trp/0/attribute/2",
+                            "@type": "trov:InternetAccessRecording",
+                            "trov:warrantedBy": {
+                                "@id": "https://trs.example.org/demo/capability/2"
+                            }
+                        },
+                        {
+                            "@id": "trp/0/attribute/3",
+                            "@type": "trov:EnvironmentIsolation",
+                            "trov:warrantedBy": {
+                                "@id": "https://trs.example.org/demo/capability/3"
+                            }
+                        },
+                        {
+                            "@id": "trp/0/attribute/4",
+                            "@type": "trov:CapabilitiesTechnicallyEnforced",
+                            "trov:warrantedBy": {
+                                "@id": "https://trs.example.org/demo/capability/4"
+                            }
+                        },
+                        {
+                            "@id": "trp/0/attribute/5",
+                            "@type": "trov:RequiredInputDataLocalBeforeRun",
+                            "trov:warrantedBy": {
+                                "@id": "https://trs.example.org/demo/capability/5"
+                            }
+                        },
+                        {
+                            "@id": "trp/0/attribute/6",
+                            "@type": "trov:SoftwareEnvironmentRecorded",
+                            "trov:warrantedBy": {
+                                "@id": "https://trs.example.org/demo/capability/6"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
