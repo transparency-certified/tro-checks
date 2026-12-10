@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/trov-performance-attributes-predefined.schema.json",
     "title": "TROV performance attributes predefined",
-    "description": "Every trov: type on a value of trov:hasPerformanceAttribute is a performance attribute TROV predefines: trov:InternetIsolation or trov:InternetAccessRecording. A type in any other namespace is a custom attribute and is not judged here.",
+    "description": "Every trov: type on a value of trov:hasPerformanceAttribute is a performance attribute TROV predefines, such as trov:InternetIsolation or trov:NonInteractiveExecution. A type in any other namespace is a custom attribute and is not judged here.",
     "summary": "A performance attribute's `trov:` type is one TROV predefines",
     "requires": [
         "core-prefixes-pinned"
@@ -90,7 +90,12 @@
             "then": {
                 "enum": [
                     "trov:InternetIsolation",
-                    "trov:InternetAccessRecording"
+                    "trov:InternetAccessRecording",
+                    "trov:NonInteractiveExecution",
+                    "trov:EnvironmentIsolation",
+                    "trov:CapabilitiesTechnicallyEnforced",
+                    "trov:RequiredInputDataLocalBeforeRun",
+                    "trov:SoftwareEnvironmentRecorded"
                 ],
                 "errorMessage": {
                     "enum": "a performance attribute's trov: type is one TROV predefines"

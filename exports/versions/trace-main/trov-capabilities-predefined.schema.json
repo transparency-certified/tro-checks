@@ -96,15 +96,11 @@
                     "trov:CanExcludeInputs",
                     "trov:CanExcludeOutputs",
                     "trov:CanEnsureInputDataIncludedInTROPackage",
-                    "trov:CanRequireInputDataExistsBeforeRun",
                     "trov:CanRequireInputDataLocalBeforeRun",
                     "trov:CanEnsureInputDataPersistsAfterRun",
                     "trov:CanEnsureOutputDataIncludedInTROPackage",
                     "trov:CanEnsureCodeIncludedInTROPackage",
                     "trov:CanRecordSoftwareEnvironment",
-                    "trov:CanDetectInternetAccess",
-                    "trov:CanEnforceInternetIsolation",
-                    "trov:CanPreventUserInteractionDuringRun",
                     "trov:CanEnforceCapabilitiesTechnically"
                 ],
                 "errorMessage": {
