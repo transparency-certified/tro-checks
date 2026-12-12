@@ -89,6 +89,7 @@
             "trov-objects-identified",
             "tro-assembled-by-trs",
             "performance-attribute-warrants-absolute",
+            "tro-composition-present",
             "tro-composition-single",
             "composition-has-fingerprint",
             "composition-identifies-artifacts",
