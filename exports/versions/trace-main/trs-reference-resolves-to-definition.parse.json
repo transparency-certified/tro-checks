@@ -1,0 +1,6 @@
+{
+    "title": "TRS reference resolves to definition",
+    "description": "Where the TRO refers to its TRS by @id alone, in trov:wasAssembledBy, that @id is the @id of the TRS at the top of the @graph.",
+    "summary": "A TRO that refers to its TRS by `@id` names the TRS the document defines",
+    "requires": ["trs-defined"]
+}

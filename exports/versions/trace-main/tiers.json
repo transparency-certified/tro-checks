@@ -92,6 +92,7 @@
             "trov-objects-identified",
             "element-identified-and-typed",
             "tro-assembled-by-trs",
+            "trs-reference-resolves-to-definition",
             "performance-attribute-warrants-absolute",
             "tro-composition-present",
             "tro-composition-single",

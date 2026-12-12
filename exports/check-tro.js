@@ -690,6 +690,27 @@ const PARSE_CHECKS = {
         }
         return diagnostics
     },
+    'trs-reference-resolves-to-definition': (candidate) => {
+        const graph = parsedCandidate(candidate)['@graph']
+        if (!Array.isArray(graph)) return []
+        /** @param {*} node @param {string} type */
+        const isTyped = (node, type) => node !== null && typeof node === 'object' && typesOf(node).includes(type)
+        const trsIds = graph.filter((node) => isTyped(node, 'trov:TrustedResearchSystem')).map((node) => node['@id'])
+        /** @type {Diagnostic[]} */ const diagnostics = []
+        graph.forEach((node, index) => {
+            if (!isTyped(node, 'trov:TransparentResearchObject')) return
+            const reference = node['trov:wasAssembledBy']
+            if (reference === null || typeof reference !== 'object' || '@type' in reference) return
+            if (!trsIds.includes(reference['@id'])) {
+                diagnostics.push({
+                    site: ['@graph', index, 'trov:wasAssembledBy', '@id'], keyword: 'unresolvedReference', clause: [],
+                    found: reference['@id'],
+                    message: 'a TRO that refers to its TRS by @id names the TRS the document defines',
+                })
+            }
+        })
+        return diagnostics
+    },
 }
 
 /** A number as parsed, with the text it was written as. */
