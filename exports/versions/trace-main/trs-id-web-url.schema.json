@@ -2,8 +2,8 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/trs-id-web-url.schema.json",
     "title": "TRS id web URL",
-    "description": "The @id of the TRS the document defines is an absolute IRI, or a compact IRI whose prefix is not trov, so that it is the same wherever the TRS is defined.",
-    "summary": "The TRS is identified by an absolute IRI, or a compact IRI outside the `trov` namespace",
+    "description": "The @id of the TRS the document defines is an https or http URL, written out in full rather than as a compact IRI, so that it is the same wherever the TRS is defined and can lead to a description of the system.",
+    "summary": "The TRS is identified by an `https` or `http` URL",
     "requires": [
         "trs-defined"
     ],
@@ -90,9 +90,9 @@
                         "type": "string"
                     },
                     "then": {
-                        "pattern": "^(?!trov:)(?!_:)[A-Za-z][A-Za-z0-9+.-]*:",
+                        "pattern": "^https?://[^/?#\\s]+",
                         "errorMessage": {
-                            "pattern": "a TRS is identified by an absolute IRI, or by a compact IRI outside the trov namespace"
+                            "pattern": "a TRS is identified by an https or http URL"
                         }
                     }
                 }
