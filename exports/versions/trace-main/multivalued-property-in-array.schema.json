@@ -2,138 +2,28 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/multivalued-property-in-array.schema.json",
     "title": "Multivalued property in array",
-    "description": "A property that holds a list, as the field tables of the TRO Declaration Format give it, is written as an array even when the list has one member: trov:hasPerformance, trov:hasAttribute, trov:hasCapability, trov:customTerm, trov:hasArtifactLocation and trov:hasPerformanceAttribute.",
-    "summary": "A property that holds a list is written as an array, even with one member",
-    "requires": [
-        "core-prefixes-pinned"
-    ],
+    "description": "A property that can hold several values, as the field tables of the TRO Declaration Format give it, is written as an array even when it holds one: trov:hasPerformance, trov:hasAttribute, trov:hasCapability, trov:customTerm, trov:hasArtifactLocation and trov:hasPerformanceAttribute.",
+    "summary": "A property that can hold several values is written as an array, even when it holds one",
+    "requires": ["core-prefixes-pinned"],
     "type": "object",
-    "properties": {
-        "@graph": {
-            "$ref": "#/$defs/sweep"
-        }
-    },
+    "properties": { "@graph": { "$ref": "#/$defs/sweep" } },
     "$defs": {
         "sweep": {
-            "allOf": [
-                {
-                    "if": {
-                        "type": "object"
-                    },
-                    "then": {
-                        "properties": {
-                            "trov:hasPerformance": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/$defs/value-trov-hasPerformance"
-                                    },
-                                    {
-                                        "$ref": "#/$defs/sweep"
-                                    }
-                                ]
-                            },
-                            "trov:hasAttribute": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/$defs/value-trov-hasAttribute"
-                                    },
-                                    {
-                                        "$ref": "#/$defs/sweep"
-                                    }
-                                ]
-                            },
-                            "trov:hasCapability": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/$defs/value-trov-hasCapability"
-                                    },
-                                    {
-                                        "$ref": "#/$defs/sweep"
-                                    }
-                                ]
-                            },
-                            "trov:customTerm": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/$defs/value-trov-customTerm"
-                                    },
-                                    {
-                                        "$ref": "#/$defs/sweep"
-                                    }
-                                ]
-                            },
-                            "trov:hasArtifactLocation": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/$defs/value-trov-hasArtifactLocation"
-                                    },
-                                    {
-                                        "$ref": "#/$defs/sweep"
-                                    }
-                                ]
-                            },
-                            "trov:hasPerformanceAttribute": {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/$defs/value-trov-hasPerformanceAttribute"
-                                    },
-                                    {
-                                        "$ref": "#/$defs/sweep"
-                                    }
-                                ]
-                            }
-                        },
-                        "additionalProperties": {
-                            "$ref": "#/$defs/sweep"
-                        }
-                    }
-                },
-                {
-                    "if": {
-                        "type": "array"
-                    },
-                    "then": {
-                        "items": {
-                            "$ref": "#/$defs/sweep"
-                        }
-                    }
-                }
-            ]
+            "properties": {
+                "trov:hasPerformance": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasAttribute": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasCapability": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:customTerm": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasArtifactLocation": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasPerformanceAttribute": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] }
+            },
+            "additionalProperties": { "$ref": "#/$defs/sweep" },
+            "items": { "$ref": "#/$defs/sweep" }
         },
-        "value-trov-hasPerformance": {
+        "listed": {
             "type": "array",
             "errorMessage": {
-                "type": "trov:hasPerformance is an array, even with one member"
-            }
-        },
-        "value-trov-hasAttribute": {
-            "type": "array",
-            "errorMessage": {
-                "type": "trov:hasAttribute is an array, even with one member"
-            }
-        },
-        "value-trov-hasCapability": {
-            "type": "array",
-            "errorMessage": {
-                "type": "trov:hasCapability is an array, even with one member"
-            }
-        },
-        "value-trov-customTerm": {
-            "type": "array",
-            "errorMessage": {
-                "type": "trov:customTerm is an array, even with one member"
-            }
-        },
-        "value-trov-hasArtifactLocation": {
-            "type": "array",
-            "errorMessage": {
-                "type": "trov:hasArtifactLocation is an array, even with one member"
-            }
-        },
-        "value-trov-hasPerformanceAttribute": {
-            "type": "array",
-            "errorMessage": {
-                "type": "trov:hasPerformanceAttribute is an array, even with one member"
+                "type": "a property that can hold several values is written as an array, even when it holds one"
             }
         }
     }

@@ -4,75 +4,21 @@
     "title": "Artifact location has path and artifact",
     "description": "An artifact location, a member of an arrangement's trov:hasArtifactLocation, has trov:path and trov:artifact.",
     "summary": "An artifact location has a `trov:path` and a `trov:artifact`",
-    "requires": [
-        "core-prefixes-pinned"
-    ],
+    "requires": ["core-prefixes-pinned"],
     "type": "object",
-    "properties": {
-        "@graph": {
-            "$ref": "#/$defs/sweep"
-        }
-    },
+    "properties": { "@graph": { "$ref": "#/$defs/sweep" } },
     "$defs": {
         "sweep": {
-            "allOf": [
-                {
-                    "if": {
-                        "type": "object"
-                    },
-                    "then": {
-                        "properties": {
-                            "trov:hasArtifactLocation": {
-                                "allOf": [
-                                    {
-                                        "if": {
-                                            "type": "array"
-                                        },
-                                        "then": {
-                                            "items": {
-                                                "$ref": "#/$defs/value-trov-hasArtifactLocation"
-                                            }
-                                        },
-                                        "else": {
-                                            "$ref": "#/$defs/value-trov-hasArtifactLocation"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/$defs/sweep"
-                                    }
-                                ]
-                            }
-                        },
-                        "additionalProperties": {
-                            "$ref": "#/$defs/sweep"
-                        }
-                    }
-                },
-                {
-                    "if": {
-                        "type": "array"
-                    },
-                    "then": {
-                        "items": {
-                            "$ref": "#/$defs/sweep"
-                        }
-                    }
-                }
-            ]
-        },
-        "value-trov-hasArtifactLocation": {
-            "if": {
-                "type": "object"
+            "properties": {
+                "trov:hasArtifactLocation": { "allOf": [{ "$ref": "#/$defs/artifact-location" }, { "$ref": "#/$defs/sweep" }] }
             },
-            "then": {
-                "required": [
-                    "trov:path",
-                    "trov:artifact"
-                ],
-                "errorMessage": {
-                    "required": "an artifact location has trov:path and trov:artifact"
-                }
-            }
+            "additionalProperties": { "$ref": "#/$defs/sweep" },
+            "items": { "$ref": "#/$defs/sweep" }
+        },
+        "artifact-location": {
+            "required": ["trov:path", "trov:artifact"],
+            "errorMessage": { "required": "an artifact location has a trov:path and a trov:artifact" },
+            "items": { "$ref": "#/$defs/artifact-location" }
         }
     }
 }
