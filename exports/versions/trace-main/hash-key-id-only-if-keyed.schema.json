@@ -1,0 +1,29 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/main/hash-key-id-only-if-keyed.schema.json",
+    "title": "Hash key id only if keyed",
+    "description": "A hash with a trov:hashKeyId has a keyed algorithm as the value of its trov:hashAlgorithm.",
+    "summary": "A hash has a `trov:hashKeyId` only if its algorithm is keyed",
+    "requires": ["hash-algorithms-permitted"],
+    "type": "object",
+    "properties": { "@graph": { "$ref": "#/$defs/sweep" } },
+    "$defs": {
+        "sweep": {
+            "properties": { "trov:hash": { "allOf": [{ "$ref": "#/$defs/hash" }, { "$ref": "#/$defs/sweep" }] } },
+            "additionalProperties": { "$ref": "#/$defs/sweep" },
+            "items": { "$ref": "#/$defs/sweep" }
+        },
+        "hash": {
+            "if": { "type": "object", "required": ["trov:hashKeyId"] },
+            "then": {
+                "properties": {
+                    "trov:hashAlgorithm": {
+                        "enum": ["hmac-sha256"],
+                        "errorMessage": { "enum": "a hash with a trov:hashKeyId has a keyed algorithm as the value of its trov:hashAlgorithm" }
+                    }
+                }
+            },
+            "items": { "$ref": "#/$defs/hash" }
+        }
+    }
+}

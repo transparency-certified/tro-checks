@@ -96,6 +96,7 @@ versions/trace-main/creators-person-or-organization.schema.json versions/trace-m
 versions/trace-main/custom-term-entry-has-superclass.schema.json versions/trace-main/custom-term-entry-has-superclass.schema.json versions/trace-main/custom-term-entry-has-superclass.schema.json
 versions/trace-main/element-identified-and-typed.schema.json versions/trace-main/element-identified-and-typed.schema.json versions/trace-main/element-identified-and-typed.schema.json
 versions/trace-main/hash-algorithms-permitted.schema.json versions/trace-main/hash-algorithms-permitted.schema.json versions/trace-main/hash-algorithms-permitted.schema.json
+versions/trace-main/hash-key-id-only-if-keyed.schema.json versions/trace-main/hash-key-id-only-if-keyed.schema.json versions/trace-main/hash-key-id-only-if-keyed.schema.json
 versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json
 versions/trace-main/member-name-expands-to-iri.parse.json versions/trace-main/member-name-expands-to-iri.parse.json versions/trace-main/member-name-expands-to-iri.parse.json
 versions/trace-main/member-prefix-defined.parse.json versions/trace-main/member-prefix-defined.parse.json versions/trace-main/member-prefix-defined.parse.json
