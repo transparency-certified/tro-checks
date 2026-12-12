@@ -233,10 +233,18 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: base-simple-url
 Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It carries no user name or password, no . or .. segments, and no ? or #.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https:///tro/2f8a1c94/"` | `/@context/@base` | an @base names a host |
-| `"https:///tro/2f8a1c94/"` | `/@context/@base` | a segment of an @base path holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+Expectation unmet in 2 places:
+|  |  |
+| --- | --- |
+| **Rule** | an @base names a host |
+| **Problem** | the `@base` of `@context` was expected to match pattern `^[^:/?#]+://([^/?#@]*@)?[^/?#@:]` |
+| **Found** | `"https:///tro/2f8a1c94/"` |
+| **Where** | `/@context/@base` |
+|  |  |
+| **Rule** | a segment of an @base path holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+| **Problem** | the `@base` of `@context` was expected to match pattern `^[^:/?#]+://[^/?#]+(/[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?)*/$` |
+| **Found** | `"https:///tro/2f8a1c94/"` |
+| **Where** | `/@context/@base` |
 
 ----- [3] expectation unmet: the @base carries a user name and password ------
 
@@ -354,9 +362,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: base-simple-url
 Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It carries no user name or password, no . or .. segments, and no ? or #.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://producer:secret@example.org/tro/2f8a1c94/"` | `/@context/@base` | an @base carries no user name or password |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | an @base carries no user name or password |
+| **Problem** | the `@base` of `@context` has a form the rule rules out |
+| **Found** | `"https://producer:secret@example.org/tro/2f8a1c94/"` |
+| **Where** | `/@context/@base` |
 
 ----- [4] expectation unmet: the @base has a .. segment ----------------------
 
@@ -474,10 +486,18 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: base-simple-url
 Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It carries no user name or password, no . or .. segments, and no ? or #.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://example.org/tro/../2f8a1c94/"` | `/@context/@base` | an @base has no . or .. segments |
-| `"https://example.org/tro/../2f8a1c94/"` | `/@context/@base` | a segment of an @base path holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+Expectation unmet in 2 places:
+|  |  |
+| --- | --- |
+| **Rule** | an @base has no . or .. segments |
+| **Problem** | the `@base` of `@context` has a form the rule rules out |
+| **Found** | `"https://example.org/tro/../2f8a1c94/"` |
+| **Where** | `/@context/@base` |
+|  |  |
+| **Rule** | a segment of an @base path holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+| **Problem** | the `@base` of `@context` was expected to match pattern `^[^:/?#]+://[^/?#]+(/[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?)*/$` |
+| **Found** | `"https://example.org/tro/../2f8a1c94/"` |
+| **Where** | `/@context/@base` |
 
 ----- [5] expectation unmet: the @base has a query ---------------------------
 
@@ -595,10 +615,18 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: base-simple-url
 Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It carries no user name or password, no . or .. segments, and no ? or #.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://example.org/tro/?id=2f8a1c94/"` | `/@context/@base` | an @base contains no ? or # |
-| `"https://example.org/tro/?id=2f8a1c94/"` | `/@context/@base` | a segment of an @base path holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+Expectation unmet in 2 places:
+|  |  |
+| --- | --- |
+| **Rule** | an @base contains no ? or # |
+| **Problem** | the `@base` of `@context` has a form the rule rules out |
+| **Found** | `"https://example.org/tro/?id=2f8a1c94/"` |
+| **Where** | `/@context/@base` |
+|  |  |
+| **Rule** | a segment of an @base path holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+| **Problem** | the `@base` of `@context` was expected to match pattern `^[^:/?#]+://[^/?#]+(/[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?)*/$` |
+| **Found** | `"https://example.org/tro/?id=2f8a1c94/"` |
+| **Where** | `/@context/@base` |
 
 ----- [6] expectation unmet: the @base does not end in / ---------------------
 
@@ -716,10 +744,18 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: base-simple-url
 Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It carries no user name or password, no . or .. segments, and no ? or #.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://example.org/tro/2f8a1c94"` | `/@context/@base` | an @base ends in / |
-| `"https://example.org/tro/2f8a1c94"` | `/@context/@base` | a segment of an @base path holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+Expectation unmet in 2 places:
+|  |  |
+| --- | --- |
+| **Rule** | an @base ends in / |
+| **Problem** | the `@base` of `@context` was expected to match pattern `/$` |
+| **Found** | `"https://example.org/tro/2f8a1c94"` |
+| **Where** | `/@context/@base` |
+|  |  |
+| **Rule** | a segment of an @base path holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+| **Problem** | the `@base` of `@context` was expected to match pattern `^[^:/?#]+://[^/?#]+(/[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?)*/$` |
+| **Found** | `"https://example.org/tro/2f8a1c94"` |
+| **Where** | `/@context/@base` |
 
 ----- [7] expectation unmet: the @base contains a space and a malformed percent escape -----
 
@@ -837,7 +873,15 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: base-simple-url
 Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It carries no user name or password, no . or .. segments, and no ? or #.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://example.org/my tro/%zz/"` | `/@context/@base` | an @base contains only characters allowed in a URL |
-| `"https://example.org/my tro/%zz/"` | `/@context/@base` | a segment of an @base path holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+Expectation unmet in 2 places:
+|  |  |
+| --- | --- |
+| **Rule** | an @base contains only characters allowed in a URL |
+| **Problem** | the `@base` of `@context` was expected to match pattern `^([A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=-]\|%[0-9A-Fa-f]{2})*$` |
+| **Found** | `"https://example.org/my tro/%zz/"` |
+| **Where** | `/@context/@base` |
+|  |  |
+| **Rule** | a segment of an @base path holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+| **Problem** | the `@base` of `@context` was expected to match pattern `^[^:/?#]+://[^/?#]+(/[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?)*/$` |
+| **Found** | `"https://example.org/my tro/%zz/"` |
+| **Where** | `/@context/@base` |

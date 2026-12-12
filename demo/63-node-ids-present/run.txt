@@ -273,7 +273,15 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: node-ids-present
 Detailed expectation: Every node object carries an explicit @id.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"trov:hashAlgorithm":"sha256","trov:hashValue":"208fadf260c2cb9b1c747f03326626e66ddbb3cc6eee10b6e111ff0b803686fe"}` | `/@graph/0/trov:hasComposition/trov:hasArtifact/0/trov:hash` | a node object carries an @id |
-| `{"trov:hashAlgorithm":"sha256","trov:hashValue":"44863b03e9909b7100e05b02526909a346fd7455183f6619e0fe6198c89981e0"}` | `/@graph/0/trov:hasComposition/trov:hasFingerprint/trov:hash` | a node object carries an @id |
+Expectation unmet in 2 places:
+|  |  |
+| --- | --- |
+| **Rule** | a node object carries an @id |
+| **Problem** | `trov:hash` is missing the required member `@id` |
+| **Found** | `{"trov:hashAlgorithm":"sha256","trov:hashValue":"208fadf260c2cb9b1c747f03326626e66ddbb3cc6eee10b6e111ff0b803686fe"}` |
+| **Where** | `/@graph/0/trov:hasComposition/trov:hasArtifact/0/trov:hash` |
+|  |  |
+| **Rule** | a node object carries an @id |
+| **Problem** | `trov:hash` is missing the required member `@id` |
+| **Found** | `{"trov:hashAlgorithm":"sha256","trov:hashValue":"44863b03e9909b7100e05b02526909a346fd7455183f6619e0fe6198c89981e0"}` |
+| **Where** | `/@graph/0/trov:hasComposition/trov:hasFingerprint/trov:hash` |

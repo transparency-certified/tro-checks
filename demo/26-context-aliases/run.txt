@@ -247,6 +247,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-aliases-absent
 Detailed expectation: No object the @context gives for a property has an @id, so no name in the file stands in for a property of another name. A declaration's property names are therefore spelled the same in the JSON as in the vocabulary, and a reader of the plain JSON and a reader of the RDF see the same keys.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@id":"https://example.org/terms#createdAt"}` | `/@context/created` | the @context defines no alias for a property name |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the @context defines no alias for a property name |
+| **Problem** | `created` has a form the rule rules out |
+| **Found** | `{"@id":"https://example.org/terms#createdAt"}` |
+| **Where** | `/@context/created` |

@@ -575,10 +575,18 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: trs-defined
 Detailed expectation: The document defines a TRS: a node typed trov:TrustedResearchSystem, carrying an @id, that is a top-level member of the @graph or the object of trov:wasAssembledBy on one. A node so typed anywhere else is refused.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `[{"@id":"tro","@type":"trov:TransparentResearchObject","trov:vocabularyVersion":"0.1","trov:wasAssembledBy":{"@id":"https://trs.example.org/demo/"},"trov:hasPerformance":[{"@id":"trp/0","@type":"trov:TrustedResearchPerformance","trov:wasConductedBy":{"@id":"https://trs.example.org/demo/","@type":"trov:TrustedResearchSystem","trov:hasCapability":[{"@id":"https://trs.example.org/demo/capability/0","@type":"trov:CanProvideInternetIsolation"}]},"trov:hasPerformanceAttribute":[{"@id":"trp/0/attribute/0","@type":"trov:InternetIsolation","trov:warrantedBy":{"@id":"https://trs.example.org/demo/capability/0"}}]}]}]` | `/@graph` | the document defines a TRS: a node typed trov:TrustedResearchSystem, carrying an @id, at the top of the @graph or as the object of trov:wasAssembledBy |
-| `{"@id":"https://trs.example.org/demo/","@type":"trov:TrustedResearchSystem","trov:hasCapability":[{"@id":"https://trs.example.org/demo/capability/0","@type":"trov:CanProvideInternetIsolation"}]}` | `/@graph/0/trov:hasPerformance/0/trov:wasConductedBy` | a TRS is defined only at the top of the @graph or as the object of trov:wasAssembledBy |
+Expectation unmet in 2 places:
+|  |  |
+| --- | --- |
+| **Rule** | the document defines a TRS: a node typed trov:TrustedResearchSystem, carrying an @id, at the top of the @graph or as the object of trov:wasAssembledBy |
+| **Problem** | the `@graph` has no member of the required form |
+| **Found** | `[{"@id":"tro","@type":"trov:TransparentResearchObject","trov:vocabularyVersion":"0.1","trov:wasAssembledBy":{"@id":"https://trs.example.org/demo/"},"trov:hasPerformance":[{"@id":"trp/0","@type":"trov:TrustedResearchPerformance","trov:wasConductedBy":{"@id":"https://trs.example.org/demo/","@type":"trov:TrustedResearchSystem","trov:hasCapability":[{"@id":"https://trs.example.org/demo/capability/0","@type":"trov:CanProvideInternetIsolation"}]},"trov:hasPerformanceAttribute":[{"@id":"trp/0/attribute/0","@type":"trov:InternetIsolation","trov:warrantedBy":{"@id":"https://trs.example.org/demo/capability/0"}}]}]}]` |
+| **Where** | `/@graph` |
+|  |  |
+| **Rule** | a TRS is defined only at the top of the @graph or as the object of trov:wasAssembledBy |
+| **Problem** | `trov:wasConductedBy` has a form the rule rules out |
+| **Found** | `{"@id":"https://trs.example.org/demo/","@type":"trov:TrustedResearchSystem","trov:hasCapability":[{"@id":"https://trs.example.org/demo/capability/0","@type":"trov:CanProvideInternetIsolation"}]}` |
+| **Where** | `/@graph/0/trov:hasPerformance/0/trov:wasConductedBy` |
 
 ----- [5] expectation unmet: the TRO refers to its TRS and nothing defines it -----
 
@@ -723,6 +731,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: trs-defined
 Detailed expectation: The document defines a TRS: a node typed trov:TrustedResearchSystem, carrying an @id, that is a top-level member of the @graph or the object of trov:wasAssembledBy on one. A node so typed anywhere else is refused.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `[{"@id":"tro","@type":"trov:TransparentResearchObject","trov:vocabularyVersion":"0.1","trov:wasAssembledBy":{"@id":"https://trs.example.org/demo/"},"trov:hasPerformance":[{"@id":"trp/0","@type":"trov:TrustedResearchPerformance","trov:wasConductedBy":{"@id":"https://trs.example.org/demo/"},"trov:hasPerformanceAttribute":[{"@id":"trp/0/attribute/0","@type":"trov:InternetIsolation","trov:warrantedBy":{"@id":"https://trs.example.org/demo/capability/0"}}]}]}]` | `/@graph` | the document defines a TRS: a node typed trov:TrustedResearchSystem, carrying an @id, at the top of the @graph or as the object of trov:wasAssembledBy |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the document defines a TRS: a node typed trov:TrustedResearchSystem, carrying an @id, at the top of the @graph or as the object of trov:wasAssembledBy |
+| **Problem** | the `@graph` has no member of the required form |
+| **Found** | `[{"@id":"tro","@type":"trov:TransparentResearchObject","trov:vocabularyVersion":"0.1","trov:wasAssembledBy":{"@id":"https://trs.example.org/demo/"},"trov:hasPerformance":[{"@id":"trp/0","@type":"trov:TrustedResearchPerformance","trov:wasConductedBy":{"@id":"https://trs.example.org/demo/"},"trov:hasPerformanceAttribute":[{"@id":"trp/0/attribute/0","@type":"trov:InternetIsolation","trov:warrantedBy":{"@id":"https://trs.example.org/demo/capability/0"}}]}]}]` |
+| **Where** | `/@graph` |

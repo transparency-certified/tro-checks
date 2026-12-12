@@ -247,9 +247,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-containers-absent
 Detailed expectation: No @context declares a container: @container appears nowhere within a context, in any of its forms, @set included, although @set asks for no more than individual values.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@container":"@set"}` | `/@context/ex:part` | a term definition has no @container |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a term definition has no @container |
+| **Problem** | `ex:part` has a form the rule rules out |
+| **Found** | `{"@container":"@set"}` |
+| **Where** | `/@context/ex:part` |
 
 ----- [3] expectation unmet: a term definition declares a graph container -----
 
@@ -375,6 +379,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-containers-absent
 Detailed expectation: No @context declares a container: @container appears nowhere within a context, in any of its forms, @set included, although @set asks for no more than individual values.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@container":"@graph"}` | `/@context/ex:part` | a term definition has no @container |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a term definition has no @container |
+| **Problem** | `ex:part` has a form the rule rules out |
+| **Found** | `{"@container":"@graph"}` |
+| **Where** | `/@context/ex:part` |

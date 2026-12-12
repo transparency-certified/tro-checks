@@ -251,6 +251,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: base-has-path
 Detailed expectation: Where an @context declares a non-null @base, it names something below the host: at least one path segment follows the authority. A base that is only a host is shared by every TRO its system mints, so all their element identifiers collide.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://transparency-certified.github.io/"` | `/@context/@base` | an @base names something below the host |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | an @base names something below the host |
+| **Problem** | the `@base` of `@context` was expected to match pattern `^[^:/?#]+://[^/?#]+/[^/?#]` |
+| **Found** | `"https://transparency-certified.github.io/"` |
+| **Where** | `/@context/@base` |

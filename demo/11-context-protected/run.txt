@@ -240,6 +240,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-protected-absent
 Detailed expectation: No @context protects its terms against redefinition: @protected appears nowhere within a context.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@protected":true,"ex":"https://example.org/terms#"}` | `/@context` | a context has no @protected |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a context has no @protected |
+| **Problem** | the `@context` has a form the rule rules out |
+| **Found** | `{"@protected":true,"ex":"https://example.org/terms#"}` |
+| **Where** | `/@context` |

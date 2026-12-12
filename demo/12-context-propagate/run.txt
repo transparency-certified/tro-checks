@@ -240,6 +240,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-propagate-absent
 Detailed expectation: No @context limits which objects it applies to: @propagate appears nowhere within a context.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@propagate":false,"ex":"https://example.org/terms#"}` | `/@context` | a context has no @propagate |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a context has no @propagate |
+| **Problem** | the `@context` has a form the rule rules out |
+| **Found** | `{"@propagate":false,"ex":"https://example.org/terms#"}` |
+| **Where** | `/@context` |

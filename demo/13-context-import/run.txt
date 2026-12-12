@@ -238,6 +238,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-import-absent
 Detailed expectation: No @context pulls in entries from another context: @import appears nowhere within a context.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@import":"https://example.org/base-context.jsonld","ex":"https://example.org/terms#"}` | `/@context` | a context has no @import |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a context has no @import |
+| **Problem** | the `@context` has a form the rule rules out |
+| **Found** | `{"@import":"https://example.org/base-context.jsonld","ex":"https://example.org/terms#"}` |
+| **Where** | `/@context` |

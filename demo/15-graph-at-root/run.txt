@@ -248,6 +248,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: graph-at-root-only
 Detailed expectation: The only @graph is the one at the document's root: no node within it carries an @graph of its own.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@graph":[{"@id":"https://example.org/thing/2","ex:part":"x"}]}` | `/@graph/0/ex:describes` | the only @graph is the document root's |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the only @graph is the document root's |
+| **Problem** | `ex:describes` has a form the rule rules out |
+| **Found** | `{"@graph":[{"@id":"https://example.org/thing/2","ex:part":"x"}]}` |
+| **Where** | `/@graph/0/ex:describes` |

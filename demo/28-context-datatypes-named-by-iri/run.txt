@@ -247,6 +247,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-datatypes-named-by-iri
 Detailed expectation: Where an object the @context gives for a property has a @type, it is a string naming a datatype by an absolute IRI or by a prefixed name, never a keyword such as @vocab, @json or @none.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"@vocab"` | `/@context/ex:kind/@type` | the datatype the @context gives a property is named by a prefixed or absolute IRI |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the datatype the @context gives a property is named by a prefixed or absolute IRI |
+| **Problem** | the `@type` of `ex:kind` was expected to match pattern `^[A-Za-z][A-Za-z0-9+.-]*:` |
+| **Found** | `"@vocab"` |
+| **Where** | `/@context/ex:kind/@type` |

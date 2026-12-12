@@ -304,9 +304,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: created-with-single-tool
 Detailed expectation: A trov:createdWith, where one is present, names one software tool that generated the declaration, given as a node or a reference to one. It is not the system that assembled the TRO, which trov:wasAssembledBy names.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `[{"@id":"https://sivacor.example.org/"},{"@id":"https://packer.example.org/"}]` | `/@graph/0/trov:createdWith` | a TRO names one software tool in trov:createdWith, not an array of them |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a TRO names one software tool in trov:createdWith, not an array of them |
+| **Problem** | `trov:createdWith` has a form the rule rules out |
+| **Found** | `[{"@id":"https://sivacor.example.org/"},{"@id":"https://packer.example.org/"}]` |
+| **Where** | `/@graph/0/trov:createdWith` |
 
 ----- [3] expectation unmet: the tool is named by a string -------------------
 
@@ -455,6 +459,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: created-with-single-tool
 Detailed expectation: A trov:createdWith, where one is present, names one software tool that generated the declaration, given as a node or a reference to one. It is not the system that assembled the TRO, which trov:wasAssembledBy names.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"SIVACOR 1.4"` | `/@graph/0/trov:createdWith` | a software tool is given as a node or a reference, {"@id": ...}, not as a string |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a software tool is given as a node or a reference, {"@id": ...}, not as a string |
+| **Problem** | `trov:createdWith` was expected to be of type object |
+| **Found** | `"SIVACOR 1.4"` |
+| **Where** | `/@graph/0/trov:createdWith` |

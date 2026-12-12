@@ -250,6 +250,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: base-declared
 Detailed expectation: The @context declares an @base.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"trov":"https://w3id.org/trace/trov/0.1#"}` | `/@context` | an @context declares an @base |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | an @context declares an @base |
+| **Problem** | the `@context` is missing the required member `@base` |
+| **Found** | `{"trov":"https://w3id.org/trace/trov/0.1#"}` |
+| **Where** | `/@context` |

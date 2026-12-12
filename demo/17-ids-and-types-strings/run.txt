@@ -240,9 +240,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: ids-and-types-strings
 Detailed expectation: Outside the @context, every @id is a string, and every @type is a string or an array of strings.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `2` | `/@graph/0/ex:part/@id` | an @id is a string |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | an @id is a string |
+| **Problem** | the `@id` of `ex:part` was expected to be of type string |
+| **Found** | `2` |
+| **Where** | `/@graph/0/ex:part/@id` |
 
 ----- [3] expectation unmet: an @type array holds an object ------------------
 
@@ -363,6 +367,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: ids-and-types-strings
 Detailed expectation: Outside the @context, every @id is a string, and every @type is a string or an array of strings.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@id":"ex:Whole"}` | `/@graph/0/@type/1` | an @type is a string or an array of strings |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | an @type is a string or an array of strings |
+| **Problem** | `@type` 1 was expected to be of type string |
+| **Found** | `{"@id":"ex:Whole"}` |
+| **Where** | `/@graph/0/@type/1` |

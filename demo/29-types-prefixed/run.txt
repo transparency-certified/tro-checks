@@ -242,9 +242,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: types-prefixed-or-absolute
 Detailed expectation: Outside the @context, every @type value is a compact IRI written with a prefix, or an absolute IRI: it has a colon before any slash. A bare name such as Thing would be resolved against the @base, naming a class nobody defined, without an error from any processor. Whether the prefix is declared is a separate expectation.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"Thing"` | `/@graph/0/@type` | a @type is a compact IRI with a prefix, or an absolute IRI, not a bare name |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a @type is a compact IRI with a prefix, or an absolute IRI, not a bare name |
+| **Problem** | the `@type` of `@graph` 0 was expected to match pattern `^[A-Za-z][A-Za-z0-9+.-]*:` |
+| **Found** | `"Thing"` |
+| **Where** | `/@graph/0/@type` |
 
 ----- [3] expectation unmet: one of a node's types is a bare name ------------
 
@@ -368,6 +372,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: types-prefixed-or-absolute
 Detailed expectation: Outside the @context, every @type value is a compact IRI written with a prefix, or an absolute IRI: it has a colon before any slash. A bare name such as Thing would be resolved against the @base, naming a class nobody defined, without an error from any processor. Whether the prefix is declared is a separate expectation.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"Other"` | `/@graph/0/@type/1` | a @type is a compact IRI with a prefix, or an absolute IRI, not a bare name |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a @type is a compact IRI with a prefix, or an absolute IRI, not a bare name |
+| **Problem** | `@type` 1 was expected to match pattern `^[A-Za-z][A-Za-z0-9+.-]*:` |
+| **Found** | `"Other"` |
+| **Where** | `/@graph/0/@type/1` |

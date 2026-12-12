@@ -239,6 +239,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-vocab-absent
 Detailed expectation: No @context declares a default vocabulary: @vocab appears nowhere within a context.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@vocab":"https://example.org/terms#"}` | `/@context` | a context has no @vocab |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a context has no @vocab |
+| **Problem** | the `@context` has a form the rule rules out |
+| **Found** | `{"@vocab":"https://example.org/terms#"}` |
+| **Where** | `/@context` |

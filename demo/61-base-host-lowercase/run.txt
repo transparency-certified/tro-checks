@@ -251,6 +251,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: base-host-lowercase
 Detailed expectation: Where an @context declares a non-null @base, its host carries no uppercase letter. DNS ignores case and RDF does not: two spellings of one host are two namespaces, and nothing written under the one joins what was written under the other.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://Transparency-Certified.github.io/tro/4a8d2c10-6f3b-4e59-9c21-7b0e5d3a1f84/"` | `/@context/@base` | an @base host is lowercase |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | an @base host is lowercase |
+| **Problem** | the `@base` of `@context` has a form the rule rules out |
+| **Found** | `"https://Transparency-Certified.github.io/tro/4a8d2c10-6f3b-4e59-9c21-7b0e5d3a1f84/"` |
+| **Where** | `/@context/@base` |

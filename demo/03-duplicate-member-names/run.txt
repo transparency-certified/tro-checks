@@ -229,9 +229,12 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: duplicate-member-names-absent
 Detailed expectation: No object in the candidate repeats a member name. The validators check this as they parse the candidate, so the schema itself asserts nothing.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-|  | the document | instance contains duplicate member name "ex:name" |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | instance contains duplicate member name "ex:name" |
+| **Problem** | the document repeats the member name `ex:name` |
+| **Where** | the document |
 
 ----- [3] expectation unmet: the root repeats @context, so the second silently replaces the first -----
 
@@ -348,6 +351,9 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: duplicate-member-names-absent
 Detailed expectation: No object in the candidate repeats a member name. The validators check this as they parse the candidate, so the schema itself asserts nothing.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-|  | the document | instance contains duplicate member name "@context" |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | instance contains duplicate member name "@context" |
+| **Problem** | the document repeats the member name `@context` |
+| **Where** | the document |

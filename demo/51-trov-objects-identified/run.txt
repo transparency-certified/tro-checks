@@ -292,6 +292,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: trov-objects-identified
 Detailed expectation: Every object typed with a TROV class carries an @id, so that anything the declaration describes can be referred to.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@type":"trov:ResearchArtifact","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"208fadf260c2cb9b1c747f03326626e66ddbb3cc6eee10b6e111ff0b803686fe"}}` | `/@graph/0/trov:hasComposition/trov:hasArtifact/0` | an object typed with a TROV class carries an @id |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | an object typed with a TROV class carries an @id |
+| **Problem** | `trov:hasArtifact` 0 is missing the required member `@id` |
+| **Found** | `{"@type":"trov:ResearchArtifact","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"208fadf260c2cb9b1c747f03326626e66ddbb3cc6eee10b6e111ff0b803686fe"}}` |
+| **Where** | `/@graph/0/trov:hasComposition/trov:hasArtifact/0` |

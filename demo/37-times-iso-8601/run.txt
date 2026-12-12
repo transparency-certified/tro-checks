@@ -502,9 +502,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: times-iso-8601
 Detailed expectation: Every trov:startedAtTime and trov:endedAtTime is an ISO 8601 date-time, YYYY-MM-DDThh:mm:ss with an optional fraction of a second and an optional zone, wherever it appears; the TRO's schema:dateCreated, if present, is an ISO 8601 date or date-time, as schema.org defines it. A schema:dateCreated on any other node is not judged: it is schema.org used outside anything TROV specifies.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"2026-09-17 17:00:00Z"` | `/@graph/0/trov:hasPerformance/0/trov:startedAtTime` | a time is an ISO 8601 date-time: YYYY-MM-DDThh:mm:ss, optional fraction of a second, optional zone |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a time is an ISO 8601 date-time: YYYY-MM-DDThh:mm:ss, optional fraction of a second, optional zone |
+| **Problem** | `trov:startedAtTime` was expected to match pattern `^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?(Z\|[+-][0-9]{2}:[0-9]{2})?$` |
+| **Found** | `"2026-09-17 17:00:00Z"` |
+| **Where** | `/@graph/0/trov:hasPerformance/0/trov:startedAtTime` |
 
 ----- [4] expectation unmet: schema:dateCreated is written in prose ----------
 
@@ -674,6 +678,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: times-iso-8601
 Detailed expectation: Every trov:startedAtTime and trov:endedAtTime is an ISO 8601 date-time, YYYY-MM-DDThh:mm:ss with an optional fraction of a second and an optional zone, wherever it appears; the TRO's schema:dateCreated, if present, is an ISO 8601 date or date-time, as schema.org defines it. A schema:dateCreated on any other node is not judged: it is schema.org used outside anything TROV specifies.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"September 17, 2026"` | `/@graph/0/schema:dateCreated` | schema:dateCreated is an ISO 8601 date (YYYY-MM-DD) or date-time (YYYY-MM-DDThh:mm:ss, optional fraction, optional zone) |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | schema:dateCreated is an ISO 8601 date (YYYY-MM-DD) or date-time (YYYY-MM-DDThh:mm:ss, optional fraction, optional zone) |
+| **Problem** | `schema:dateCreated` was expected to match pattern `^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?(Z\|[+-][0-9]{2}:[0-9]{2})?)?$` |
+| **Found** | `"September 17, 2026"` |
+| **Where** | `/@graph/0/schema:dateCreated` |

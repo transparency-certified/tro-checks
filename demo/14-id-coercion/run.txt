@@ -245,6 +245,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-id-coercion-absent
 Detailed expectation: No term definition coerces its values to identifiers: no @type within a context is @id. A term definition typing its values with an absolute IRI is allowed.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"@id"` | `/@context/ex:part/@type` | a term definition does not coerce its values to @id |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a term definition does not coerce its values to @id |
+| **Problem** | the `@type` of `ex:part` has a form the rule rules out |
+| **Found** | `"@id"` |
+| **Where** | `/@context/ex:part/@type` |

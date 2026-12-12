@@ -237,6 +237,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: tro-top-level-in-graph
 Detailed expectation: Where a declaration carries an @graph, it is an array and a top-level member of it is the TRO: a node typed trov:TransparentResearchObject.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `[{"@id":"https://trs.example.org/demo/","@type":"trov:TrustedResearchSystem"}]` | `/@graph` | a top-level member of the @graph is typed trov:TransparentResearchObject |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a top-level member of the @graph is typed trov:TransparentResearchObject |
+| **Problem** | the `@graph` has no member of the required form |
+| **Found** | `[{"@id":"https://trs.example.org/demo/","@type":"trov:TrustedResearchSystem"}]` |
+| **Where** | `/@graph` |

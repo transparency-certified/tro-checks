@@ -243,6 +243,9 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: disallowed-node-keywords-absent
 Detailed expectation: Apart from the @context and its contents, every member name beginning with @ is @graph, @id or @type.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-|  | `/@graph/0/@reverse` | a keyword outside the @context is @context, @graph, @id or @type |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a keyword outside the @context is @context, @graph, @id or @type |
+| **Problem** | `@reverse` is not one of the 4 allowed values |
+| **Where** | `/@graph/0/@reverse` |

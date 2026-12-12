@@ -535,6 +535,8 @@ The sections below give the status of each tier, then the status of each expecta
 | `custom-terms-not-trov` | Every `trov:customTerm` entry declares a term outside the TROV namespace | ✅ met |
 | `custom-term-superclasses-extensible` | Every custom term extends `trov:TRSCapabilityType` or `trov:TRPAttributeType` | ✅ met |
 | `trov-signing-mechanisms-predefined` | A signing mechanism is identified by reference, and a `trov:` one is one TROV predefines | ❌ not met |
+| `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
+| `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
 | *`Tier 5 - DEFINES-TRS`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`trs-defined`* | *A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else* | *not claimed* |
@@ -544,6 +546,7 @@ The sections below give the status of each tier, then the status of each expecta
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
 | *`trov-objects-identified`* | *Every object typed with a TROV class carries an `@id`* | *not claimed* |
+| *`element-identified-and-typed`* | *Every element other than the TRO and TRS has an `@id` and is typed with its class* | *not claimed* |
 | *`tro-assembled-by-trs`* | *The TRO names its assembling system, typed as a TRS* | *not claimed* |
 | *`performance-attribute-warrants-absolute`* | *Every performance attribute refers to the capability warranting it by a compact or absolute IRI* | *not claimed* |
 | *`tro-composition-present`* | *The TRO has a composition* | *not claimed* |
@@ -552,6 +555,12 @@ The sections below give the status of each tier, then the status of each expecta
 | *`composition-identifies-artifacts`* | *The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array* | *not claimed* |
 | *`artifact-hashes-present`* | *Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one* | *not claimed* |
 | *`tro-arrangements-present`* | *The TRO has at least one arrangement, in a `trov:hasArrangement` array* | *not claimed* |
+| *`artifact-location-has-path-and-artifact`* | *An artifact location has a `trov:path` and a `trov:artifact`* | *not claimed* |
+| *`performance-conducted-by-trs`* | *A performance names the TRS that conducted it, in `trov:wasConductedBy`* | *not claimed* |
+| *`binding-names-arrangement`* | *An arrangement binding names its arrangement, in `trov:arrangement`* | *not claimed* |
+| *`performance-attribute-warranted`* | *A performance attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`tro-attribute-warranted`* | *A TRO attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`custom-term-extends-class`* | *A custom term names the TROV class it extends, in `rdfs:subClassOf`* | *not claimed* |
 | *`created-with-single-tool`* | *A `trov:createdWith` names one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`tro-signing-mechanism-present`* | *The TRO names its signing mechanism* | *not claimed* |
@@ -567,9 +576,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: trov-signing-mechanisms-predefined
 Detailed expectation: Every value of trov:signingMechanism identifies its mechanism by reference, {"@id": …}, and that mechanism is one TROV predefines: trov:X509CMSSigning or trov:GPGSigning.
 Defined in version: `trace-main`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"ex:ThresholdSigning"` | `/@graph/0/trov:signingMechanism/@id` | a signing mechanism is one TROV predefines: trov:X509CMSSigning or trov:GPGSigning |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a signing mechanism is one TROV predefines: trov:X509CMSSigning or trov:GPGSigning |
+| **Problem** | `ex:ThresholdSigning` is not one of the 2 allowed values |
+| **Found** | `"ex:ThresholdSigning"` |
+| **Where** | `/@graph/0/trov:signingMechanism/@id` |
 
 ----- [4] expectation met at version trace-main: the TRO is signed with trov:X509CMSSigning -----
 
@@ -734,6 +747,8 @@ The sections below give the status of each tier, then the status of each expecta
 | `custom-terms-not-trov` | Every `trov:customTerm` entry declares a term outside the TROV namespace | ✅ met |
 | `custom-term-superclasses-extensible` | Every custom term extends `trov:TRSCapabilityType` or `trov:TRPAttributeType` | ✅ met |
 | `trov-signing-mechanisms-predefined` | A signing mechanism is identified by reference, and a `trov:` one is one TROV predefines | ✅ met |
+| `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
+| `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
 | *`Tier 5 - DEFINES-TRS`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`trs-defined`* | *A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else* | *not claimed* |
@@ -743,6 +758,7 @@ The sections below give the status of each tier, then the status of each expecta
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
 | *`trov-objects-identified`* | *Every object typed with a TROV class carries an `@id`* | *not claimed* |
+| *`element-identified-and-typed`* | *Every element other than the TRO and TRS has an `@id` and is typed with its class* | *not claimed* |
 | *`tro-assembled-by-trs`* | *The TRO names its assembling system, typed as a TRS* | *not claimed* |
 | *`performance-attribute-warrants-absolute`* | *Every performance attribute refers to the capability warranting it by a compact or absolute IRI* | *not claimed* |
 | *`tro-composition-present`* | *The TRO has a composition* | *not claimed* |
@@ -751,6 +767,12 @@ The sections below give the status of each tier, then the status of each expecta
 | *`composition-identifies-artifacts`* | *The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array* | *not claimed* |
 | *`artifact-hashes-present`* | *Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one* | *not claimed* |
 | *`tro-arrangements-present`* | *The TRO has at least one arrangement, in a `trov:hasArrangement` array* | *not claimed* |
+| *`artifact-location-has-path-and-artifact`* | *An artifact location has a `trov:path` and a `trov:artifact`* | *not claimed* |
+| *`performance-conducted-by-trs`* | *A performance names the TRS that conducted it, in `trov:wasConductedBy`* | *not claimed* |
+| *`binding-names-arrangement`* | *An arrangement binding names its arrangement, in `trov:arrangement`* | *not claimed* |
+| *`performance-attribute-warranted`* | *A performance attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`tro-attribute-warranted`* | *A TRO attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`custom-term-extends-class`* | *A custom term names the TROV class it extends, in `rdfs:subClassOf`* | *not claimed* |
 | *`created-with-single-tool`* | *A `trov:createdWith` names one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`tro-signing-mechanism-present`* | *The TRO names its signing mechanism* | *not claimed* |
@@ -950,9 +972,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: trov-signing-mechanisms-predefined
 Detailed expectation: Every value of trov:signingMechanism identifies its mechanism by reference, {"@id": …}, and a trov: one is a mechanism TROV predefines: trov:X509CMSSigning or trov:GPGSigning. A mechanism in any other namespace is a custom one and is not judged here.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"trov:CanProvideInternetIsolation"` | `/@graph/0/trov:signingMechanism/@id` | a trov: signing mechanism is one TROV predefines |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a trov: signing mechanism is one TROV predefines |
+| **Problem** | `trov:CanProvideInternetIsolation` is not one of the 2 allowed values |
+| **Found** | `"trov:CanProvideInternetIsolation"` |
+| **Where** | `/@graph/0/trov:signingMechanism/@id` |
 
 ----- [6] expectation unmet: the signing mechanism is identified by a string, not by reference -----
 
@@ -1139,6 +1165,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: trov-signing-mechanisms-predefined
 Detailed expectation: Every value of trov:signingMechanism identifies its mechanism by reference, {"@id": …}, and a trov: one is a mechanism TROV predefines: trov:X509CMSSigning or trov:GPGSigning. A mechanism in any other namespace is a custom one and is not judged here.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"trov:X509CMSSigning"` | `/@graph/0/trov:signingMechanism` | a signing mechanism is identified by reference, {"@id": …}, not by a string |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a signing mechanism is identified by reference, {"@id": …}, not by a string |
+| **Problem** | `trov:signingMechanism` was expected to be of type object |
+| **Found** | `"trov:X509CMSSigning"` |
+| **Where** | `/@graph/0/trov:signingMechanism` |

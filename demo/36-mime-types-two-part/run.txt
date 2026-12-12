@@ -337,9 +337,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: mime-types-two-part
 Detailed expectation: Every trov:mimeType on an artifact is a string of the form type/subtype, each part beginning with a letter or digit and made of the characters a media type name allows, with no parameters.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"text"` | `/@graph/0/trov:hasComposition/trov:hasArtifact/0/trov:mimeType` | a MIME type is type/subtype: two names separated by one slash, with no parameters |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a MIME type is type/subtype: two names separated by one slash, with no parameters |
+| **Problem** | `trov:mimeType` was expected to match pattern `^[A-Za-z0-9][A-Za-z0-9!#$&^_.+-]*/[A-Za-z0-9][A-Za-z0-9!#$&^_.+-]*$` |
+| **Found** | `"text"` |
+| **Where** | `/@graph/0/trov:hasComposition/trov:hasArtifact/0/trov:mimeType` |
 
 ----- [3] expectation unmet: a MIME type carries a parameter -----------------
 
@@ -509,6 +513,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: mime-types-two-part
 Detailed expectation: Every trov:mimeType on an artifact is a string of the form type/subtype, each part beginning with a letter or digit and made of the characters a media type name allows, with no parameters.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"text/plain; charset=utf-8"` | `/@graph/0/trov:hasComposition/trov:hasArtifact/0/trov:mimeType` | a MIME type is type/subtype: two names separated by one slash, with no parameters |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a MIME type is type/subtype: two names separated by one slash, with no parameters |
+| **Problem** | `trov:mimeType` was expected to match pattern `^[A-Za-z0-9][A-Za-z0-9!#$&^_.+-]*/[A-Za-z0-9][A-Za-z0-9!#$&^_.+-]*$` |
+| **Found** | `"text/plain; charset=utf-8"` |
+| **Where** | `/@graph/0/trov:hasComposition/trov:hasArtifact/0/trov:mimeType` |

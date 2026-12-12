@@ -243,10 +243,18 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: id-segments-portable
 Detailed expectation: Outside the @context, every @id with no colon before its first /, ? or # is a path of portable segments: each segment holds only letters, digits, dots, hyphens and underscores -- the POSIX portable filename character set -- and begins and ends with a letter or digit. The named denials below say the same thing of the mistakes a producer is likeliest to make, so that the message names the mistake rather than the pattern.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"/composition/1"` | `/@graph/0/@id` | a relative @id does not begin with / |
-| `"/composition/1"` | `/@graph/0/@id` | a segment of a relative @id holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+Expectation unmet in 2 places:
+|  |  |
+| --- | --- |
+| **Rule** | a relative @id does not begin with / |
+| **Problem** | the `@id` of `@graph` 0 has a form the rule rules out |
+| **Found** | `"/composition/1"` |
+| **Where** | `/@graph/0/@id` |
+|  |  |
+| **Rule** | a segment of a relative @id holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+| **Problem** | the `@id` of `@graph` 0 was expected to match pattern `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?(/[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?)*$` |
+| **Found** | `"/composition/1"` |
+| **Where** | `/@graph/0/@id` |
 
 ----- [3] expectation unmet: relative @ids have . and .. segments ------------
 
@@ -371,12 +379,28 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: id-segments-portable
 Detailed expectation: Outside the @context, every @id with no colon before its first /, ? or # is a path of portable segments: each segment holds only letters, digits, dots, hyphens and underscores -- the POSIX portable filename character set -- and begins and ends with a letter or digit. The named denials below say the same thing of the mistakes a producer is likeliest to make, so that the message names the mistake rather than the pattern.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"./artifact/0"` | `/@graph/0/ex:part/0/@id` | a relative @id has no . or .. segments |
-| `"./artifact/0"` | `/@graph/0/ex:part/0/@id` | a segment of a relative @id holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
-| `"composition/1/../artifact/1"` | `/@graph/0/ex:part/1/@id` | a relative @id has no . or .. segments |
-| `"composition/1/../artifact/1"` | `/@graph/0/ex:part/1/@id` | a segment of a relative @id holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+Expectation unmet in 4 places:
+|  |  |
+| --- | --- |
+| **Rule** | a relative @id has no . or .. segments |
+| **Problem** | the `@id` of `ex:part` 0 has a form the rule rules out |
+| **Found** | `"./artifact/0"` |
+| **Where** | `/@graph/0/ex:part/0/@id` |
+|  |  |
+| **Rule** | a segment of a relative @id holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+| **Problem** | the `@id` of `ex:part` 0 was expected to match pattern `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?(/[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?)*$` |
+| **Found** | `"./artifact/0"` |
+| **Where** | `/@graph/0/ex:part/0/@id` |
+|  |  |
+| **Rule** | a relative @id has no . or .. segments |
+| **Problem** | the `@id` of `ex:part` 1 has a form the rule rules out |
+| **Found** | `"composition/1/../artifact/1"` |
+| **Where** | `/@graph/0/ex:part/1/@id` |
+|  |  |
+| **Rule** | a segment of a relative @id holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+| **Problem** | the `@id` of `ex:part` 1 was expected to match pattern `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?(/[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?)*$` |
+| **Found** | `"composition/1/../artifact/1"` |
+| **Where** | `/@graph/0/ex:part/1/@id` |
 
 ----- [4] expectation unmet: relative @ids carry a query and a fragment ------
 
@@ -501,12 +525,28 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: id-segments-portable
 Detailed expectation: Outside the @context, every @id with no colon before its first /, ? or # is a path of portable segments: each segment holds only letters, digits, dots, hyphens and underscores -- the POSIX portable filename character set -- and begins and ends with a letter or digit. The named denials below say the same thing of the mistakes a producer is likeliest to make, so that the message names the mistake rather than the pattern.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"artifact?version=2"` | `/@graph/0/ex:part/0/@id` | a relative @id contains no ? or # |
-| `"artifact?version=2"` | `/@graph/0/ex:part/0/@id` | a segment of a relative @id holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
-| `"#artifact-0"` | `/@graph/0/ex:part/1/@id` | a relative @id contains no ? or # |
-| `"#artifact-0"` | `/@graph/0/ex:part/1/@id` | a segment of a relative @id holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+Expectation unmet in 4 places:
+|  |  |
+| --- | --- |
+| **Rule** | a relative @id contains no ? or # |
+| **Problem** | the `@id` of `ex:part` 0 has a form the rule rules out |
+| **Found** | `"artifact?version=2"` |
+| **Where** | `/@graph/0/ex:part/0/@id` |
+|  |  |
+| **Rule** | a segment of a relative @id holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+| **Problem** | the `@id` of `ex:part` 0 was expected to match pattern `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?(/[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?)*$` |
+| **Found** | `"artifact?version=2"` |
+| **Where** | `/@graph/0/ex:part/0/@id` |
+|  |  |
+| **Rule** | a relative @id contains no ? or # |
+| **Problem** | the `@id` of `ex:part` 1 has a form the rule rules out |
+| **Found** | `"#artifact-0"` |
+| **Where** | `/@graph/0/ex:part/1/@id` |
+|  |  |
+| **Rule** | a segment of a relative @id holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+| **Problem** | the `@id` of `ex:part` 1 was expected to match pattern `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?(/[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?)*$` |
+| **Found** | `"#artifact-0"` |
+| **Where** | `/@graph/0/ex:part/1/@id` |
 
 ----- [5] expectation unmet: a relative @id begins with @ --------------------
 
@@ -628,7 +668,15 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: id-segments-portable
 Detailed expectation: Outside the @context, every @id with no colon before its first /, ? or # is a path of portable segments: each segment holds only letters, digits, dots, hyphens and underscores -- the POSIX portable filename character set -- and begins and ends with a letter or digit. The named denials below say the same thing of the mistakes a producer is likeliest to make, so that the message names the mistake rather than the pattern.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"@ignoreMe"` | `/@graph/0/@id` | a relative @id does not begin with @ |
-| `"@ignoreMe"` | `/@graph/0/@id` | a segment of a relative @id holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+Expectation unmet in 2 places:
+|  |  |
+| --- | --- |
+| **Rule** | a relative @id does not begin with @ |
+| **Problem** | the `@id` of `@graph` 0 has a form the rule rules out |
+| **Found** | `"@ignoreMe"` |
+| **Where** | `/@graph/0/@id` |
+|  |  |
+| **Rule** | a segment of a relative @id holds only letters, digits, dots, hyphens and underscores, and begins and ends with a letter or digit |
+| **Problem** | the `@id` of `@graph` 0 was expected to match pattern `^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?(/[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?)*$` |
+| **Found** | `"@ignoreMe"` |
+| **Where** | `/@graph/0/@id` |

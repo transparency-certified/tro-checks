@@ -234,9 +234,12 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: numbers-within-range
 Detailed expectation: Every number in the candidate is within the range of an IEEE 754 double, and every integer is between -(2^53 - 1) and 2^53 - 1, so no parser rounds it.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-|  | `/@graph/0/ex:count` | an integer is between -(2^53 - 1) and 2^53 - 1 |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | an integer is between -(2^53 - 1) and 2^53 - 1 |
+| **Problem** | `ex:count` is a number outside the range a double holds exactly |
+| **Where** | `/@graph/0/ex:count` |
 
 ----- [3] expectation unmet: a number too large for a double parses as infinity -----
 
@@ -352,6 +355,9 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: numbers-within-range
 Detailed expectation: Every number in the candidate is within the range of an IEEE 754 double, and every integer is between -(2^53 - 1) and 2^53 - 1, so no parser rounds it.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-|  | `/@graph/0/ex:size` | a number is within the range of an IEEE 754 double |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a number is within the range of an IEEE 754 double |
+| **Problem** | `ex:size` is a number outside the range a double holds exactly |
+| **Where** | `/@graph/0/ex:size` |

@@ -145,6 +145,8 @@ The sections below give the status of each tier, then the status of each expecta
 | `custom-terms-not-trov` | Every `trov:customTerm` entry declares a term outside the TROV namespace | ✅ met |
 | `custom-term-superclasses-extensible` | Every custom term extends `trov:TRSCapabilityType` or `trov:TRPAttributeType` | ✅ met |
 | `trov-signing-mechanisms-predefined` | A signing mechanism is identified by reference, and a `trov:` one is one TROV predefines | ✅ met |
+| `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
+| `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
 | **`Tier 5 - DEFINES-TRS`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |
@@ -154,6 +156,7 @@ The sections below give the status of each tier, then the status of each expecta
 | Expectation | Summary | Status |
 | `tro-top-level-in-graph` | The TRO is a top-level member of the `@graph` | ✅ met |
 | `trov-objects-identified` | Every object typed with a TROV class carries an `@id` | ✅ met |
+| `element-identified-and-typed` | Every element other than the TRO and TRS has an `@id` and is typed with its class | ✅ met |
 | `tro-assembled-by-trs` | The TRO names its assembling system, typed as a TRS | ✅ met |
 | `performance-attribute-warrants-absolute` | Every performance attribute refers to the capability warranting it by a compact or absolute IRI | ✅ met |
 | `tro-composition-present` | The TRO has a composition | ✅ met |
@@ -162,6 +165,12 @@ The sections below give the status of each tier, then the status of each expecta
 | `composition-identifies-artifacts` | The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array | ✅ met |
 | `artifact-hashes-present` | Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one | ✅ met |
 | `tro-arrangements-present` | The TRO has at least one arrangement, in a `trov:hasArrangement` array | ✅ met |
+| `artifact-location-has-path-and-artifact` | An artifact location has a `trov:path` and a `trov:artifact` | ✅ met |
+| `performance-conducted-by-trs` | A performance names the TRS that conducted it, in `trov:wasConductedBy` | ✅ met |
+| `binding-names-arrangement` | An arrangement binding names its arrangement, in `trov:arrangement` | ✅ met |
+| `performance-attribute-warranted` | A performance attribute has a `trov:warrantedBy` | ✅ met |
+| `tro-attribute-warranted` | A TRO attribute has a `trov:warrantedBy` | ✅ met |
+| `custom-term-extends-class` | A custom term names the TROV class it extends, in `rdfs:subClassOf` | ✅ met |
 | `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
 | `trs-key-present-if-gpg-signed` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
 | `tro-signing-mechanism-present` | The TRO names its signing mechanism | ✅ met |
@@ -293,6 +302,8 @@ The sections below give the status of each tier, then the status of each expecta
 | `custom-terms-not-trov` | Every `trov:customTerm` entry declares a term outside the TROV namespace | ✅ met |
 | `custom-term-superclasses-extensible` | Every custom term extends `trov:TRSCapabilityType` or `trov:TRPAttributeType` | ✅ met |
 | `trov-signing-mechanisms-predefined` | A signing mechanism is identified by reference, and a `trov:` one is one TROV predefines | ✅ met |
+| `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
+| `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
 | **`Tier 5 - DEFINES-TRS`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |
@@ -302,6 +313,7 @@ The sections below give the status of each tier, then the status of each expecta
 | Expectation | Summary | Status |
 | `tro-top-level-in-graph` | The TRO is a top-level member of the `@graph` | ✅ met |
 | `trov-objects-identified` | Every object typed with a TROV class carries an `@id` | ✅ met |
+| `element-identified-and-typed` | Every element other than the TRO and TRS has an `@id` and is typed with its class | ✅ met |
 | `tro-assembled-by-trs` | The TRO names its assembling system, typed as a TRS | ✅ met |
 | `performance-attribute-warrants-absolute` | Every performance attribute refers to the capability warranting it by a compact or absolute IRI | ✅ met |
 | `tro-composition-present` | The TRO has a composition | ❌ not met |
@@ -310,6 +322,12 @@ The sections below give the status of each tier, then the status of each expecta
 | `composition-identifies-artifacts` | The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array | ✅ met |
 | `artifact-hashes-present` | Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one | ✅ met |
 | `tro-arrangements-present` | The TRO has at least one arrangement, in a `trov:hasArrangement` array | ✅ met |
+| `artifact-location-has-path-and-artifact` | An artifact location has a `trov:path` and a `trov:artifact` | ✅ met |
+| `performance-conducted-by-trs` | A performance names the TRS that conducted it, in `trov:wasConductedBy` | ✅ met |
+| `binding-names-arrangement` | An arrangement binding names its arrangement, in `trov:arrangement` | ✅ met |
+| `performance-attribute-warranted` | A performance attribute has a `trov:warrantedBy` | ✅ met |
+| `tro-attribute-warranted` | A TRO attribute has a `trov:warrantedBy` | ✅ met |
+| `custom-term-extends-class` | A custom term names the TROV class it extends, in `rdfs:subClassOf` | ✅ met |
 | `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
 | `trs-key-present-if-gpg-signed` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
 | `tro-signing-mechanism-present` | The TRO names its signing mechanism | ✅ met |
@@ -325,9 +343,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: tro-composition-present
 Detailed expectation: The TRO carries its artifact composition, in trov:hasComposition.
 Defined in version: `trace-main`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@id":"tro","@type":"trov:TransparentResearchObject","trov:vocabularyVersion":"0.1","trov:signingMechanism":{"@id":"trov:X509CMSSigning"},"trov:wasAssembledBy":{"@id":"https://trs.example.org/demo/","@type":"trov:TrustedResearchSystem"},"trov:hasArrangement":[{"@id":"arrangement/0","@type":"trov:ArtifactArrangement","trov:hasArtifactLocation":[{"@id":"arrangement/0/location/0","@type":"trov:ArtifactLocation","trov:artifact":{"@id":"composition/artifact/0"},"trov:path":"data.csv"}]}]}` | `/@graph/0` | a TRO carries its artifact composition, in trov:hasComposition |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a TRO carries its artifact composition, in trov:hasComposition |
+| **Problem** | `@graph` 0 is missing the required member `trov:hasComposition` |
+| **Found** | `{"@id":"tro","@type":"trov:TransparentResearchObject","trov:vocabularyVersion":"0.1","trov:signingMechanism":{"@id":"trov:X509CMSSigning"},"trov:wasAssembledBy":{"@id":"https://trs.example.org/demo/","@type":"trov:TrustedResearchSystem"},"trov:hasArrangement":[{"@id":"arrangement/0","@type":"trov:ArtifactArrangement","trov:hasArtifactLocation":[{"@id":"arrangement/0/location/0","@type":"trov:ArtifactLocation","trov:artifact":{"@id":"composition/artifact/0"},"trov:path":"data.csv"}]}]}` |
+| **Where** | `/@graph/0` |
 
 ----- [3] no such expectation at version trace-2026-04-19: the same TRO meets the tier -----
 

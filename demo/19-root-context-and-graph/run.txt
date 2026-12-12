@@ -336,10 +336,18 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: root-context-and-graph-only
 Detailed expectation: The file is a JSON object whose top level holds no member other than @context and @graph. Neither is required here: a file with no context, or no graph, passes, and `Tier 4 - USES-TROV-CORRECTLY` is where both are required. A top level that is an array of nodes, or a node written at the top level with its own @id and properties, is refused.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://example.org/thing/1"` | `/@id` | the file's top level holds no member other than @context and @graph |
-| `"ex:Thing"` | `/@type` | the file's top level holds no member other than @context and @graph |
+Expectation unmet in 2 places:
+|  |  |
+| --- | --- |
+| **Rule** | the file's top level holds no member other than @context and @graph |
+| **Problem** | the `@id` has a member `@id`, which is not allowed here |
+| **Found** | `"https://example.org/thing/1"` |
+| **Where** | `/@id` |
+|  |  |
+| **Rule** | the file's top level holds no member other than @context and @graph |
+| **Problem** | the `@type` has a member `@type`, which is not allowed here |
+| **Found** | `"ex:Thing"` |
+| **Where** | `/@type` |
 
 ----- [4] expectation unmet: the top level holds a member beside @context and @graph -----
 
@@ -456,6 +464,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: root-context-and-graph-only
 Detailed expectation: The file is a JSON object whose top level holds no member other than @context and @graph. Neither is required here: a file with no context, or no graph, passes, and `Tier 4 - USES-TROV-CORRECTLY` is where both are required. A top level that is an array of nodes, or a node written at the top level with its own @id and properties, is refused.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"a member beside @graph makes the root a node"` | `/ex:note` | the file's top level holds no member other than @context and @graph |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the file's top level holds no member other than @context and @graph |
+| **Problem** | `ex:note` has a member `ex:note`, which is not allowed here |
+| **Found** | `"a member beside @graph makes the root a node"` |
+| **Where** | `/ex:note` |

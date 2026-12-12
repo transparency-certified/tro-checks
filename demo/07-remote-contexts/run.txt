@@ -237,9 +237,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: remote-contexts-absent
 Detailed expectation: The top-level @context is not a string, and where it is an array, no member of the array is a string. In JSON-LD a string there is the web address of a context to be fetched, so what the file means would depend on what that address returns when it is read. Any string is refused, whether or not it looks like a URL. Contexts below the top level are refused by context-at-root-only.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://example.org/context.jsonld"` | `/@context` | the @context never refers by web address to a context kept elsewhere |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the @context never refers by web address to a context kept elsewhere |
+| **Problem** | the `@context` has a form the rule rules out |
+| **Found** | `"https://example.org/context.jsonld"` |
+| **Where** | `/@context` |
 
 ----- [3] expectation unmet: an @context array includes a web address --------
 
@@ -363,6 +367,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: remote-contexts-absent
 Detailed expectation: The top-level @context is not a string, and where it is an array, no member of the array is a string. In JSON-LD a string there is the web address of a context to be fetched, so what the file means would depend on what that address returns when it is read. Any string is refused, whether or not it looks like a URL. Contexts below the top level are refused by context-at-root-only.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://example.org/context.jsonld"` | `/@context/1` | the @context never refers by web address to a context kept elsewhere |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the @context never refers by web address to a context kept elsewhere |
+| **Problem** | `@context` 1 has a form the rule rules out |
+| **Found** | `"https://example.org/context.jsonld"` |
+| **Where** | `/@context/1` |

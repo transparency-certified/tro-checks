@@ -507,9 +507,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: tro-name-description-text
 Detailed expectation: Where the TRO carries schema:name or schema:description, each is Text as schema.org defines it: a string, or an array of strings.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"text":"Example TRO"}` | `/@graph/0/schema:name` | schema:name is Text: a string, or an array of strings |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | schema:name is Text: a string, or an array of strings |
+| **Problem** | `schema:name` was expected to be of type string |
+| **Found** | `{"text":"Example TRO"}` |
+| **Where** | `/@graph/0/schema:name` |
 
 ----- [4] expectation unmet: schema:description is a number ------------------
 
@@ -679,6 +683,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: tro-name-description-text
 Detailed expectation: Where the TRO carries schema:name or schema:description, each is Text as schema.org defines it: a string, or an array of strings.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `42` | `/@graph/0/schema:description` | schema:description is Text: a string, or an array of strings |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | schema:description is Text: a string, or an array of strings |
+| **Problem** | `schema:description` was expected to be of type string |
+| **Found** | `42` |
+| **Where** | `/@graph/0/schema:description` |

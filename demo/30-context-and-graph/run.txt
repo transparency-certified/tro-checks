@@ -250,9 +250,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-and-nonempty-graph-present
 Detailed expectation: The file has an @context that is not null and not [null], and an @graph holding at least one node. A document that uses TROV needs a context to say what trov: stands for, and in a `Tier 3 - TRACE-PERMISSIBLE-JSON-LD` document its nodes can only be in an @graph. A document with no context, or no nodes, uses no TROV and so does not use it correctly.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `null` | `/@context` | the @context is not null |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the @context is not null |
+| **Problem** | the `@context` has a form the rule rules out |
+| **Found** | `null` |
+| **Where** | `/@context` |
 
 ----- [3] expectation unmet: there is no @graph ------------------------------
 
@@ -370,9 +374,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-and-nonempty-graph-present
 Detailed expectation: The file has an @context that is not null and not [null], and an @graph holding at least one node. A document that uses TROV needs a context to say what trov: stands for, and in a `Tier 3 - TRACE-PERMISSIBLE-JSON-LD` document its nodes can only be in an @graph. A document with no context, or no nodes, uses no TROV and so does not use it correctly.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@context":{"rdf":"http://www.w3.org/1999/02/22-rdf-syntax-ns#","rdfs":"http://www.w3.org/2000/01/rdf-schema#","trov":"https://w3id.org/trace/trov/0.1#","schema":"https://schema.org/"}}` | the document | the file has an @graph |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the file has an @graph |
+| **Problem** | the document is missing the required member `@graph` |
+| **Found** | `{"@context":{"rdf":"http://www.w3.org/1999/02/22-rdf-syntax-ns#","rdfs":"http://www.w3.org/2000/01/rdf-schema#","trov":"https://w3id.org/trace/trov/0.1#","schema":"https://schema.org/"}}` |
+| **Where** | the document |
 
 ----- [4] expectation unmet: the @graph holds no nodes -----------------------
 
@@ -491,6 +499,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-and-nonempty-graph-present
 Detailed expectation: The file has an @context that is not null and not [null], and an @graph holding at least one node. A document that uses TROV needs a context to say what trov: stands for, and in a `Tier 3 - TRACE-PERMISSIBLE-JSON-LD` document its nodes can only be in an @graph. A document with no context, or no nodes, uses no TROV and so does not use it correctly.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `[]` | `/@graph` | the @graph holds at least one node |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the @graph holds at least one node |
+| **Problem** | the `@graph` is empty |
+| **Found** | `[]` |
+| **Where** | `/@graph` |

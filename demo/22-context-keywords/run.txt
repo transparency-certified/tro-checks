@@ -238,6 +238,9 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: disallowed-context-keywords-absent
 Detailed expectation: At the top level of every @context, the only member name beginning with @ is @base.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-|  | `/@context/@version` | the only keyword in an @context is @base |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the only keyword in an @context is @base |
+| **Problem** | the `@version` of `@context` was expected to be "@base" |
+| **Where** | `/@context/@version` |

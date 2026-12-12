@@ -244,9 +244,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-at-root-only
 Detailed expectation: The only @context is the one at the document's root: no node below it carries an @context, and no term definition within it carries one either.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@id":"https://example.org/thing/1","@context":{"part":"https://example.org/terms#part"},"part":"x"}` | `/@graph/0` | the only @context is the document root's |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the only @context is the document root's |
+| **Problem** | `@graph` 0 has a form the rule rules out |
+| **Found** | `{"@id":"https://example.org/thing/1","@context":{"part":"https://example.org/terms#part"},"part":"x"}` |
+| **Where** | `/@graph/0` |
 
 ----- [3] expectation unmet: a term definition carries a scoped @context -----
 
@@ -371,6 +375,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: context-at-root-only
 Detailed expectation: The only @context is the one at the document's root: no node below it carries an @context, and no term definition within it carries one either.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@context":{"part":"https://example.org/terms#part"}}` | `/@context/ex:Thing` | the only @context is the document root's |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the only @context is the document root's |
+| **Problem** | `ex:Thing` has a form the rule rules out |
+| **Found** | `{"@context":{"part":"https://example.org/terms#part"}}` |
+| **Where** | `/@context/ex:Thing` |

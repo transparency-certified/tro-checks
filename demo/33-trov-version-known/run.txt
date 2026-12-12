@@ -336,9 +336,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: trov-version-known
 Detailed expectation: The TRO carries trov:vocabularyVersion, a string naming a known version of TROV: 0.1.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@id":"tro","@type":"trov:TransparentResearchObject","schema:name":"Example TRO","schema:description":"A declaration for the demos","schema:dateCreated":"2026-09-17T18:00:00Z","trov:wasAssembledBy":{"@id":"https://trs.example.org/demo/","@type":"trov:TrustedResearchSystem"},"trov:hasComposition":{"@id":"composition","@type":"trov:ArtifactComposition","trov:hasFingerprint":{"@id":"fingerprint","@type":"trov:CompositionFingerprint","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"44863b03e9909b7100e05b02526909a346fd7455183f6619e0fe6198c89981e0"}},"trov:hasArtifact":[{"@id":"composition/artifact/0","@type":"trov:ResearchArtifact","trov:mimeType":"text/plain","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"208fadf260c2cb9b1c747f03326626e66ddbb3cc6eee10b6e111ff0b803686fe"}},{"@id":"composition/artifact/1","@type":"trov:ResearchArtifact","trov:mimeType":"application/x-python","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"7409dfd1bf7d574571821f33c99d1ea8ac5a3e59a645a6c7d91e248745457ef3"}}]},"trov:hasPerformance":[{"@id":"trp/0","@type":"trov:TrustedResearchPerformance","trov:startedAtTime":"2026-09-17T17:00:00Z","trov:endedAtTime":"2026-09-17T17:25:00.250Z"}]}` | `/@graph/0` | a TRO declares its TROV version in trov:vocabularyVersion |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a TRO declares its TROV version in trov:vocabularyVersion |
+| **Problem** | `@graph` 0 is missing the required member `trov:vocabularyVersion` |
+| **Found** | `{"@id":"tro","@type":"trov:TransparentResearchObject","schema:name":"Example TRO","schema:description":"A declaration for the demos","schema:dateCreated":"2026-09-17T18:00:00Z","trov:wasAssembledBy":{"@id":"https://trs.example.org/demo/","@type":"trov:TrustedResearchSystem"},"trov:hasComposition":{"@id":"composition","@type":"trov:ArtifactComposition","trov:hasFingerprint":{"@id":"fingerprint","@type":"trov:CompositionFingerprint","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"44863b03e9909b7100e05b02526909a346fd7455183f6619e0fe6198c89981e0"}},"trov:hasArtifact":[{"@id":"composition/artifact/0","@type":"trov:ResearchArtifact","trov:mimeType":"text/plain","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"208fadf260c2cb9b1c747f03326626e66ddbb3cc6eee10b6e111ff0b803686fe"}},{"@id":"composition/artifact/1","@type":"trov:ResearchArtifact","trov:mimeType":"application/x-python","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"7409dfd1bf7d574571821f33c99d1ea8ac5a3e59a645a6c7d91e248745457ef3"}}]},"trov:hasPerformance":[{"@id":"trp/0","@type":"trov:TrustedResearchPerformance","trov:startedAtTime":"2026-09-17T17:00:00Z","trov:endedAtTime":"2026-09-17T17:25:00.250Z"}]}` |
+| **Where** | `/@graph/0` |
 
 ----- [3] expectation unmet: the version is the number 0.1, not a string -----
 
@@ -508,9 +512,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: trov-version-known
 Detailed expectation: The TRO carries trov:vocabularyVersion, a string naming a known version of TROV: 0.1.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `0.1` | `/@graph/0/trov:vocabularyVersion` | a TRO declares its vocabulary version as a string |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a TRO declares its vocabulary version as a string |
+| **Problem** | `trov:vocabularyVersion` was expected to be of type string |
+| **Found** | `0.1` |
+| **Where** | `/@graph/0/trov:vocabularyVersion` |
 
 ----- [4] expectation unmet: the declared version is 0.2, which the checker does not know -----
 
@@ -680,6 +688,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: trov-version-known
 Detailed expectation: The TRO carries trov:vocabularyVersion, a string naming a known version of TROV: 0.1.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"0.2"` | `/@graph/0/trov:vocabularyVersion` | a TRO declares a known version of TROV |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a TRO declares a known version of TROV |
+| **Problem** | `0.2` is not the allowed value |
+| **Found** | `"0.2"` |
+| **Where** | `/@graph/0/trov:vocabularyVersion` |

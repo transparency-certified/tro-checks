@@ -295,6 +295,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: tro-composition-single
 Detailed expectation: A trov:hasComposition, where one is present, is a single object: one TRO describes one composition.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `[{"@id":"composition","@type":"trov:ArtifactComposition","trov:hasFingerprint":{"@id":"fingerprint","@type":"trov:CompositionFingerprint","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"44863b03e9909b7100e05b02526909a346fd7455183f6619e0fe6198c89981e0"}},"trov:hasArtifact":[{"@id":"composition/artifact/0","@type":"trov:ResearchArtifact","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"208fadf260c2cb9b1c747f03326626e66ddbb3cc6eee10b6e111ff0b803686fe"}}]}]` | `/@graph/0/trov:hasComposition` | a TRO carries one composition, an object, not an array of them |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a TRO carries one composition, an object, not an array of them |
+| **Problem** | `trov:hasComposition` was expected to be of type object |
+| **Found** | `[{"@id":"composition","@type":"trov:ArtifactComposition","trov:hasFingerprint":{"@id":"fingerprint","@type":"trov:CompositionFingerprint","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"44863b03e9909b7100e05b02526909a346fd7455183f6619e0fe6198c89981e0"}},"trov:hasArtifact":[{"@id":"composition/artifact/0","@type":"trov:ResearchArtifact","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"208fadf260c2cb9b1c747f03326626e66ddbb3cc6eee10b6e111ff0b803686fe"}}]}]` |
+| **Where** | `/@graph/0/trov:hasComposition` |

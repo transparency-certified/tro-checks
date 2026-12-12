@@ -375,9 +375,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: custom-terms-not-trov
 Detailed expectation: Every trov:customTerm entry declares a term outside the TROV namespace, whether written with the trov: prefix or as an absolute IRI.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"trov:CanProvideInternetIsolation"` | `/@graph/0/trov:wasAssembledBy/trov:customTerm/0/@id` | a custom term is declared outside the TROV namespace |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a custom term is declared outside the TROV namespace |
+| **Problem** | the `@id` of `trov:customTerm` 0 has a form the rule rules out |
+| **Found** | `"trov:CanProvideInternetIsolation"` |
+| **Where** | `/@graph/0/trov:wasAssembledBy/trov:customTerm/0/@id` |
 
 ----- [3] expectation unmet: a custom term is declared in the TROV namespace by absolute IRI -----
 
@@ -566,6 +570,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: custom-terms-not-trov
 Detailed expectation: Every trov:customTerm entry declares a term outside the TROV namespace, whether written with the trov: prefix or as an absolute IRI.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://w3id.org/trace/trov/0.1#CanLogAudits"` | `/@graph/0/trov:wasAssembledBy/trov:customTerm/0/@id` | a custom term is declared outside the TROV namespace |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a custom term is declared outside the TROV namespace |
+| **Problem** | the `@id` of `trov:customTerm` 0 has a form the rule rules out |
+| **Found** | `"https://w3id.org/trace/trov/0.1#CanLogAudits"` |
+| **Where** | `/@graph/0/trov:wasAssembledBy/trov:customTerm/0/@id` |

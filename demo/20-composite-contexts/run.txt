@@ -362,6 +362,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: composite-contexts-absent
 Detailed expectation: The @context is not assembled from several parts: where it is written as an array, the array has at most one member. A single context in brackets is admitted, as the Declaration Format's example writes it. A context that is absent, null or empty is not judged here; `Tier 4 - USES-TROV-CORRECTLY` requires one that says something.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `[{"ex":"https://example.org/terms#"},{"ex2":"https://example.org/more#"}]` | `/@context` | the @context is never composed from several parts |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the @context is never composed from several parts |
+| **Problem** | the `@context` has more than 1 member |
+| **Found** | `[{"ex":"https://example.org/terms#"},{"ex2":"https://example.org/more#"}]` |
+| **Where** | `/@context` |

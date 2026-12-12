@@ -229,6 +229,9 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: utf8-encoded
 Detailed expectation: The candidate's bytes are valid UTF-8. This rule judges bytes. Whether a \u escape spells a whole character is checked by unicode-escapes-spell-whole-characters, since an escape is ASCII and is decoded after these bytes are read.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-|  | the document | the candidate is not valid UTF-8 |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the candidate is not valid UTF-8 |
+| **Problem** | the document is not UTF-8 |
+| **Where** | the document |

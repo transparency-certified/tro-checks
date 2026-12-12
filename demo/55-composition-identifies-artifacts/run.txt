@@ -297,9 +297,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: composition-identifies-artifacts
 Detailed expectation: Where the TRO carries a trov:hasComposition, the composition carries trov:hasArtifact, an array holding at least one artifact.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@id":"composition","@type":"trov:ArtifactComposition","trov:hasFingerprint":{"@id":"fingerprint","@type":"trov:CompositionFingerprint","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"44863b03e9909b7100e05b02526909a346fd7455183f6619e0fe6198c89981e0"}}}` | `/@graph/0/trov:hasComposition` | a composition carries a trov:hasArtifact |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a composition carries a trov:hasArtifact |
+| **Problem** | `trov:hasComposition` is missing the required member `trov:hasArtifact` |
+| **Found** | `{"@id":"composition","@type":"trov:ArtifactComposition","trov:hasFingerprint":{"@id":"fingerprint","@type":"trov:CompositionFingerprint","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"44863b03e9909b7100e05b02526909a346fd7455183f6619e0fe6198c89981e0"}}}` |
+| **Where** | `/@graph/0/trov:hasComposition` |
 
 ----- [3] expectation unmet: trov:hasArtifact is an empty array --------------
 
@@ -438,6 +442,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: composition-identifies-artifacts
 Detailed expectation: Where the TRO carries a trov:hasComposition, the composition carries trov:hasArtifact, an array holding at least one artifact.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `[]` | `/@graph/0/trov:hasComposition/trov:hasArtifact` | a composition names at least one artifact |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a composition names at least one artifact |
+| **Problem** | `trov:hasArtifact` is empty |
+| **Found** | `[]` |
+| **Where** | `/@graph/0/trov:hasComposition/trov:hasArtifact` |

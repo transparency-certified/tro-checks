@@ -235,9 +235,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: prefix-namespaces-terminated
 Detailed expectation: In every @context, each prefix that maps to a string maps to an absolute IRI ending in # or /.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://example.org/terms"` | `/@context/ex` | a prefix's namespace ends in # or / |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a prefix's namespace ends in # or / |
+| **Problem** | `ex` was expected to match pattern `[#/]$` |
+| **Found** | `"https://example.org/terms"` |
+| **Where** | `/@context/ex` |
 
 ----- [3] expectation unmet: the ex prefix maps to a relative IRI ------------
 
@@ -355,9 +359,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: prefix-namespaces-terminated
 Detailed expectation: In every @context, each prefix that maps to a string maps to an absolute IRI ending in # or /.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"terms#"` | `/@context/ex` | a prefix maps to an absolute IRI |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a prefix maps to an absolute IRI |
+| **Problem** | `ex` was expected to match pattern `^[A-Za-z][A-Za-z0-9+.-]*:` |
+| **Found** | `"terms#"` |
+| **Where** | `/@context/ex` |
 
 ----- [4] expectation unmet: the core schema prefix's namespace lacks its final / -----
 
@@ -475,6 +483,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: prefix-namespaces-terminated
 Detailed expectation: In every @context, each prefix that maps to a string maps to an absolute IRI ending in # or /.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://schema.org"` | `/@context/schema` | a prefix's namespace ends in # or / |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a prefix's namespace ends in # or / |
+| **Problem** | `schema` was expected to match pattern `[#/]$` |
+| **Found** | `"https://schema.org"` |
+| **Where** | `/@context/schema` |

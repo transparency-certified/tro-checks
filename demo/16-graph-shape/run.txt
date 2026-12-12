@@ -225,9 +225,13 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: graph-object-or-array
 Detailed expectation: Where the document carries an @graph at its root, the value is an object or an array of objects.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://example.org/thing/1"` | `/@graph` | an @graph holds a node object, or an array of node objects |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | an @graph holds a node object, or an array of node objects |
+| **Problem** | the `@graph` was expected to be of type object or array |
+| **Found** | `"https://example.org/thing/1"` |
+| **Where** | `/@graph` |
 
 ----- [3] expectation met: every member of the @graph array is a node object -----
 
@@ -456,6 +460,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: graph-object-or-array
 Detailed expectation: Where the document carries an @graph at its root, the value is an object or an array of objects.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"https://example.org/thing/2"` | `/@graph/1` | every member of an @graph array is a node object |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | every member of an @graph array is a node object |
+| **Problem** | `@graph` 1 was expected to be of type object |
+| **Found** | `"https://example.org/thing/2"` |
+| **Where** | `/@graph/1` |

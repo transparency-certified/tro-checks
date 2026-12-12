@@ -330,9 +330,12 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: json-parses
 Detailed expectation: The candidate's text parses as a single JSON value, with nothing before or after it, without errors. Parsing checks syntax only: a candidate that parses can still hold a \u escape spelling half a Unicode character, which unicode-escapes-spell-whole-characters is the rule for.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-|  | the document | the candidate is not JSON |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the candidate is not JSON |
+| **Problem** | the document does not parse as JSON |
+| **Where** | the document |
 
 ----- [4] expectation unmet: an array ends with a trailing comma -------------
 
@@ -448,9 +451,12 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: json-parses
 Detailed expectation: The candidate's text parses as a single JSON value, with nothing before or after it, without errors. Parsing checks syntax only: a candidate that parses can still hold a \u escape spelling half a Unicode character, which unicode-escapes-spell-whole-characters is the rule for.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-|  | the document | the candidate is not JSON |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the candidate is not JSON |
+| **Problem** | the document does not parse as JSON |
+| **Where** | the document |
 
 ----- [5] expectation unmet, targeting TRACE-PERMISSIBLE-JSON-LD: the tiers above SAFE-JSON are not assessed -----
 
@@ -561,6 +567,9 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: json-parses
 Detailed expectation: The candidate's text parses as a single JSON value, with nothing before or after it, without errors. Parsing checks syntax only: a candidate that parses can still hold a \u escape spelling half a Unicode character, which unicode-escapes-spell-whole-characters is the rule for.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-|  | the document | the candidate is not JSON |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | the candidate is not JSON |
+| **Problem** | the document does not parse as JSON |
+| **Where** | the document |

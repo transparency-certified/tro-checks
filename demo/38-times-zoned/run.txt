@@ -148,6 +148,8 @@ The sections below give the status of each tier, then the status of each expecta
 | `custom-terms-not-trov` | Every `trov:customTerm` entry declares a term outside the TROV namespace | ✅ met |
 | `custom-term-superclasses-extensible` | Every custom term extends `trov:TRSCapabilityType` or `trov:TRPAttributeType` | ✅ met |
 | `trov-signing-mechanisms-predefined` | A signing mechanism is identified by reference, and a `trov:` one is one TROV predefines | ✅ met |
+| `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
+| `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
 | *`Tier 5 - DEFINES-TRS`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`trs-defined`* | *A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else* | *not claimed* |
@@ -157,6 +159,7 @@ The sections below give the status of each tier, then the status of each expecta
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
 | *`trov-objects-identified`* | *Every object typed with a TROV class carries an `@id`* | *not claimed* |
+| *`element-identified-and-typed`* | *Every element other than the TRO and TRS has an `@id` and is typed with its class* | *not claimed* |
 | *`tro-assembled-by-trs`* | *The TRO names its assembling system, typed as a TRS* | *not claimed* |
 | *`performance-attribute-warrants-absolute`* | *Every performance attribute refers to the capability warranting it by a compact or absolute IRI* | *not claimed* |
 | *`tro-composition-present`* | *The TRO has a composition* | *not claimed* |
@@ -165,6 +168,12 @@ The sections below give the status of each tier, then the status of each expecta
 | *`composition-identifies-artifacts`* | *The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array* | *not claimed* |
 | *`artifact-hashes-present`* | *Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one* | *not claimed* |
 | *`tro-arrangements-present`* | *The TRO has at least one arrangement, in a `trov:hasArrangement` array* | *not claimed* |
+| *`artifact-location-has-path-and-artifact`* | *An artifact location has a `trov:path` and a `trov:artifact`* | *not claimed* |
+| *`performance-conducted-by-trs`* | *A performance names the TRS that conducted it, in `trov:wasConductedBy`* | *not claimed* |
+| *`binding-names-arrangement`* | *An arrangement binding names its arrangement, in `trov:arrangement`* | *not claimed* |
+| *`performance-attribute-warranted`* | *A performance attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`tro-attribute-warranted`* | *A TRO attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`custom-term-extends-class`* | *A custom term names the TROV class it extends, in `rdfs:subClassOf`* | *not claimed* |
 | *`created-with-single-tool`* | *A `trov:createdWith` names one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`tro-signing-mechanism-present`* | *The TRO names its signing mechanism* | *not claimed* |
@@ -321,6 +330,8 @@ The sections below give the status of each tier, then the status of each expecta
 | `custom-terms-not-trov` | Every `trov:customTerm` entry declares a term outside the TROV namespace | ✅ met |
 | `custom-term-superclasses-extensible` | Every custom term extends `trov:TRSCapabilityType` or `trov:TRPAttributeType` | ✅ met |
 | `trov-signing-mechanisms-predefined` | A signing mechanism is identified by reference, and a `trov:` one is one TROV predefines | ✅ met |
+| `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
+| `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
 | *`Tier 5 - DEFINES-TRS`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`trs-defined`* | *A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else* | *not claimed* |
@@ -330,6 +341,7 @@ The sections below give the status of each tier, then the status of each expecta
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
 | *`trov-objects-identified`* | *Every object typed with a TROV class carries an `@id`* | *not claimed* |
+| *`element-identified-and-typed`* | *Every element other than the TRO and TRS has an `@id` and is typed with its class* | *not claimed* |
 | *`tro-assembled-by-trs`* | *The TRO names its assembling system, typed as a TRS* | *not claimed* |
 | *`performance-attribute-warrants-absolute`* | *Every performance attribute refers to the capability warranting it by a compact or absolute IRI* | *not claimed* |
 | *`tro-composition-present`* | *The TRO has a composition* | *not claimed* |
@@ -338,6 +350,12 @@ The sections below give the status of each tier, then the status of each expecta
 | *`composition-identifies-artifacts`* | *The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array* | *not claimed* |
 | *`artifact-hashes-present`* | *Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one* | *not claimed* |
 | *`tro-arrangements-present`* | *The TRO has at least one arrangement, in a `trov:hasArrangement` array* | *not claimed* |
+| *`artifact-location-has-path-and-artifact`* | *An artifact location has a `trov:path` and a `trov:artifact`* | *not claimed* |
+| *`performance-conducted-by-trs`* | *A performance names the TRS that conducted it, in `trov:wasConductedBy`* | *not claimed* |
+| *`binding-names-arrangement`* | *An arrangement binding names its arrangement, in `trov:arrangement`* | *not claimed* |
+| *`performance-attribute-warranted`* | *A performance attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`tro-attribute-warranted`* | *A TRO attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`custom-term-extends-class`* | *A custom term names the TROV class it extends, in `rdfs:subClassOf`* | *not claimed* |
 | *`created-with-single-tool`* | *A `trov:createdWith` names one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`tro-signing-mechanism-present`* | *The TRO names its signing mechanism* | *not claimed* |
@@ -494,6 +512,8 @@ The sections below give the status of each tier, then the status of each expecta
 | `custom-terms-not-trov` | Every `trov:customTerm` entry declares a term outside the TROV namespace | ✅ met |
 | `custom-term-superclasses-extensible` | Every custom term extends `trov:TRSCapabilityType` or `trov:TRPAttributeType` | ✅ met |
 | `trov-signing-mechanisms-predefined` | A signing mechanism is identified by reference, and a `trov:` one is one TROV predefines | ✅ met |
+| `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
+| `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
 | *`Tier 5 - DEFINES-TRS`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`trs-defined`* | *A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else* | *not claimed* |
@@ -503,6 +523,7 @@ The sections below give the status of each tier, then the status of each expecta
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
 | *`trov-objects-identified`* | *Every object typed with a TROV class carries an `@id`* | *not claimed* |
+| *`element-identified-and-typed`* | *Every element other than the TRO and TRS has an `@id` and is typed with its class* | *not claimed* |
 | *`tro-assembled-by-trs`* | *The TRO names its assembling system, typed as a TRS* | *not claimed* |
 | *`performance-attribute-warrants-absolute`* | *Every performance attribute refers to the capability warranting it by a compact or absolute IRI* | *not claimed* |
 | *`tro-composition-present`* | *The TRO has a composition* | *not claimed* |
@@ -511,6 +532,12 @@ The sections below give the status of each tier, then the status of each expecta
 | *`composition-identifies-artifacts`* | *The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array* | *not claimed* |
 | *`artifact-hashes-present`* | *Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one* | *not claimed* |
 | *`tro-arrangements-present`* | *The TRO has at least one arrangement, in a `trov:hasArrangement` array* | *not claimed* |
+| *`artifact-location-has-path-and-artifact`* | *An artifact location has a `trov:path` and a `trov:artifact`* | *not claimed* |
+| *`performance-conducted-by-trs`* | *A performance names the TRS that conducted it, in `trov:wasConductedBy`* | *not claimed* |
+| *`binding-names-arrangement`* | *An arrangement binding names its arrangement, in `trov:arrangement`* | *not claimed* |
+| *`performance-attribute-warranted`* | *A performance attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`tro-attribute-warranted`* | *A TRO attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`custom-term-extends-class`* | *A custom term names the TROV class it extends, in `rdfs:subClassOf`* | *not claimed* |
 | *`created-with-single-tool`* | *A `trov:createdWith` names one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`tro-signing-mechanism-present`* | *The TRO names its signing mechanism* | *not claimed* |
@@ -667,6 +694,8 @@ The sections below give the status of each tier, then the status of each expecta
 | `custom-terms-not-trov` | Every `trov:customTerm` entry declares a term outside the TROV namespace | ✅ met |
 | `custom-term-superclasses-extensible` | Every custom term extends `trov:TRSCapabilityType` or `trov:TRPAttributeType` | ✅ met |
 | `trov-signing-mechanisms-predefined` | A signing mechanism is identified by reference, and a `trov:` one is one TROV predefines | ✅ met |
+| `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
+| `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
 | *`Tier 5 - DEFINES-TRS`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`trs-defined`* | *A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else* | *not claimed* |
@@ -676,6 +705,7 @@ The sections below give the status of each tier, then the status of each expecta
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
 | *`trov-objects-identified`* | *Every object typed with a TROV class carries an `@id`* | *not claimed* |
+| *`element-identified-and-typed`* | *Every element other than the TRO and TRS has an `@id` and is typed with its class* | *not claimed* |
 | *`tro-assembled-by-trs`* | *The TRO names its assembling system, typed as a TRS* | *not claimed* |
 | *`performance-attribute-warrants-absolute`* | *Every performance attribute refers to the capability warranting it by a compact or absolute IRI* | *not claimed* |
 | *`tro-composition-present`* | *The TRO has a composition* | *not claimed* |
@@ -684,6 +714,12 @@ The sections below give the status of each tier, then the status of each expecta
 | *`composition-identifies-artifacts`* | *The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array* | *not claimed* |
 | *`artifact-hashes-present`* | *Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one* | *not claimed* |
 | *`tro-arrangements-present`* | *The TRO has at least one arrangement, in a `trov:hasArrangement` array* | *not claimed* |
+| *`artifact-location-has-path-and-artifact`* | *An artifact location has a `trov:path` and a `trov:artifact`* | *not claimed* |
+| *`performance-conducted-by-trs`* | *A performance names the TRS that conducted it, in `trov:wasConductedBy`* | *not claimed* |
+| *`binding-names-arrangement`* | *An arrangement binding names its arrangement, in `trov:arrangement`* | *not claimed* |
+| *`performance-attribute-warranted`* | *A performance attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`tro-attribute-warranted`* | *A TRO attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`custom-term-extends-class`* | *A custom term names the TROV class it extends, in `rdfs:subClassOf`* | *not claimed* |
 | *`created-with-single-tool`* | *A `trov:createdWith` names one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`tro-signing-mechanism-present`* | *The TRO names its signing mechanism* | *not claimed* |
@@ -699,6 +735,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: times-zoned
 Detailed expectation: Every trov:startedAtTime and trov:endedAtTime carries its time zone: Z, or an offset of the form +hh:mm or -hh:mm.
 Defined in version: `trace-main`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `"2026-09-17T17:00:00"` | `/@graph/0/trov:hasPerformance/0/trov:startedAtTime` | a time carries its zone: Z, or an offset +hh:mm or -hh:mm |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a time carries its zone: Z, or an offset +hh:mm or -hh:mm |
+| **Problem** | `trov:startedAtTime` was expected to match pattern `(Z\|[+-][0-9]{2}:[0-9]{2})$` |
+| **Found** | `"2026-09-17T17:00:00"` |
+| **Where** | `/@graph/0/trov:hasPerformance/0/trov:startedAtTime` |

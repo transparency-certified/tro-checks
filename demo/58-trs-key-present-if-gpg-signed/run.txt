@@ -560,6 +560,10 @@ The sections below give the status of each tier, then the status of each expecta
 ### Unmet expectation: trs-key-present-if-gpg-signed
 Detailed expectation: Where the TRO names trov:GPGSigning as its signing mechanism, the TRS that assembled it carries a trov:publicKey.
 Defined in version: `trace-2026-04-19`
-| Found | Where | Expectation not met because |
-| --- | --- | --- |
-| `{"@id":"https://trs.example.org/demo/","@type":"trov:TrustedResearchSystem","trov:hasCapability":[{"@id":"https://trs.example.org/demo/capability/0","@type":"trov:CanProvideInternetIsolation"},{"@id":"https://trs.example.org/demo/capability/1","@type":"ex:CanLogAudits"}],"trov:customTerm":[{"@id":"ex:CanLogAudits","rdfs:subClassOf":{"@id":"trov:TRSCapabilityType"}},{"@id":"ex:AuditLogged","rdfs:subClassOf":{"@id":"trov:TRPAttributeType"}}]}` | `/@graph/0/trov:wasAssembledBy` | a TRO signed with trov:GPGSigning gives its TRS a trov:publicKey |
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a TRO signed with trov:GPGSigning gives its TRS a trov:publicKey |
+| **Problem** | `trov:wasAssembledBy` is missing the required member `trov:publicKey` |
+| **Found** | `{"@id":"https://trs.example.org/demo/","@type":"trov:TrustedResearchSystem","trov:hasCapability":[{"@id":"https://trs.example.org/demo/capability/0","@type":"trov:CanProvideInternetIsolation"},{"@id":"https://trs.example.org/demo/capability/1","@type":"ex:CanLogAudits"}],"trov:customTerm":[{"@id":"ex:CanLogAudits","rdfs:subClassOf":{"@id":"trov:TRSCapabilityType"}},{"@id":"ex:AuditLogged","rdfs:subClassOf":{"@id":"trov:TRPAttributeType"}}]}` |
+| **Where** | `/@graph/0/trov:wasAssembledBy` |
