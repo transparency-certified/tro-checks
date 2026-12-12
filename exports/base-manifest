@@ -91,6 +91,7 @@ versions/trace-main/capability-ids-absolute.schema.json versions/trace-main/capa
 versions/trace-main/creators-person-or-organization.schema.json versions/trace-main/creators-person-or-organization.schema.json versions/trace-main/creators-person-or-organization.schema.json
 versions/trace-main/hash-algorithms-permitted.schema.json versions/trace-main/hash-algorithms-permitted.schema.json versions/trace-main/hash-algorithms-permitted.schema.json
 versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json
+versions/trace-main/multivalued-property-in-array.schema.json versions/trace-main/multivalued-property-in-array.schema.json versions/trace-main/multivalued-property-in-array.schema.json
 versions/trace-main/performance-attribute-warrants-absolute.schema.json versions/trace-main/performance-attribute-warrants-absolute.schema.json versions/trace-main/performance-attribute-warrants-absolute.schema.json
 versions/trace-main/singleton-property-not-in-array.schema.json versions/trace-main/singleton-property-not-in-array.schema.json versions/trace-main/singleton-property-not-in-array.schema.json
 versions/trace-main/times-zoned.schema.json versions/trace-main/times-zoned.schema.json versions/trace-main/times-zoned.schema.json
