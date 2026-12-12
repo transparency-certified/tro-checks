@@ -1,0 +1,35 @@
+{
+    "@context": {
+        "trov": "https://w3id.org/trace/trov/0.1#"
+    },
+    "@graph": [
+        {
+            "@id": "tro",
+            "@type": "trov:TransparentResearchObject",
+            "trov:vocabularyVersion": "0.1",
+            "trov:signingMechanism": {
+                "@id": "trov:X509CMSSigning"
+            },
+            "trov:wasAssembledBy": {
+                "@id": "https://trs.example.org/demo/",
+                "@type": "trov:TrustedResearchSystem"
+            },
+            "trov:hasArrangement": [
+                {
+                    "@id": "arrangement/0",
+                    "@type": "trov:ArtifactArrangement",
+                    "trov:hasArtifactLocation": [
+                        {
+                            "@id": "arrangement/0/location/0",
+                            "@type": "trov:ArtifactLocation",
+                            "trov:artifact": {
+                                "@id": "composition/artifact/0"
+                            },
+                            "trov:path": "data.csv"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
