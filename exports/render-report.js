@@ -215,6 +215,20 @@ function stateConstraint(diagnostic) {
         }
         case 'const': return `${subject} was expected to be ${JSON.stringify(constraint.allowedValue)}`
         case 'pattern': return `${subject} was expected to match pattern \`${constraint.pattern}\``
+        case 'not': return `${subject} has a form the rule rules out`
+        case 'anyOf': return `${subject} matches none of the allowed forms`
+        case 'contains': return `${subject} has no member of the required form`
+        case 'minItems': case 'maxItems': {
+            const { limit } = { ...constraint, ...particulars }
+            if (keyword === 'minItems' && limit === 1) return `${subject} is empty`
+            const members = limit === 1 ? 'member' : 'members'
+            return `${subject} has ${keyword === 'minItems' ? 'fewer' : 'more'} than ${limit} ${members}`
+        }
+        case 'parse': return `${subject} does not parse as JSON`
+        case 'encoding': return `${subject} is not UTF-8`
+        case 'surrogate': return `${subject} has a \`\\u\` escape that does not spell a whole character`
+        case 'numberRange': return `${subject} is a number outside the range a double holds exactly`
+        case 'duplicateMember': return `${subject} repeats the member name \`${particulars.memberName}\``
         case 'maximum': case 'minimum': case 'exclusiveMaximum': case 'exclusiveMinimum':
             return `${subject} was expected to be ${constraint.comparison} ${constraint.limit}`
         case undefined: return `nothing is allowed where ${subject} is`
