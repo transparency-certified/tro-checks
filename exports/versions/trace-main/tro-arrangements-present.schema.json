@@ -1,0 +1,57 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/main/tro-arrangements-present.schema.json",
+    "title": "TRO arrangements present",
+    "description": "The TRO carries its artifact arrangements in trov:hasArrangement, an array of at least one.",
+    "summary": "The TRO has at least one arrangement, in a `trov:hasArrangement` array",
+    "requires": [
+        "tro-top-level-in-graph"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "type": "array",
+            "items": {
+                "if": {
+                    "type": "object",
+                    "required": [
+                        "@type"
+                    ],
+                    "properties": {
+                        "@type": {
+                            "anyOf": [
+                                {
+                                    "const": "trov:TransparentResearchObject"
+                                },
+                                {
+                                    "type": "array",
+                                    "contains": {
+                                        "const": "trov:TransparentResearchObject"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                "then": {
+                    "required": [
+                        "trov:hasArrangement"
+                    ],
+                    "properties": {
+                        "trov:hasArrangement": {
+                            "type": "array",
+                            "minItems": 1,
+                            "errorMessage": {
+                                "type": "trov:hasArrangement is an array of arrangements",
+                                "minItems": "trov:hasArrangement holds at least one arrangement"
+                            }
+                        }
+                    },
+                    "errorMessage": {
+                        "required": "a TRO carries its artifact arrangements, in trov:hasArrangement"
+                    }
+                }
+            }
+        }
+    }
+}

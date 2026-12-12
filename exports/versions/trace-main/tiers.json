@@ -94,6 +94,7 @@
             "composition-has-fingerprint",
             "composition-identifies-artifacts",
             "artifact-hashes-present",
+            "tro-arrangements-present",
             "created-with-single-tool",
             "trs-key-present-if-gpg-signed",
             "tro-signing-mechanism-present"
