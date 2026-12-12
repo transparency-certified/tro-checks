@@ -156,6 +156,12 @@ rather than the rows below.
 <tr><td nowrap><samp>composition-identifies-artifacts</samp></td><td>The TRO's composition, if any, names at least one artifact in a <code>trov:hasArtifact</code> array</td><td>all</td></tr>
 <tr><td nowrap><samp>artifact-hashes-present</samp></td><td>Every artifact in the composition carries a <code>trov:hash</code>, one hash or an array of at least one</td><td>all</td></tr>
 <tr><td nowrap><samp>tro-arrangements-present</samp></td><td>The TRO has at least one arrangement, in a <code>trov:hasArrangement</code> array</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>artifact-location-has-path-and-artifact</samp></td><td>An artifact location has a <code>trov:path</code> and a <code>trov:artifact</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>performance-conducted-by-trs</samp></td><td>A performance names the TRS that conducted it, in <code>trov:wasConductedBy</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>binding-names-arrangement</samp></td><td>An arrangement binding names its arrangement, in <code>trov:arrangement</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>performance-attribute-warranted</samp></td><td>A performance attribute has a <code>trov:warrantedBy</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>tro-attribute-warranted</samp></td><td>A TRO attribute has a <code>trov:warrantedBy</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>custom-term-extends-class</samp></td><td>A custom term names the TROV class it extends, in <code>rdfs:subClassOf</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>created-with-single-tool</samp></td><td>A <code>trov:createdWith</code> names one software tool, given as a node</td><td>all</td></tr>
 <tr><td nowrap><samp>trs-key-present-if-gpg-signed</samp></td><td>A TRO signed with <code>trov:GPGSigning</code> gives its TRS a <code>trov:publicKey</code></td><td>all</td></tr>
 <tr><td nowrap><samp>tro-signing-mechanism-present</samp></td><td>The TRO names its signing mechanism</td><td>from <code>trace-main</code></td></tr>

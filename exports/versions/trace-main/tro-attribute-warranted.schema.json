@@ -1,0 +1,77 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/main/tro-attribute-warranted.schema.json",
+    "title": "TRO attribute warranted",
+    "description": "A TRO attribute, a member of the TRO's trov:hasAttribute, has trov:warrantedBy.",
+    "summary": "A TRO attribute has a `trov:warrantedBy`",
+    "requires": [
+        "core-prefixes-pinned"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "$ref": "#/$defs/sweep"
+        }
+    },
+    "$defs": {
+        "sweep": {
+            "allOf": [
+                {
+                    "if": {
+                        "type": "object"
+                    },
+                    "then": {
+                        "properties": {
+                            "trov:hasAttribute": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-hasAttribute"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-hasAttribute"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            }
+                        },
+                        "additionalProperties": {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "type": "array"
+                    },
+                    "then": {
+                        "items": {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    }
+                }
+            ]
+        },
+        "value-trov-hasAttribute": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "required": [
+                    "trov:warrantedBy"
+                ],
+                "errorMessage": {
+                    "required": "a TRO attribute names what warrants it, in trov:warrantedBy"
+                }
+            }
+        }
+    }
+}

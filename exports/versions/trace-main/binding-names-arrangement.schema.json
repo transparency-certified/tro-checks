@@ -1,0 +1,110 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/main/binding-names-arrangement.schema.json",
+    "title": "Binding names arrangement",
+    "description": "An arrangement binding, a value of a performance's trov:accessedArrangement or trov:contributedToArrangement, has trov:arrangement.",
+    "summary": "An arrangement binding names its arrangement, in `trov:arrangement`",
+    "requires": [
+        "core-prefixes-pinned"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "$ref": "#/$defs/sweep"
+        }
+    },
+    "$defs": {
+        "sweep": {
+            "allOf": [
+                {
+                    "if": {
+                        "type": "object"
+                    },
+                    "then": {
+                        "properties": {
+                            "trov:accessedArrangement": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-accessedArrangement"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-accessedArrangement"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:contributedToArrangement": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-contributedToArrangement"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-contributedToArrangement"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            }
+                        },
+                        "additionalProperties": {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "type": "array"
+                    },
+                    "then": {
+                        "items": {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    }
+                }
+            ]
+        },
+        "value-trov-accessedArrangement": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "required": [
+                    "trov:arrangement"
+                ],
+                "errorMessage": {
+                    "required": "an arrangement binding names its arrangement, in trov:arrangement"
+                }
+            }
+        },
+        "value-trov-contributedToArrangement": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "required": [
+                    "trov:arrangement"
+                ],
+                "errorMessage": {
+                    "required": "an arrangement binding names its arrangement, in trov:arrangement"
+                }
+            }
+        }
+    }
+}

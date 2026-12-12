@@ -1,0 +1,77 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/main/performance-attribute-warranted.schema.json",
+    "title": "Performance attribute warranted",
+    "description": "A performance attribute, a member of a performance's trov:hasPerformanceAttribute, has trov:warrantedBy.",
+    "summary": "A performance attribute has a `trov:warrantedBy`",
+    "requires": [
+        "core-prefixes-pinned"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "$ref": "#/$defs/sweep"
+        }
+    },
+    "$defs": {
+        "sweep": {
+            "allOf": [
+                {
+                    "if": {
+                        "type": "object"
+                    },
+                    "then": {
+                        "properties": {
+                            "trov:hasPerformanceAttribute": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-hasPerformanceAttribute"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-hasPerformanceAttribute"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            }
+                        },
+                        "additionalProperties": {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "type": "array"
+                    },
+                    "then": {
+                        "items": {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    }
+                }
+            ]
+        },
+        "value-trov-hasPerformanceAttribute": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "required": [
+                    "trov:warrantedBy"
+                ],
+                "errorMessage": {
+                    "required": "a performance attribute names what warrants it, in trov:warrantedBy"
+                }
+            }
+        }
+    }
+}

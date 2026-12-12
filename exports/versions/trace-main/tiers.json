@@ -97,6 +97,12 @@
             "composition-identifies-artifacts",
             "artifact-hashes-present",
             "tro-arrangements-present",
+            "artifact-location-has-path-and-artifact",
+            "performance-conducted-by-trs",
+            "binding-names-arrangement",
+            "performance-attribute-warranted",
+            "tro-attribute-warranted",
+            "custom-term-extends-class",
             "created-with-single-tool",
             "trs-key-present-if-gpg-signed",
             "tro-signing-mechanism-present"
