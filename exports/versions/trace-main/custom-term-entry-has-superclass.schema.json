@@ -2,8 +2,8 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/custom-term-entry-has-superclass.schema.json",
     "title": "Custom term entry has superclass",
-    "description": "A custom term, a member of the TRS's trov:customTerm, has rdfs:subClassOf.",
-    "summary": "A custom term names the TROV class it extends, in `rdfs:subClassOf`",
+    "description": "A trov:customTerm entry has an rdfs:subClassOf that references the superclass of the term the entry defines.",
+    "summary": "A `trov:customTerm` entry has an `rdfs:subClassOf` that references a superclass",
     "requires": ["core-prefixes-pinned"],
     "type": "object",
     "properties": { "@graph": { "$ref": "#/$defs/sweep" } },
@@ -17,7 +17,7 @@
         },
         "custom-term": {
             "required": ["rdfs:subClassOf"],
-            "errorMessage": { "required": "a custom term names the TROV class it extends, in rdfs:subClassOf" },
+            "errorMessage": { "required": "a trov:customTerm entry has an rdfs:subClassOf that references a superclass" },
             "items": { "$ref": "#/$defs/custom-term" }
         }
     }

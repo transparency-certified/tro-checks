@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/trs-id-web-url.schema.json",
     "title": "TRS id web URL",
-    "description": "The @id of the TRS the document defines is an https or http URL, written out in full rather than as a compact IRI, so that it is the same wherever the TRS is defined and can lead to a description of the system.",
+    "description": "The TRS's @id is an https or http URL, written in full rather than as a compact IRI.",
     "summary": "The TRS is identified by an `https` or `http` URL",
     "requires": [
         "trs-defined"

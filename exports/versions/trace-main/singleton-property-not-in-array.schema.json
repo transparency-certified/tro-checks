@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/singleton-property-not-in-array.schema.json",
     "title": "Singleton property not in array",
-    "description": "A property that can hold only one value, as the field tables of the TRO Declaration Format give it, is written as that value, never as an array: among them trov:vocabularyVersion, trov:signingMechanism, trov:wasConductedBy, trov:path, and the @type of every element but the TRO, the TRS and an artifact.",
+    "description": "A property that can hold only one value is written as that value, never as an array.",
     "summary": "A property that can hold only one value is not written as an array",
     "requires": ["core-prefixes-pinned"],
     "type": "object",

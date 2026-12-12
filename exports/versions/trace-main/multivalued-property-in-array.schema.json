@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/multivalued-property-in-array.schema.json",
     "title": "Multivalued property in array",
-    "description": "A property that can hold several values, as the field tables of the TRO Declaration Format give it, is written as an array even when it holds one: trov:hasPerformance, trov:hasAttribute, trov:hasCapability, trov:customTerm, trov:hasArtifactLocation and trov:hasPerformanceAttribute.",
+    "description": "A property that can hold several values is written as an array, even when it holds one.",
     "summary": "A property that can hold several values is written as an array, even when it holds one",
     "requires": ["core-prefixes-pinned"],
     "type": "object",

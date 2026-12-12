@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/tro-assembled-by-trs.schema.json",
     "title": "TRO assembled by TRS",
-    "description": "The TRO names the system that assembled it, either defined in place and typed trov:TrustedResearchSystem, or referred to by its @id alone. That a referred-to TRS is defined, at the top of the @graph, is trs-defined's to check.",
+    "description": "The value of the TRO's trov:wasAssembledBy is the TRS, or a reference to the TRS by its @id.",
     "summary": "The TRO names its assembling system, typed as a TRS",
     "requires": [
         "tro-top-level-in-graph"
