@@ -96,7 +96,7 @@
         "description": "A TRO declaration with the structure the TRACE Specification requires, whose references resolve within it",
         "expectations": [
             "tro-top-level-in-graph",
-            "trov-objects-identified",
+            "trov-element-identified",
             "element-identified-and-typed",
             "tro-assembled-by-trs",
             "trs-reference-resolves-to-definition",

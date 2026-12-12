@@ -102,6 +102,7 @@ versions/trace-main/member-name-expands-to-iri.parse.json versions/trace-main/me
 versions/trace-main/member-prefix-defined.parse.json versions/trace-main/member-prefix-defined.parse.json versions/trace-main/member-prefix-defined.parse.json
 versions/trace-main/multivalued-property-in-array.schema.json versions/trace-main/multivalued-property-in-array.schema.json versions/trace-main/multivalued-property-in-array.schema.json
 versions/trace-main/node-defined-once.parse.json versions/trace-main/node-defined-once.parse.json versions/trace-main/node-defined-once.parse.json
+versions/trace-main/node-ids-present.schema.json versions/trace-main/node-ids-present.schema.json versions/trace-main/node-ids-present.schema.json
 versions/trace-main/performance-attribute-warranted.schema.json versions/trace-main/performance-attribute-warranted.schema.json versions/trace-main/performance-attribute-warranted.schema.json
 versions/trace-main/performance-attribute-warrants-absolute.schema.json versions/trace-main/performance-attribute-warrants-absolute.schema.json versions/trace-main/performance-attribute-warrants-absolute.schema.json
 versions/trace-main/performance-conducted-by-trs.schema.json versions/trace-main/performance-conducted-by-trs.schema.json versions/trace-main/performance-conducted-by-trs.schema.json
@@ -114,6 +115,7 @@ versions/trace-main/tro-attribute-warranted.schema.json versions/trace-main/tro-
 versions/trace-main/tro-composition-present.schema.json versions/trace-main/tro-composition-present.schema.json versions/trace-main/tro-composition-present.schema.json
 versions/trace-main/tro-signing-mechanism-present.schema.json versions/trace-main/tro-signing-mechanism-present.schema.json versions/trace-main/tro-signing-mechanism-present.schema.json
 versions/trace-main/trov-capabilities-predefined.schema.json versions/trace-main/trov-capabilities-predefined.schema.json versions/trace-main/trov-capabilities-predefined.schema.json
+versions/trace-main/trov-element-identified.schema.json versions/trace-main/trov-element-identified.schema.json versions/trace-main/trov-element-identified.schema.json
 versions/trace-main/trov-performance-attributes-predefined.schema.json versions/trace-main/trov-performance-attributes-predefined.schema.json versions/trace-main/trov-performance-attributes-predefined.schema.json
 versions/trace-main/trov-signing-mechanisms-predefined.schema.json versions/trace-main/trov-signing-mechanisms-predefined.schema.json versions/trace-main/trov-signing-mechanisms-predefined.schema.json
 versions/trace-main/trov-terms-known.schema.json versions/trace-main/trov-terms-known.schema.json versions/trace-main/trov-terms-known.schema.json

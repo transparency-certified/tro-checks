@@ -155,7 +155,7 @@ rather than the rows below.
 <tr><th colspan="3" align="left"><br><samp>Tier&nbsp;6&nbsp;&#8209;&nbsp;STANDALONE&#8209;TRO</samp></th></tr>
 <tr><th align="left">Expectation</th><th align="left">What it requires</th><th align="left">Versions</th></tr>
 <tr><td nowrap><samp>tro-top-level-in-graph</samp></td><td>The TRO is a top-level member of the <code>@graph</code></td><td>all</td></tr>
-<tr><td nowrap><samp>trov-objects-identified</samp></td><td>Every object typed with a TROV class carries an <code>@id</code></td><td>all</td></tr>
+<tr><td nowrap><samp>trov-element-identified</samp></td><td>Every object typed with a TROV class carries an <code>@id</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>element-identified-and-typed</samp></td><td>A TRO element has an <code>@id</code> and an <code>@type</code> naming its class</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-assembled-by-trs</samp></td><td>The TRO names its assembling system, typed as a TRS</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>trs-reference-resolves-to-definition</samp></td><td>A TRO that refers to its TRS by <code>@id</code> names the TRS the document defines</td><td>from <code>trace-main</code></td></tr>
@@ -183,7 +183,7 @@ rather than the rows below.
 <tr><td nowrap><samp>base-has-path</samp></td><td>The <code>@base</code> names something below the host, not the host alone</td><td>all</td></tr>
 <tr><td nowrap><samp>base-host-lowercase</samp></td><td>The <code>@base</code> host is lowercase</td><td>all</td></tr>
 <tr><td nowrap><samp>base-host-ownable</samp></td><td>The <code>@base</code> host is a domain name the minter could hold, not a reserved or documentation name</td><td>all</td></tr>
-<tr><td nowrap><samp>node-ids-present</samp></td><td>Every node carries an explicit <code>@id</code></td><td>all</td></tr>
+<tr><td nowrap><samp>node-ids-present</samp></td><td>Every node carries an explicit <code>@id</code></td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>blank-node-ids-absent</samp></td><td>No <code>@id</code> is a blank node identifier</td><td>all</td></tr>
 </tbody>
 </table>
