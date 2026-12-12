@@ -105,7 +105,7 @@
             "binding-names-arrangement",
             "performance-attribute-warranted",
             "tro-attribute-warranted",
-            "custom-term-extends-class",
+            "custom-term-entry-has-superclass",
             "created-with-single-tool",
             "trs-key-present-if-gpg-signed",
             "tro-signing-mechanism-present"

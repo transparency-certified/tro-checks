@@ -164,7 +164,7 @@ rather than the rows below.
 <tr><td nowrap><samp>binding-names-arrangement</samp></td><td>An arrangement binding names its arrangement, in <code>trov:arrangement</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>performance-attribute-warranted</samp></td><td>A performance attribute has a <code>trov:warrantedBy</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-attribute-warranted</samp></td><td>A TRO attribute has a <code>trov:warrantedBy</code></td><td>from <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>custom-term-extends-class</samp></td><td>A custom term names the TROV class it extends, in <code>rdfs:subClassOf</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>custom-term-entry-has-superclass</samp></td><td>A custom term names the TROV class it extends, in <code>rdfs:subClassOf</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>created-with-single-tool</samp></td><td>A <code>trov:createdWith</code> names one software tool, given as a node</td><td>all</td></tr>
 <tr><td nowrap><samp>trs-key-present-if-gpg-signed</samp></td><td>A TRO signed with <code>trov:GPGSigning</code> gives its TRS a <code>trov:publicKey</code></td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-signing-mechanism-present</samp></td><td>The TRO names its signing mechanism</td><td>from <code>trace-main</code></td></tr>

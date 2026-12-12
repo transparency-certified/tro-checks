@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://w3id.org/trace/tro/main/custom-term-extends-class.schema.json",
-    "title": "Custom term extends class",
+    "$id": "https://w3id.org/trace/tro/main/custom-term-entry-has-superclass.schema.json",
+    "title": "Custom term entry has superclass",
     "description": "A custom term, a member of the TRS's trov:customTerm, has rdfs:subClassOf.",
     "summary": "A custom term names the TROV class it extends, in `rdfs:subClassOf`",
     "requires": ["core-prefixes-pinned"],
