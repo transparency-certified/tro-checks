@@ -1,0 +1,791 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/main/singleton-property-not-in-array.schema.json",
+    "title": "Singleton property not in array",
+    "description": "A property that holds at most one value, as the field tables of the TRO Declaration Format give it, is written as that value, never as an array: among them trov:vocabularyVersion, trov:signingMechanism, trov:wasConductedBy, trov:path, and the @type of every element but the TRO, the TRS and an artifact.",
+    "summary": "A property that holds at most one value is not written as an array",
+    "requires": [
+        "core-prefixes-pinned"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "$ref": "#/$defs/sweep"
+        }
+    },
+    "$defs": {
+        "sweep": {
+            "allOf": [
+                {
+                    "if": {
+                        "type": "object"
+                    },
+                    "then": {
+                        "properties": {
+                            "trov:vocabularyVersion": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/$defs/value-trov-vocabularyVersion"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:signingMechanism": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/$defs/value-trov-signingMechanism"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:wasAssembledBy": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-wasAssembledBy"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-wasAssembledBy"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:wasTimestampedBy": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-wasTimestampedBy"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-wasTimestampedBy"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "schema:creator": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/$defs/value-schema-creator"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "schema:dateCreated": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/$defs/value-schema-dateCreated"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:publicKey": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/$defs/value-trov-publicKey"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:mimeType": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/$defs/value-trov-mimeType"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:artifact": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/$defs/value-trov-artifact"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:path": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/$defs/value-trov-path"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:wasConductedBy": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/$defs/value-trov-wasConductedBy"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:startedAtTime": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/$defs/value-trov-startedAtTime"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:endedAtTime": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/$defs/value-trov-endedAtTime"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:arrangement": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/$defs/value-trov-arrangement"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:boundTo": {
+                                "allOf": [
+                                    {
+                                        "$ref": "#/$defs/value-trov-boundTo"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:hasComposition": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-hasComposition"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-hasComposition"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:hasFingerprint": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-hasFingerprint"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-hasFingerprint"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:hasArrangement": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-hasArrangement"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-hasArrangement"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:hasArtifactLocation": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-hasArtifactLocation"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-hasArtifactLocation"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:hasPerformance": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-hasPerformance"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-hasPerformance"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:accessedArrangement": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-accessedArrangement"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-accessedArrangement"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:contributedToArrangement": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-contributedToArrangement"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-contributedToArrangement"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:hasCapability": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-hasCapability"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-hasCapability"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:hasPerformanceAttribute": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-hasPerformanceAttribute"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-hasPerformanceAttribute"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:hasAttribute": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-hasAttribute"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-hasAttribute"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            },
+                            "trov:customTerm": {
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "type": "array"
+                                        },
+                                        "then": {
+                                            "items": {
+                                                "$ref": "#/$defs/value-trov-customTerm"
+                                            }
+                                        },
+                                        "else": {
+                                            "$ref": "#/$defs/value-trov-customTerm"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/sweep"
+                                    }
+                                ]
+                            }
+                        },
+                        "additionalProperties": {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "type": "array"
+                    },
+                    "then": {
+                        "items": {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    }
+                }
+            ]
+        },
+        "value-trov-vocabularyVersion": {
+            "not": {
+                "type": "array"
+            },
+            "errorMessage": {
+                "not": "trov:vocabularyVersion holds one value, not an array"
+            }
+        },
+        "value-trov-signingMechanism": {
+            "not": {
+                "type": "array"
+            },
+            "errorMessage": {
+                "not": "trov:signingMechanism holds one value, not an array"
+            }
+        },
+        "value-trov-wasAssembledBy": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "properties": {
+                    "schema:name": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the schema:name of a TRS holds one value, not an array"
+                        }
+                    },
+                    "schema:description": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the schema:description of a TRS holds one value, not an array"
+                        }
+                    }
+                }
+            }
+        },
+        "value-trov-wasTimestampedBy": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "properties": {
+                    "@type": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the @type of a timestamping authority holds one value, not an array"
+                        }
+                    }
+                }
+            }
+        },
+        "value-schema-creator": {
+            "not": {
+                "type": "array"
+            },
+            "errorMessage": {
+                "not": "schema:creator holds one value, not an array"
+            }
+        },
+        "value-schema-dateCreated": {
+            "not": {
+                "type": "array"
+            },
+            "errorMessage": {
+                "not": "schema:dateCreated holds one value, not an array"
+            }
+        },
+        "value-trov-publicKey": {
+            "not": {
+                "type": "array"
+            },
+            "errorMessage": {
+                "not": "trov:publicKey holds one value, not an array"
+            }
+        },
+        "value-trov-mimeType": {
+            "not": {
+                "type": "array"
+            },
+            "errorMessage": {
+                "not": "trov:mimeType holds one value, not an array"
+            }
+        },
+        "value-trov-artifact": {
+            "not": {
+                "type": "array"
+            },
+            "errorMessage": {
+                "not": "trov:artifact holds one value, not an array"
+            }
+        },
+        "value-trov-path": {
+            "not": {
+                "type": "array"
+            },
+            "errorMessage": {
+                "not": "trov:path holds one value, not an array"
+            }
+        },
+        "value-trov-wasConductedBy": {
+            "not": {
+                "type": "array"
+            },
+            "errorMessage": {
+                "not": "trov:wasConductedBy holds one value, not an array"
+            }
+        },
+        "value-trov-startedAtTime": {
+            "not": {
+                "type": "array"
+            },
+            "errorMessage": {
+                "not": "trov:startedAtTime holds one value, not an array"
+            }
+        },
+        "value-trov-endedAtTime": {
+            "not": {
+                "type": "array"
+            },
+            "errorMessage": {
+                "not": "trov:endedAtTime holds one value, not an array"
+            }
+        },
+        "value-trov-arrangement": {
+            "not": {
+                "type": "array"
+            },
+            "errorMessage": {
+                "not": "trov:arrangement holds one value, not an array"
+            }
+        },
+        "value-trov-boundTo": {
+            "not": {
+                "type": "array"
+            },
+            "errorMessage": {
+                "not": "trov:boundTo holds one value, not an array"
+            }
+        },
+        "value-trov-hasComposition": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "properties": {
+                    "@type": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the @type of a composition holds one value, not an array"
+                        }
+                    }
+                }
+            }
+        },
+        "value-trov-hasFingerprint": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "properties": {
+                    "@type": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the @type of a fingerprint holds one value, not an array"
+                        }
+                    }
+                }
+            }
+        },
+        "value-trov-hasArrangement": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "properties": {
+                    "@type": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the @type of an arrangement holds one value, not an array"
+                        }
+                    },
+                    "rdfs:comment": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the rdfs:comment of an arrangement holds one value, not an array"
+                        }
+                    }
+                }
+            }
+        },
+        "value-trov-hasArtifactLocation": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "properties": {
+                    "@type": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the @type of an artifact location holds one value, not an array"
+                        }
+                    }
+                }
+            }
+        },
+        "value-trov-hasPerformance": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "properties": {
+                    "@type": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the @type of a performance holds one value, not an array"
+                        }
+                    },
+                    "rdfs:comment": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the rdfs:comment of a performance holds one value, not an array"
+                        }
+                    }
+                }
+            }
+        },
+        "value-trov-accessedArrangement": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "properties": {
+                    "@type": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the @type of an arrangement binding holds one value, not an array"
+                        }
+                    }
+                }
+            }
+        },
+        "value-trov-contributedToArrangement": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "properties": {
+                    "@type": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the @type of an arrangement binding holds one value, not an array"
+                        }
+                    }
+                }
+            }
+        },
+        "value-trov-hasCapability": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "properties": {
+                    "@type": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the @type of a capability holds one value, not an array"
+                        }
+                    }
+                }
+            }
+        },
+        "value-trov-hasPerformanceAttribute": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "properties": {
+                    "@type": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the @type of a performance attribute holds one value, not an array"
+                        }
+                    },
+                    "trov:warrantedBy": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the trov:warrantedBy of a performance attribute holds one value, not an array"
+                        }
+                    }
+                }
+            }
+        },
+        "value-trov-hasAttribute": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "properties": {
+                    "@type": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the @type of a TRO attribute holds one value, not an array"
+                        }
+                    }
+                }
+            }
+        },
+        "value-trov-customTerm": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "properties": {
+                    "rdfs:subClassOf": {
+                        "not": {
+                            "type": "array"
+                        },
+                        "errorMessage": {
+                            "not": "the rdfs:subClassOf of a custom term holds one value, not an array"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

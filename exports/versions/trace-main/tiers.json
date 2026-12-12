@@ -69,7 +69,8 @@
             "trov-tro-attributes-predefined",
             "custom-terms-not-trov",
             "custom-term-superclasses-extensible",
-            "trov-signing-mechanisms-predefined"
+            "trov-signing-mechanisms-predefined",
+            "singleton-property-not-in-array"
         ]
     },
     {
