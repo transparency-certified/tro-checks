@@ -156,7 +156,7 @@ rather than the rows below.
 <tr><th align="left">Expectation</th><th align="left">What it requires</th><th align="left">Versions</th></tr>
 <tr><td nowrap><samp>tro-top-level-in-graph</samp></td><td>The TRO is a top-level member of the <code>@graph</code></td><td>all</td></tr>
 <tr><td nowrap><samp>trov-element-identified</samp></td><td>A TROV element has an <code>@id</code></td><td>from <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>element-identified-and-typed</samp></td><td>A TRO element has an <code>@id</code> and an <code>@type</code> naming its class</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>trov-element-typed</samp></td><td>A TROV element has an <code>@type</code> that references its TROV class</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-assembled-by-trs</samp></td><td>The TRO names its assembling system, typed as a TRS</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>trs-reference-resolves-to-definition</samp></td><td>A TRO that refers to its TRS by <code>@id</code> names the TRS the document defines</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>performance-attribute-warrants-absolute</samp></td><td>Every performance attribute refers to the capability warranting it by a compact or absolute IRI</td><td>from <code>trace-main</code></td></tr>
@@ -171,6 +171,7 @@ rather than the rows below.
 <tr><td nowrap><samp>binding-names-arrangement</samp></td><td>An arrangement binding names its arrangement, in <code>trov:arrangement</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>performance-attribute-warranted</samp></td><td>A performance attribute has a <code>trov:warrantedBy</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-attribute-warranted</samp></td><td>A TRO attribute has a <code>trov:warrantedBy</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>custom-term-entry-identified</samp></td><td>A <code>trov:customTerm</code> entry has an <code>@id</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>custom-term-entry-has-superclass</samp></td><td>A <code>trov:customTerm</code> entry has an <code>rdfs:subClassOf</code> that references a superclass</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>created-with-single-tool</samp></td><td>A <code>trov:createdWith</code> names one software tool, given as a node</td><td>all</td></tr>
 <tr><td nowrap><samp>trs-key-present-if-gpg-signed</samp></td><td>A TRO signed with <code>trov:GPGSigning</code> gives its TRS a <code>trov:publicKey</code></td><td>redefined in <code>trace-main</code></td></tr>

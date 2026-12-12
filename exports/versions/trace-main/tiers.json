@@ -97,7 +97,7 @@
         "expectations": [
             "tro-top-level-in-graph",
             "trov-element-identified",
-            "element-identified-and-typed",
+            "trov-element-typed",
             "tro-assembled-by-trs",
             "trs-reference-resolves-to-definition",
             "performance-attribute-warrants-absolute",
@@ -112,6 +112,7 @@
             "binding-names-arrangement",
             "performance-attribute-warranted",
             "tro-attribute-warranted",
+            "custom-term-entry-identified",
             "custom-term-entry-has-superclass",
             "created-with-single-tool",
             "trs-key-present-if-gpg-signed",
