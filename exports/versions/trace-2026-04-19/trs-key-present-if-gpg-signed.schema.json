@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://w3id.org/trace/tro/2026-04-19/gpg-signing-key-present.schema.json",
-    "title": "GPG signing key present",
+    "$id": "https://w3id.org/trace/tro/2026-04-19/trs-key-present-if-gpg-signed.schema.json",
+    "title": "TRS key present if GPG signed",
     "description": "Where the TRO names trov:GPGSigning as its signing mechanism, the TRS that assembled it carries a trov:publicKey.",
     "summary": "A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`",
     "requires": [

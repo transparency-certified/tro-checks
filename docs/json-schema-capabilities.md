@@ -59,7 +59,7 @@ Every expectation listed uses `dialect-declaration` (`22`), `id-and-anchor` (`13
 | 6 | `composition-identifies-artifacts` | `type-applicability` (`05`), `properties` (`02`), `required` (`04`), `items` (`03`), `min-items` (`03`), `if-then-else` (`11`) |
 | 6 | `artifact-hashes-present` | `type-applicability` (`05`), `properties` (`02`), `required` (`04`), `items` (`03`), `min-items` (`03`), `if-then-else` (`11`) |
 | 6 | `created-with-single-tool` | `type-applicability` (`05`), `properties` (`02`), `items` (`03`), `not` (`08`), `if-then-else` (`11`) |
-| 6 | `gpg-signing-key-present` | `type-applicability` (`05`), `properties` (`02`), `required` (`04`), `items` (`03`), `const` (`10`), `contains` (`18`), `anyOf` (`08`), `if-then-else` (`11`) |
+| 6 | `trs-key-present-if-gpg-signed` | `type-applicability` (`05`), `properties` (`02`), `required` (`04`), `items` (`03`), `const` (`10`), `contains` (`18`), `anyOf` (`08`), `if-then-else` (`11`) |
 | 7 | `base-declared` | `type-applicability` (`05`), `properties` (`02`), `required` (`04`), `contains` (`18`), `if-then-else` (`11`) |
 | 7 | `base-has-path` | `type-applicability` (`05`), `properties` (`02`), `items` (`03`), `additional-properties` (`09`), `if-then-else` (`11`), `defs-and-ref` (`12`), `recursive-ref` (`17`), `pattern` (`07`) |
 | 7 | `base-host-lowercase` | `type-applicability` (`05`), `properties` (`02`), `items` (`03`), `additional-properties` (`09`), `if-then-else` (`11`), `defs-and-ref` (`12`), `recursive-ref` (`17`), `pattern` (`07`), `not` (`08`) |

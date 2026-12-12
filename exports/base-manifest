@@ -56,7 +56,7 @@ versions/trace-2026-04-19/custom-terms-not-trov.schema.json versions/trace-2026-
 versions/trace-2026-04-19/disallowed-context-keywords-absent.schema.json versions/trace-2026-04-19/disallowed-context-keywords-absent.schema.json versions/trace-2026-04-19/disallowed-context-keywords-absent.schema.json
 versions/trace-2026-04-19/disallowed-node-keywords-absent.schema.json versions/trace-2026-04-19/disallowed-node-keywords-absent.schema.json versions/trace-2026-04-19/disallowed-node-keywords-absent.schema.json
 versions/trace-2026-04-19/duplicate-member-names-absent.schema.json versions/trace-2026-04-19/duplicate-member-names-absent.schema.json versions/trace-2026-04-19/duplicate-member-names-absent.schema.json
-versions/trace-2026-04-19/gpg-signing-key-present.schema.json versions/trace-2026-04-19/gpg-signing-key-present.schema.json versions/trace-2026-04-19/gpg-signing-key-present.schema.json
+versions/trace-2026-04-19/trs-key-present-if-gpg-signed.schema.json versions/trace-2026-04-19/trs-key-present-if-gpg-signed.schema.json versions/trace-2026-04-19/trs-key-present-if-gpg-signed.schema.json
 versions/trace-2026-04-19/graph-at-root-only.schema.json versions/trace-2026-04-19/graph-at-root-only.schema.json versions/trace-2026-04-19/graph-at-root-only.schema.json
 versions/trace-2026-04-19/graph-object-or-array.schema.json versions/trace-2026-04-19/graph-object-or-array.schema.json versions/trace-2026-04-19/graph-object-or-array.schema.json
 versions/trace-2026-04-19/hash-algorithms-permitted.schema.json versions/trace-2026-04-19/hash-algorithms-permitted.schema.json versions/trace-2026-04-19/hash-algorithms-permitted.schema.json

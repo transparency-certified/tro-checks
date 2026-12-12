@@ -89,7 +89,7 @@
             "composition-identifies-artifacts",
             "artifact-hashes-present",
             "created-with-single-tool",
-            "gpg-signing-key-present"
+            "trs-key-present-if-gpg-signed"
         ]
     },
     {
