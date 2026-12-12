@@ -79,7 +79,7 @@
         "description": "JSON-LD that defines a Trusted Research System, identified by an absolute IRI",
         "expectations": [
             "trs-defined",
-            "trs-id-absolute",
+            "trs-id-web-url",
             "capability-ids-absolute"
         ]
     },
