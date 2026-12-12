@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/tro-assembled-by-trs.schema.json",
     "title": "TRO assembled by TRS",
-    "description": "The TRO names the system that assembled it, and that system is typed trov:TrustedResearchSystem.",
+    "description": "The TRO names the system that assembled it, either defined in place and typed trov:TrustedResearchSystem, or referred to by its @id alone. That a referred-to TRS is defined, at the top of the @graph, is trs-defined's to check.",
     "summary": "The TRO names its assembling system, typed as a TRS",
     "requires": [
         "tro-top-level-in-graph"
@@ -40,32 +40,41 @@
                     "properties": {
                         "trov:wasAssembledBy": {
                             "type": "object",
-                            "required": [
-                                "@type"
-                            ],
-                            "properties": {
-                                "@type": {
-                                    "if": {
-                                        "type": "array"
-                                    },
-                                    "then": {
-                                        "contains": {
-                                            "const": "trov:TrustedResearchSystem"
+                            "if": {
+                                "required": [
+                                    "@type"
+                                ]
+                            },
+                            "then": {
+                                "properties": {
+                                    "@type": {
+                                        "if": {
+                                            "type": "array"
                                         },
-                                        "errorMessage": {
-                                            "contains": "the assembling system is typed trov:TrustedResearchSystem"
-                                        }
-                                    },
-                                    "else": {
-                                        "const": "trov:TrustedResearchSystem",
-                                        "errorMessage": {
-                                            "const": "the assembling system is typed trov:TrustedResearchSystem"
+                                        "then": {
+                                            "contains": {
+                                                "const": "trov:TrustedResearchSystem"
+                                            },
+                                            "errorMessage": {
+                                                "contains": "the assembling system is typed trov:TrustedResearchSystem"
+                                            }
+                                        },
+                                        "else": {
+                                            "const": "trov:TrustedResearchSystem",
+                                            "errorMessage": {
+                                                "const": "the assembling system is typed trov:TrustedResearchSystem"
+                                            }
                                         }
                                     }
                                 }
                             },
-                            "errorMessage": {
-                                "required": "the assembling system carries an @type"
+                            "else": {
+                                "required": [
+                                    "@id"
+                                ],
+                                "errorMessage": {
+                                    "required": "the assembling system is defined in place, with an @type, or referred to by its @id"
+                                }
                             }
                         }
                     },
