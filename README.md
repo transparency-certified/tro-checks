@@ -112,6 +112,12 @@ rather than the rows below.
 <tr><td nowrap><samp>context-assigns-only-datatypes-to-properties</samp></td><td>The only thing the <code>@context</code> assigns to a property is the datatype of its values</td><td>all</td></tr>
 <tr><td nowrap><samp>context-datatypes-named-by-iri</samp></td><td>Every datatype the <code>@context</code> gives a property is named by a prefixed or absolute IRI</td><td>all</td></tr>
 <tr><td nowrap><samp>types-prefixed-or-absolute</samp></td><td>Every <code>@type</code> value is a prefixed or absolute IRI</td><td>all</td></tr>
+<tr><td nowrap><samp>member-name-expands-to-iri</samp></td><td>A member name is a keyword or expands to an IRI</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>member-prefix-defined</samp></td><td>A compact member name uses a prefix the <code>@context</code> defines</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>value-not-null</samp></td><td>A member value is not <code>null</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>array-value-not-repeated</samp></td><td>An array contains each value once</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>node-defined-once</samp></td><td>A node with an <code>@id</code> is defined in one place</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>triples-match-member-values</samp></td><td>Every member value corresponds to its own triple</td><td>from <code>trace-main</code></td></tr>
 </tbody>
 <tbody>
 <tr><th colspan="3" align="left"><br><samp>Tier&nbsp;4&nbsp;&#8209;&nbsp;USES&#8209;TROV&#8209;CORRECTLY</samp></th></tr>
@@ -149,7 +155,7 @@ rather than the rows below.
 <tr><th align="left">Expectation</th><th align="left">What it requires</th><th align="left">Versions</th></tr>
 <tr><td nowrap><samp>tro-top-level-in-graph</samp></td><td>The TRO is a top-level member of the <code>@graph</code></td><td>all</td></tr>
 <tr><td nowrap><samp>trov-objects-identified</samp></td><td>Every object typed with a TROV class carries an <code>@id</code></td><td>all</td></tr>
-<tr><td nowrap><samp>element-identified-and-typed</samp></td><td>Every element other than the TRO and TRS has an <code>@id</code> and is typed with its class</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>element-identified-and-typed</samp></td><td>A TRO element has an <code>@id</code> and an <code>@type</code> naming its class</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-assembled-by-trs</samp></td><td>The TRO names its assembling system, typed as a TRS</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>trs-reference-resolves-to-definition</samp></td><td>A TRO that refers to its TRS by <code>@id</code> names the TRS the document defines</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>performance-attribute-warrants-absolute</samp></td><td>Every performance attribute refers to the capability warranting it by a compact or absolute IRI</td><td>from <code>trace-main</code></td></tr>

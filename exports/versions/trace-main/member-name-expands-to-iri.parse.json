@@ -1,0 +1,8 @@
+{
+    "title": "Member name expands to IRI",
+    "description": "A member name outside the @context is a JSON-LD keyword or expands to an absolute IRI.",
+    "summary": "A member name is a keyword or expands to an IRI",
+    "requires": [
+        "disallowed-node-keywords-absent"
+    ]
+}

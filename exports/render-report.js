@@ -230,6 +230,13 @@ function stateConstraint(diagnostic) {
         case 'numberRange': return `${subject} is a number outside the range a double holds exactly`
         case 'duplicateMember': return `${subject} repeats the member name \`${particulars.memberName}\``
         case 'unresolvedReference': return `${subject} names no TRS the document defines`
+        case 'tripleCount':
+            return `${subject} has ${particulars.statements} member values, which correspond to only`
+                + ` ${particulars.triples} distinct triples`
+        case 'unexpandedName': return `${subject} is a member name that expands to no IRI`
+        case 'undefinedPrefix': return `${subject} uses the prefix \`${particulars.prefix}\`, which the @context does not define`
+        case 'repeatedValue': return `${subject} repeats an earlier value of the same array`
+        case 'secondDefinition': return `${subject} defines \`${particulars.id}\` a second time`
         case 'noTrs': return `${subject} defines no TRS`
         case 'secondTrs': return `${subject} is a second TRS definition`
         case 'trsElsewhere': return `${subject} defines a TRS outside the two places allowed`

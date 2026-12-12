@@ -1,0 +1,8 @@
+{
+    "title": "Node defined once",
+    "description": "A node with an @id is defined in one place and referred to elsewhere by its @id alone.",
+    "summary": "A node with an `@id` is defined in one place",
+    "requires": [
+        "disallowed-node-keywords-absent"
+    ]
+}

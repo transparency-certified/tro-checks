@@ -1,0 +1,8 @@
+{
+    "title": "Member prefix defined",
+    "description": "A member name written as a compact IRI uses a prefix the @context defines.",
+    "summary": "A compact member name uses a prefix the `@context` defines",
+    "requires": [
+        "disallowed-node-keywords-absent"
+    ]
+}

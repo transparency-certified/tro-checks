@@ -2,6 +2,7 @@ base-setup
 check-tro check-tro.js
 check-tros check-tros.js
 render-report.js
+count-triples.js
 render-readme.js
 types.js
 versions.json
@@ -87,6 +88,7 @@ versions/trace-2026-04-19/types-prefixed-or-absolute.schema.json versions/trace-
 versions/trace-2026-04-19/unicode-escapes-spell-whole-characters.parse.json versions/trace-2026-04-19/unicode-escapes-spell-whole-characters.parse.json versions/trace-2026-04-19/unicode-escapes-spell-whole-characters.parse.json
 versions/trace-2026-04-19/utf8-encoded.parse.json versions/trace-2026-04-19/utf8-encoded.parse.json versions/trace-2026-04-19/utf8-encoded.parse.json
 versions/trace-main/tiers.json versions/trace-main/tiers.json versions/trace-main/tiers.json
+versions/trace-main/array-value-not-repeated.parse.json versions/trace-main/array-value-not-repeated.parse.json versions/trace-main/array-value-not-repeated.parse.json
 versions/trace-main/artifact-location-has-path-and-artifact.schema.json versions/trace-main/artifact-location-has-path-and-artifact.schema.json versions/trace-main/artifact-location-has-path-and-artifact.schema.json
 versions/trace-main/binding-names-arrangement.schema.json versions/trace-main/binding-names-arrangement.schema.json versions/trace-main/binding-names-arrangement.schema.json
 versions/trace-main/capability-ids-absolute.schema.json versions/trace-main/capability-ids-absolute.schema.json versions/trace-main/capability-ids-absolute.schema.json
@@ -95,12 +97,16 @@ versions/trace-main/custom-term-entry-has-superclass.schema.json versions/trace-
 versions/trace-main/element-identified-and-typed.schema.json versions/trace-main/element-identified-and-typed.schema.json versions/trace-main/element-identified-and-typed.schema.json
 versions/trace-main/hash-algorithms-permitted.schema.json versions/trace-main/hash-algorithms-permitted.schema.json versions/trace-main/hash-algorithms-permitted.schema.json
 versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json
+versions/trace-main/member-name-expands-to-iri.parse.json versions/trace-main/member-name-expands-to-iri.parse.json versions/trace-main/member-name-expands-to-iri.parse.json
+versions/trace-main/member-prefix-defined.parse.json versions/trace-main/member-prefix-defined.parse.json versions/trace-main/member-prefix-defined.parse.json
 versions/trace-main/multivalued-property-in-array.schema.json versions/trace-main/multivalued-property-in-array.schema.json versions/trace-main/multivalued-property-in-array.schema.json
+versions/trace-main/node-defined-once.parse.json versions/trace-main/node-defined-once.parse.json versions/trace-main/node-defined-once.parse.json
 versions/trace-main/performance-attribute-warranted.schema.json versions/trace-main/performance-attribute-warranted.schema.json versions/trace-main/performance-attribute-warranted.schema.json
 versions/trace-main/performance-attribute-warrants-absolute.schema.json versions/trace-main/performance-attribute-warrants-absolute.schema.json versions/trace-main/performance-attribute-warrants-absolute.schema.json
 versions/trace-main/performance-conducted-by-trs.schema.json versions/trace-main/performance-conducted-by-trs.schema.json versions/trace-main/performance-conducted-by-trs.schema.json
 versions/trace-main/singleton-property-not-in-array.schema.json versions/trace-main/singleton-property-not-in-array.schema.json versions/trace-main/singleton-property-not-in-array.schema.json
 versions/trace-main/times-zoned.schema.json versions/trace-main/times-zoned.schema.json versions/trace-main/times-zoned.schema.json
+versions/trace-main/triples-match-member-values.parse.json versions/trace-main/triples-match-member-values.parse.json versions/trace-main/triples-match-member-values.parse.json
 versions/trace-main/tro-arrangements-present.schema.json versions/trace-main/tro-arrangements-present.schema.json versions/trace-main/tro-arrangements-present.schema.json
 versions/trace-main/tro-assembled-by-trs.schema.json versions/trace-main/tro-assembled-by-trs.schema.json versions/trace-main/tro-assembled-by-trs.schema.json
 versions/trace-main/tro-attribute-warranted.schema.json versions/trace-main/tro-attribute-warranted.schema.json versions/trace-main/tro-attribute-warranted.schema.json
@@ -116,3 +122,4 @@ versions/trace-main/trs-defined.parse.json versions/trace-main/trs-defined.parse
 versions/trace-main/trs-id-web-url.schema.json versions/trace-main/trs-id-web-url.schema.json versions/trace-main/trs-id-web-url.schema.json
 versions/trace-main/trs-key-present-if-gpg-signed.schema.json versions/trace-main/trs-key-present-if-gpg-signed.schema.json versions/trace-main/trs-key-present-if-gpg-signed.schema.json
 versions/trace-main/trs-reference-resolves-to-definition.parse.json versions/trace-main/trs-reference-resolves-to-definition.parse.json versions/trace-main/trs-reference-resolves-to-definition.parse.json
+versions/trace-main/value-not-null.schema.json versions/trace-main/value-not-null.schema.json versions/trace-main/value-not-null.schema.json

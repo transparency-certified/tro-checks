@@ -46,7 +46,13 @@
             "context-aliases-absent",
             "context-assigns-only-datatypes-to-properties",
             "context-datatypes-named-by-iri",
-            "types-prefixed-or-absolute"
+            "types-prefixed-or-absolute",
+            "member-name-expands-to-iri",
+            "member-prefix-defined",
+            "value-not-null",
+            "array-value-not-repeated",
+            "node-defined-once",
+            "triples-match-member-values"
         ]
     },
     {

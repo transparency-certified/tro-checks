@@ -1,0 +1,8 @@
+{
+    "title": "Array value not repeated",
+    "description": "No array contains the same value twice.",
+    "summary": "An array contains each value once",
+    "requires": [
+        "disallowed-node-keywords-absent"
+    ]
+}

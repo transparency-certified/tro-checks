@@ -1,0 +1,8 @@
+{
+    "title": "Triples match member values",
+    "description": "Each member value, apart from those of @id and @context, corresponds to its own RDF triple.",
+    "summary": "Every member value corresponds to its own triple",
+    "requires": [
+        "disallowed-node-keywords-absent"
+    ]
+}

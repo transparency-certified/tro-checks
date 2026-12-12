@@ -586,6 +586,57 @@ function typesOf(node) {
     return Array.isArray(types) ? types : [types]
 }
 
+/**
+ * Visits every member outside the @context, with where it sits.
+ * @param {*} value
+ * @param {(string|number)[]} site
+ * @param {(name: string, value: *, site: (string|number)[]) => void} visit
+ */
+function visitMembers(value, site, visit) {
+    if (Array.isArray(value)) {
+        value.forEach((each, index) => visitMembers(each, [...site, index], visit))
+    } else if (value !== null && typeof value === 'object') {
+        for (const [name, member] of Object.entries(value)) {
+            if (name === '@context') continue
+            visit(name, member, [...site, name])
+            visitMembers(member, [...site, name], visit)
+        }
+    }
+}
+
+/**
+ * @param {*} value
+ * @returns {string}  the value as JSON with every object's members in name order, so equal values are written alike
+ */
+function canonicalJson(value) {
+    if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`
+    if (value !== null && typeof value === 'object') {
+        return `{${Object.keys(value).sort().map((name) => `${JSON.stringify(name)}:${canonicalJson(value[name])}`).join(',')}}`
+    }
+    return JSON.stringify(value)
+}
+
+/** @type {Map<string, { statements: number, triples: number, events: * }>} */ const processorReadings = new Map()
+
+/**
+ * Has a JSON-LD processor read the candidate, once however many checks ask.
+ * @param {Candidate} candidate
+ * @returns {{ statements: number, triples: number, events: * }}
+ * @throws {Error} if the processor cannot be run or writes no readable answer.
+ */
+function readByProcessor(candidate) {
+    const known = processorReadings.get(candidate.path)
+    if (known) return known
+    const result = childProcess.spawnSync('node', [path.join(__dirname, 'count-triples.js'), candidate.path],
+        { encoding: 'utf8' })
+    if (result.error || result.status !== 0) {
+        throw new Error(`count-triples: ${result.error?.message ?? `exit status ${result.status}`}\n${result.stderr}`)
+    }
+    const reading = JSON.parse(result.stdout)
+    processorReadings.set(candidate.path, reading)
+    return reading
+}
+
 const UNPAIRED_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/
 
 /**
@@ -689,6 +740,89 @@ const PARSE_CHECKS = {
             diagnostics.push({ site, keyword: 'secondTrs', clause: [], message: 'the document defines one TRS, not more' })
         }
         return diagnostics
+    },
+    'member-name-expands-to-iri': (candidate) => {
+        /** @type {Diagnostic[]} */ const diagnostics = []
+        const dropped = new Set(readByProcessor(candidate).events
+            .filter((/** @type {*} */ event) => event.code === 'invalid property')
+            .map((/** @type {*} */ event) => event.details.property))
+        visitMembers(parsedCandidate(candidate), [], (name, value, site) => {
+            if (dropped.has(name)) {
+                diagnostics.push({
+                    site, keyword: 'unexpandedName', clause: [], particulars: { name },
+                    message: 'a member name is a keyword or expands to an IRI',
+                })
+            }
+        })
+        return diagnostics
+    },
+    'member-prefix-defined': (candidate) => {
+        const document = parsedCandidate(candidate)
+        const contextValue = document?.['@context'] ?? []
+        /** @type {*[]} */ const contexts = (Array.isArray(contextValue) ? contextValue : [contextValue])
+            .filter((each) => each !== null && typeof each === 'object')
+        const declared = new Set(contexts.flatMap((context) => Object.keys(context)))
+        /** @type {Diagnostic[]} */ const diagnostics = []
+        visitMembers(document, [], (name, value, site) => {
+            const colon = name.indexOf(':')
+            if (name.startsWith('@') || colon < 1 || name.startsWith('//', colon + 1)) return
+            const prefix = name.slice(0, colon)
+            if (!declared.has(prefix)) {
+                diagnostics.push({
+                    site, keyword: 'undefinedPrefix', clause: [], particulars: { prefix },
+                    message: 'a compact member name uses a prefix the @context defines',
+                })
+            }
+        })
+        return diagnostics
+    },
+    'array-value-not-repeated': (candidate) => {
+        /** @type {Diagnostic[]} */ const diagnostics = []
+        visitMembers(parsedCandidate(candidate), [], (name, value, site) => {
+            if (!Array.isArray(value)) return
+            const seen = new Set()
+            value.forEach((each, index) => {
+                const written = canonicalJson(each)
+                if (seen.has(written)) {
+                    diagnostics.push({
+                        site: [...site, index], keyword: 'repeatedValue', clause: [], found: each,
+                        message: 'an array contains each value once',
+                    })
+                }
+                seen.add(written)
+            })
+        })
+        return diagnostics
+    },
+    'node-defined-once': (candidate) => {
+        /** @type {Diagnostic[]} */ const diagnostics = []
+        /** @type {Set<string>} */ const defined = new Set()
+        /** @param {*} value @param {(string|number)[]} site */
+        const visit = (value, site) => {
+            if (Array.isArray(value)) return value.forEach((each, index) => visit(each, [...site, index]))
+            if (value === null || typeof value !== 'object') return
+            const id = value['@id']
+            if (typeof id === 'string' && Object.keys(value).some((name) => name !== '@id')) {
+                if (defined.has(id)) {
+                    diagnostics.push({
+                        site, keyword: 'secondDefinition', clause: [], particulars: { id },
+                        message: 'a node with an @id is defined in one place, and referred to by its @id elsewhere',
+                    })
+                }
+                defined.add(id)
+            }
+            for (const [name, member] of Object.entries(value)) if (name !== '@context') visit(member, [...site, name])
+        }
+        visit(parsedCandidate(candidate), [])
+        return diagnostics
+    },
+    'triples-match-member-values': (candidate) => {
+        const { statements, triples } = readByProcessor(candidate)
+        if (triples === statements) return []
+        return [{
+            site: [], keyword: 'tripleCount', clause: [], particulars: { statements, triples },
+            message: 'every member value corresponds to its own triple',
+        }]
     },
     'trs-reference-resolves-to-definition': (candidate) => {
         const graph = parsedCandidate(candidate)['@graph']

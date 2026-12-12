@@ -1,5 +1,8 @@
 repro.require json-schema-dev main ${CIRSS} --python --javascript
 
+# Install the JSON-LD processor triples-match-member-values runs.
+sudo npm install -g 'jsonld@9.0.0'
+
 # Make the installed runners executable. repro.require's set_mode_bits sets the
 # bit by mime type and knows shell and Python scripts; a Node script is neither,
 # so it arrives unexecutable. ai-coding-dev does the same for its own reviews
