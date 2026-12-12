@@ -102,6 +102,7 @@ versions/trace-main/performance-conducted-by-trs.schema.json versions/trace-main
 versions/trace-main/singleton-property-not-in-array.schema.json versions/trace-main/singleton-property-not-in-array.schema.json versions/trace-main/singleton-property-not-in-array.schema.json
 versions/trace-main/times-zoned.schema.json versions/trace-main/times-zoned.schema.json versions/trace-main/times-zoned.schema.json
 versions/trace-main/tro-arrangements-present.schema.json versions/trace-main/tro-arrangements-present.schema.json versions/trace-main/tro-arrangements-present.schema.json
+versions/trace-main/tro-assembled-by-trs.schema.json versions/trace-main/tro-assembled-by-trs.schema.json versions/trace-main/tro-assembled-by-trs.schema.json
 versions/trace-main/tro-attribute-warranted.schema.json versions/trace-main/tro-attribute-warranted.schema.json versions/trace-main/tro-attribute-warranted.schema.json
 versions/trace-main/tro-composition-present.schema.json versions/trace-main/tro-composition-present.schema.json versions/trace-main/tro-composition-present.schema.json
 versions/trace-main/tro-signing-mechanism-present.schema.json versions/trace-main/tro-signing-mechanism-present.schema.json versions/trace-main/tro-signing-mechanism-present.schema.json
@@ -111,3 +112,4 @@ versions/trace-main/trov-signing-mechanisms-predefined.schema.json versions/trac
 versions/trace-main/trov-terms-known.schema.json versions/trace-main/trov-terms-known.schema.json versions/trace-main/trov-terms-known.schema.json
 versions/trace-main/trov-tro-attributes-predefined.schema.json versions/trace-main/trov-tro-attributes-predefined.schema.json versions/trace-main/trov-tro-attributes-predefined.schema.json
 versions/trace-main/trs-id-web-url.schema.json versions/trace-main/trs-id-web-url.schema.json versions/trace-main/trs-id-web-url.schema.json
+versions/trace-main/trs-key-present-if-gpg-signed.schema.json versions/trace-main/trs-key-present-if-gpg-signed.schema.json versions/trace-main/trs-key-present-if-gpg-signed.schema.json

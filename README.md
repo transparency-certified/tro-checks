@@ -149,7 +149,7 @@ rather than the rows below.
 <tr><td nowrap><samp>tro-top-level-in-graph</samp></td><td>The TRO is a top-level member of the <code>@graph</code></td><td>all</td></tr>
 <tr><td nowrap><samp>trov-objects-identified</samp></td><td>Every object typed with a TROV class carries an <code>@id</code></td><td>all</td></tr>
 <tr><td nowrap><samp>element-identified-and-typed</samp></td><td>Every element other than the TRO and TRS has an <code>@id</code> and is typed with its class</td><td>from <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>tro-assembled-by-trs</samp></td><td>The TRO names its assembling system, typed as a TRS</td><td>all</td></tr>
+<tr><td nowrap><samp>tro-assembled-by-trs</samp></td><td>The TRO names its assembling system, typed as a TRS</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>performance-attribute-warrants-absolute</samp></td><td>Every performance attribute refers to the capability warranting it by a compact or absolute IRI</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-composition-present</samp></td><td>The TRO has a composition</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-composition-single</samp></td><td>A <code>trov:hasComposition</code> is one object, not an array</td><td>all</td></tr>
@@ -164,7 +164,7 @@ rather than the rows below.
 <tr><td nowrap><samp>tro-attribute-warranted</samp></td><td>A TRO attribute has a <code>trov:warrantedBy</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>custom-term-extends-class</samp></td><td>A custom term names the TROV class it extends, in <code>rdfs:subClassOf</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>created-with-single-tool</samp></td><td>A <code>trov:createdWith</code> names one software tool, given as a node</td><td>all</td></tr>
-<tr><td nowrap><samp>trs-key-present-if-gpg-signed</samp></td><td>A TRO signed with <code>trov:GPGSigning</code> gives its TRS a <code>trov:publicKey</code></td><td>all</td></tr>
+<tr><td nowrap><samp>trs-key-present-if-gpg-signed</samp></td><td>A TRO signed with <code>trov:GPGSigning</code> gives its TRS a <code>trov:publicKey</code></td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-signing-mechanism-present</samp></td><td>The TRO names its signing mechanism</td><td>from <code>trace-main</code></td></tr>
 </tbody>
 <tbody>
