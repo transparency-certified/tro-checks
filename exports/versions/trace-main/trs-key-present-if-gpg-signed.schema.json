@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/trs-key-present-if-gpg-signed.schema.json",
     "title": "TRS key present if GPG signed",
-    "description": "Where the TRO names trov:GPGSigning as its signing mechanism, the TRS that assembled it carries a trov:publicKey.",
+    "description": "Where the TRO names trov:GPGSigning as its signing mechanism, its TRS has a trov:publicKey, wherever the TRS is defined.",
     "summary": "A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`",
     "requires": [
         "tro-top-level-in-graph"
@@ -77,7 +77,10 @@
                             "properties": {
                                 "trov:wasAssembledBy": {
                                     "if": {
-                                        "type": "object"
+                                        "type": "object",
+                                        "required": [
+                                            "@type"
+                                        ]
                                     },
                                     "then": {
                                         "required": [
@@ -89,6 +92,60 @@
                                     }
                                 }
                             }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "if": {
+        "properties": {
+            "@graph": {
+                "contains": {
+                    "type": "object",
+                    "required": ["@type", "trov:signingMechanism", "trov:wasAssembledBy"],
+                    "properties": {
+                        "@type": {
+                            "anyOf": [
+                                { "const": "trov:TransparentResearchObject" },
+                                { "type": "array", "contains": { "const": "trov:TransparentResearchObject" } }
+                            ]
+                        },
+                        "trov:signingMechanism": {
+                            "anyOf": [
+                                { "type": "object", "required": ["@id"], "properties": { "@id": { "const": "trov:GPGSigning" } } },
+                                {
+                                    "type": "array",
+                                    "contains": { "type": "object", "required": ["@id"], "properties": { "@id": { "const": "trov:GPGSigning" } } }
+                                }
+                            ]
+                        },
+                        "trov:wasAssembledBy": { "type": "object", "not": { "required": ["@type"] } }
+                    }
+                }
+            }
+        }
+    },
+    "then": {
+        "properties": {
+            "@graph": {
+                "items": {
+                    "if": {
+                        "type": "object",
+                        "required": ["@type"],
+                        "properties": {
+                            "@type": {
+                                "anyOf": [
+                                    { "const": "trov:TrustedResearchSystem" },
+                                    { "type": "array", "contains": { "const": "trov:TrustedResearchSystem" } }
+                                ]
+                            }
+                        }
+                    },
+                    "then": {
+                        "required": ["trov:publicKey"],
+                        "errorMessage": {
+                            "required": "a TRO signed with trov:GPGSigning gives its TRS a trov:publicKey"
                         }
                     }
                 }
