@@ -9,6 +9,9 @@
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
             "trov:vocabularyVersion": "0.1",
+            "trov:signingMechanism": {
+                "@id": "trov:X509CMSSigning"
+            },
             "trov:wasAssembledBy": {
                 "@id": "https://trs.example.org/demo/",
                 "@type": "trov:TrustedResearchSystem",

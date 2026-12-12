@@ -18,6 +18,9 @@ $ report_on instance-warrant-absolute.jsonld
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
             "trov:vocabularyVersion": "0.1",
+            "trov:signingMechanism": {
+                "@id": "trov:X509CMSSigning"
+            },
             "trov:wasAssembledBy": {
                 "@id": "https://trs.example.org/demo/",
                 "@type": "trov:TrustedResearchSystem",
@@ -146,6 +149,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `artifact-hashes-present` | Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one | ✅ met |
 | `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
 | `gpg-signing-key-present` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
+| `tro-signing-mechanism-present` | The TRO names its signing mechanism | ✅ met |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
@@ -169,6 +173,9 @@ $ report_on instance-warrant-relative.jsonld
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
             "trov:vocabularyVersion": "0.1",
+            "trov:signingMechanism": {
+                "@id": "trov:X509CMSSigning"
+            },
             "trov:wasAssembledBy": {
                 "@id": "https://trs.example.org/demo/",
                 "@type": "trov:TrustedResearchSystem",
@@ -297,6 +304,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `artifact-hashes-present` | Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one | ✅ met |
 | `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
 | `gpg-signing-key-present` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
+| `tro-signing-mechanism-present` | The TRO names its signing mechanism | ✅ met |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
