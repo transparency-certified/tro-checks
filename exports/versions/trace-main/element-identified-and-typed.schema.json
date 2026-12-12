@@ -1,0 +1,142 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/main/element-identified-and-typed.schema.json",
+    "title": "Element identified and typed",
+    "description": "Every element of a TRO declaration other than the TRO and the TRS, found by the property that holds it, has an @id and an @type, and where TROV fixes the element's class, its @type is, or includes, that class. A custom term has an @id. The TRO and the TRS are checked by tro-top-level-in-graph, trs-defined and tro-assembled-by-trs.",
+    "summary": "Every element other than the TRO and TRS has an `@id` and is typed with its class",
+    "requires": ["core-prefixes-pinned"],
+    "type": "object",
+    "properties": { "@graph": { "$ref": "#/$defs/sweep" } },
+    "$defs": {
+        "sweep": {
+            "properties": {
+                "trov:wasTimestampedBy": { "allOf": [{ "$ref": "#/$defs/timestamping-authority" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasComposition": { "allOf": [{ "$ref": "#/$defs/composition" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasFingerprint": { "allOf": [{ "$ref": "#/$defs/fingerprint" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasArtifact": { "allOf": [{ "$ref": "#/$defs/artifact" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasArrangement": { "allOf": [{ "$ref": "#/$defs/arrangement" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasArtifactLocation": { "allOf": [{ "$ref": "#/$defs/artifact-location" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasPerformance": { "allOf": [{ "$ref": "#/$defs/performance" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:accessedArrangement": { "allOf": [{ "$ref": "#/$defs/arrangement-binding" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:contributedToArrangement": { "allOf": [{ "$ref": "#/$defs/arrangement-binding" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasCapability": { "allOf": [{ "$ref": "#/$defs/open-element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasPerformanceAttribute": { "allOf": [{ "$ref": "#/$defs/open-element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasAttribute": { "allOf": [{ "$ref": "#/$defs/open-element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:customTerm": { "allOf": [{ "$ref": "#/$defs/custom-term" }, { "$ref": "#/$defs/sweep" }] }
+            },
+            "additionalProperties": { "$ref": "#/$defs/sweep" },
+            "items": { "$ref": "#/$defs/sweep" }
+        },
+        "identified": { "required": ["@id", "@type"], "errorMessage": { "required": "an element has an @id and an @type" } },
+        "timestamping-authority": {
+            "$ref": "#/$defs/identified",
+            "properties": {
+                "@type": {
+                    "anyOf": [
+                        { "const": "trov:TimeStampingAuthority" },
+                        { "type": "array", "contains": { "const": "trov:TimeStampingAuthority" } }
+                    ],
+                    "errorMessage": { "anyOf": "a timestamping authority is typed trov:TimeStampingAuthority" }
+                }
+            },
+            "items": { "$ref": "#/$defs/timestamping-authority" }
+        },
+        "composition": {
+            "$ref": "#/$defs/identified",
+            "properties": {
+                "@type": {
+                    "anyOf": [
+                        { "const": "trov:ArtifactComposition" },
+                        { "type": "array", "contains": { "const": "trov:ArtifactComposition" } }
+                    ],
+                    "errorMessage": { "anyOf": "a composition is typed trov:ArtifactComposition" }
+                }
+            },
+            "items": { "$ref": "#/$defs/composition" }
+        },
+        "fingerprint": {
+            "$ref": "#/$defs/identified",
+            "properties": {
+                "@type": {
+                    "anyOf": [
+                        { "const": "trov:CompositionFingerprint" },
+                        { "type": "array", "contains": { "const": "trov:CompositionFingerprint" } }
+                    ],
+                    "errorMessage": { "anyOf": "a fingerprint is typed trov:CompositionFingerprint" }
+                }
+            },
+            "items": { "$ref": "#/$defs/fingerprint" }
+        },
+        "artifact": {
+            "$ref": "#/$defs/identified",
+            "properties": {
+                "@type": {
+                    "anyOf": [
+                        { "const": "trov:ResearchArtifact" },
+                        { "type": "array", "contains": { "const": "trov:ResearchArtifact" } }
+                    ],
+                    "errorMessage": { "anyOf": "an artifact is typed trov:ResearchArtifact" }
+                }
+            },
+            "items": { "$ref": "#/$defs/artifact" }
+        },
+        "arrangement": {
+            "$ref": "#/$defs/identified",
+            "properties": {
+                "@type": {
+                    "anyOf": [
+                        { "const": "trov:ArtifactArrangement" },
+                        { "type": "array", "contains": { "const": "trov:ArtifactArrangement" } }
+                    ],
+                    "errorMessage": { "anyOf": "an arrangement is typed trov:ArtifactArrangement" }
+                }
+            },
+            "items": { "$ref": "#/$defs/arrangement" }
+        },
+        "artifact-location": {
+            "$ref": "#/$defs/identified",
+            "properties": {
+                "@type": {
+                    "anyOf": [
+                        { "const": "trov:ArtifactLocation" },
+                        { "type": "array", "contains": { "const": "trov:ArtifactLocation" } }
+                    ],
+                    "errorMessage": { "anyOf": "an artifact location is typed trov:ArtifactLocation" }
+                }
+            },
+            "items": { "$ref": "#/$defs/artifact-location" }
+        },
+        "performance": {
+            "$ref": "#/$defs/identified",
+            "properties": {
+                "@type": {
+                    "anyOf": [
+                        { "const": "trov:TrustedResearchPerformance" },
+                        { "type": "array", "contains": { "const": "trov:TrustedResearchPerformance" } }
+                    ],
+                    "errorMessage": { "anyOf": "a performance is typed trov:TrustedResearchPerformance" }
+                }
+            },
+            "items": { "$ref": "#/$defs/performance" }
+        },
+        "arrangement-binding": {
+            "$ref": "#/$defs/identified",
+            "properties": {
+                "@type": {
+                    "anyOf": [
+                        { "const": "trov:ArrangementBinding" },
+                        { "type": "array", "contains": { "const": "trov:ArrangementBinding" } }
+                    ],
+                    "errorMessage": { "anyOf": "an arrangement binding is typed trov:ArrangementBinding" }
+                }
+            },
+            "items": { "$ref": "#/$defs/arrangement-binding" }
+        },
+        "open-element": { "$ref": "#/$defs/identified", "items": { "$ref": "#/$defs/open-element" } },
+        "custom-term": {
+            "required": ["@id"],
+            "errorMessage": { "required": "a custom term has an @id" },
+            "items": { "$ref": "#/$defs/custom-term" }
+        }
+    }
+}

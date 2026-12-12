@@ -92,6 +92,7 @@ versions/trace-main/binding-names-arrangement.schema.json versions/trace-main/bi
 versions/trace-main/capability-ids-absolute.schema.json versions/trace-main/capability-ids-absolute.schema.json versions/trace-main/capability-ids-absolute.schema.json
 versions/trace-main/creators-person-or-organization.schema.json versions/trace-main/creators-person-or-organization.schema.json versions/trace-main/creators-person-or-organization.schema.json
 versions/trace-main/custom-term-extends-class.schema.json versions/trace-main/custom-term-extends-class.schema.json versions/trace-main/custom-term-extends-class.schema.json
+versions/trace-main/element-identified-and-typed.schema.json versions/trace-main/element-identified-and-typed.schema.json versions/trace-main/element-identified-and-typed.schema.json
 versions/trace-main/hash-algorithms-permitted.schema.json versions/trace-main/hash-algorithms-permitted.schema.json versions/trace-main/hash-algorithms-permitted.schema.json
 versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json
 versions/trace-main/multivalued-property-in-array.schema.json versions/trace-main/multivalued-property-in-array.schema.json versions/trace-main/multivalued-property-in-array.schema.json

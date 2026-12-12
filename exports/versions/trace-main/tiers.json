@@ -89,6 +89,7 @@
         "expectations": [
             "tro-top-level-in-graph",
             "trov-objects-identified",
+            "element-identified-and-typed",
             "tro-assembled-by-trs",
             "performance-attribute-warrants-absolute",
             "tro-composition-present",
