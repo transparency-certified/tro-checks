@@ -299,6 +299,14 @@ function codeSpan(text) {
     return `${fence}${padding}${text}${padding}${fence}`
 }
 
+/**
+ * @param {Diagnosis[]} diagnoses
+ * @returns {string}  the line that introduces an unmet expectation's diagnostics
+ */
+function unmetLead(diagnoses) {
+    return diagnoses.length === 1 ? 'Expectation unmet in 1 place:' : `Expectation unmet in ${diagnoses.length} places:`
+}
+
 /** @type {Dialect} */
 const pipeDialect = {
     table(headings, rows) {
@@ -337,8 +345,17 @@ const pipeDialect = {
         return lines
     },
     diagnostics(diagnoses) {
-        return pipeDialect.table(['Found', 'Where', 'Expectation not met because'],
-            diagnoses.map((diagnosis) => ({ cells: [diagnosis.found, diagnosis.where, diagnosis.why] })))
+        if (diagnoses.length === 0) return ['No location was reported.']
+        /** @type {Row[]} */
+        const rows = []
+        diagnoses.forEach((diagnosis, index) => {
+            if (index > 0) rows.push({ cells: ['', ''] })
+            rows.push({ cells: ['**Rule**', diagnosis.why] })
+            if (diagnosis.problem !== diagnosis.why) rows.push({ cells: ['**Problem**', diagnosis.problem] })
+            if (diagnosis.found !== '') rows.push({ cells: ['**Found**', diagnosis.found] })
+            rows.push({ cells: ['**Where**', diagnosis.where] })
+        })
+        return [unmetLead(diagnoses), ...pipeDialect.table(['', ''], rows)]
     },
 }
 
@@ -483,10 +500,7 @@ const htmlDialect = {
     },
     diagnostics(diagnoses) {
         if (diagnoses.length === 0) return ['No location was reported.']
-        const lead = diagnoses.length === 1
-            ? 'Expectation unmet in 1 place:'
-            : `Expectation unmet in ${diagnoses.length} places:`
-        const lines = [lead, '', '<table>']
+        const lines = [unmetLead(diagnoses), '', '<table>']
         /** A label cell and its value, as one row. @param {string} label @param {Cell} cell */
         const labeled = (label, cell) => `<tr><th align="left">${label}</th>${setCell(cell)}</tr>`
         diagnoses.forEach((diagnosis, index) => {
