@@ -2,78 +2,50 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/trov-element-identified.schema.json",
     "title": "TROV element identified",
-    "description": "Every object typed with a TROV class carries an @id, so that anything the declaration describes can be referred to.",
-    "summary": "Every object typed with a TROV class carries an `@id`",
-    "requires": [
-        "core-prefixes-pinned"
-    ],
-    "properties": {
-        "@graph": {
-            "$ref": "#/$defs/sweep"
-        }
-    },
+    "description": "A TROV element has an @id.",
+    "summary": "A TROV element has an `@id`",
+    "requires": ["core-prefixes-pinned"],
+    "type": "object",
+    "properties": { "@graph": { "$ref": "#/$defs/sweep" } },
     "$defs": {
         "sweep": {
-            "allOf": [
-                {
-                    "if": {
-                        "type": "object"
-                    },
-                    "then": {
-                        "allOf": [
-                            {
-                                "$ref": "#/$defs/node"
-                            }
-                        ],
-                        "additionalProperties": {
-                            "$ref": "#/$defs/sweep"
-                        }
-                    }
-                },
-                {
-                    "if": {
-                        "type": "array"
-                    },
-                    "then": {
-                        "items": {
-                            "$ref": "#/$defs/sweep"
-                        }
-                    }
-                }
-            ]
+            "$ref": "#/$defs/typed-node",
+            "properties": {
+                "trov:wasTimestampedBy": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasComposition": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasFingerprint": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasArtifact": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasArrangement": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasArtifactLocation": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasPerformance": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:accessedArrangement": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:contributedToArrangement": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasCapability": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasPerformanceAttribute": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasAttribute": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] }
+            },
+            "additionalProperties": { "$ref": "#/$defs/sweep" },
+            "items": { "$ref": "#/$defs/sweep" }
         },
-        "node": {
+        "element": {
+            "required": ["@id"],
+            "errorMessage": { "required": "a TROV element has an @id" },
+            "items": { "$ref": "#/$defs/element" }
+        },
+        "typed-node": {
             "if": {
                 "type": "object",
-                "required": [
-                    "@type"
-                ],
+                "required": ["@type"],
                 "properties": {
                     "@type": {
-                        "if": {
-                            "type": "array"
-                        },
-                        "then": {
-                            "contains": {
-                                "type": "string",
-                                "pattern": "^trov:"
-                            }
-                        },
-                        "else": {
-                            "type": "string",
-                            "pattern": "^trov:"
-                        }
+                        "anyOf": [
+                            { "type": "string", "pattern": "^trov:" },
+                            { "type": "array", "contains": { "type": "string", "pattern": "^trov:" } }
+                        ]
                     }
                 }
             },
-            "then": {
-                "required": [
-                    "@id"
-                ],
-                "errorMessage": {
-                    "required": "an object typed with a TROV class carries an @id"
-                }
-            }
+            "then": { "$ref": "#/$defs/element" }
         }
     }
 }
