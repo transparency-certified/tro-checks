@@ -57,6 +57,7 @@
             "core-prefixes-pinned",
             "trov-terms-known",
             "trov-version-known",
+            "trov-version-matches-prefix",
             "hash-algorithms-permitted",
             "hash-values-correct-form",
             "mime-types-two-part",
