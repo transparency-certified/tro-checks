@@ -1,0 +1,47 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/main/tro-signing-mechanism-present.schema.json",
+    "title": "TRO signing mechanism present",
+    "description": "The TRO names the mechanism it is signed with, in trov:signingMechanism.",
+    "summary": "The TRO names its signing mechanism",
+    "requires": [
+        "tro-top-level-in-graph"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "type": "array",
+            "items": {
+                "if": {
+                    "type": "object",
+                    "required": [
+                        "@type"
+                    ],
+                    "properties": {
+                        "@type": {
+                            "anyOf": [
+                                {
+                                    "const": "trov:TransparentResearchObject"
+                                },
+                                {
+                                    "type": "array",
+                                    "contains": {
+                                        "const": "trov:TransparentResearchObject"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                "then": {
+                    "required": [
+                        "trov:signingMechanism"
+                    ],
+                    "errorMessage": {
+                        "required": "a TRO names the mechanism it is signed with, in trov:signingMechanism"
+                    }
+                }
+            }
+        }
+    }
+}
