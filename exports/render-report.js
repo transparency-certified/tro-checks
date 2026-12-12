@@ -229,6 +229,10 @@ function stateConstraint(diagnostic) {
         case 'surrogate': return `${subject} has a \`\\u\` escape that does not spell a whole character`
         case 'numberRange': return `${subject} is a number outside the range a double holds exactly`
         case 'duplicateMember': return `${subject} repeats the member name \`${particulars.memberName}\``
+        case 'noTrs': return `${subject} defines no TRS`
+        case 'secondTrs': return `${subject} is a second TRS definition`
+        case 'trsElsewhere': return `${subject} defines a TRS outside the two places allowed`
+        case 'trsWithoutId': return `${subject} is a TRS definition without an @id`
         case 'maximum': case 'minimum': case 'exclusiveMaximum': case 'exclusiveMinimum':
             return `${subject} was expected to be ${constraint.comparison} ${constraint.limit}`
         case undefined: return `nothing is allowed where ${subject} is`

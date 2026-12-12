@@ -1,0 +1,6 @@
+{
+    "title": "TRS defined",
+    "description": "The document defines one TRS, a node typed trov:TrustedResearchSystem with an @id, either at the top of the @graph or as the object of trov:wasAssembledBy.",
+    "summary": "A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else",
+    "requires": ["core-prefixes-pinned"]
+}

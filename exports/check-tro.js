@@ -576,6 +576,16 @@ function visitParsed(value, site, visit) {
     }
 }
 
+/**
+ * @param {Object<string, *>} node
+ * @returns {*[]}  the types the node declares, none if it declares none
+ */
+function typesOf(node) {
+    const types = node['@type']
+    if (types === undefined) return []
+    return Array.isArray(types) ? types : [types]
+}
+
 const UNPAIRED_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/
 
 /**
@@ -626,6 +636,58 @@ const PARSE_CHECKS = {
                 }
             }
         })
+        return diagnostics
+    },
+    'trs-defined': (candidate) => {
+        const graphValue = parsedCandidate(candidate)?.['@graph'] ?? []
+        /** @type {*[]} */ const graph = Array.isArray(graphValue) ? graphValue : [graphValue]
+        /** @param {*} node */
+        const isTrs = (node) => node !== null && typeof node === 'object' && !Array.isArray(node)
+            && typesOf(node).includes('trov:TrustedResearchSystem')
+        /** @type {(string|number)[][]} */ const definitions = []
+        /** @type {Diagnostic[]} */ const diagnostics = []
+
+        /** Refuses a TRS anywhere within value. @param {*} value @param {(string|number)[]} site */
+        const refuseWithin = (value, site) => {
+            if (Array.isArray(value)) {
+                value.forEach((each, index) => refuseWithin(each, [...site, index]))
+            } else if (value !== null && typeof value === 'object') {
+                if (isTrs(value)) {
+                    diagnostics.push({
+                        site, keyword: 'trsElsewhere', clause: [],
+                        message: 'a TRS is defined only at the top of the @graph or as the object of trov:wasAssembledBy',
+                    })
+                }
+                for (const [name, member] of Object.entries(value)) refuseWithin(member, [...site, name])
+            }
+        }
+        /** Takes value as a definition, and refuses a TRS within it. @param {*} value @param {(string|number)[]} site */
+        const define = (value, site) => {
+            definitions.push(site)
+            if (typeof value['@id'] !== 'string') {
+                diagnostics.push({ site, keyword: 'trsWithoutId', clause: [], message: 'a TRS definition has an @id' })
+            }
+            for (const [name, member] of Object.entries(value)) refuseWithin(member, [...site, name])
+        }
+
+        graph.forEach((node, index) => {
+            const site = ['@graph', index]
+            if (isTrs(node)) return define(node, site)
+            if (node === null || typeof node !== 'object') return
+            for (const [name, member] of Object.entries(node)) {
+                if (name === 'trov:wasAssembledBy' && isTrs(member)) define(member, [...site, name])
+                else refuseWithin(member, [...site, name])
+            }
+        })
+        if (definitions.length === 0) {
+            diagnostics.push({
+                site: [], keyword: 'noTrs', clause: [],
+                message: 'the document defines a TRS, at the top of the @graph or as the object of trov:wasAssembledBy',
+            })
+        }
+        for (const site of definitions.slice(1)) {
+            diagnostics.push({ site, keyword: 'secondTrs', clause: [], message: 'the document defines one TRS, not more' })
+        }
         return diagnostics
     },
 }
