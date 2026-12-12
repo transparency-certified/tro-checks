@@ -12,13 +12,16 @@ report_on() {
     cat "tmp/${1%.jsonld}.md"
 }
 
-title "tro-checks  ·  demo 48: trs-id-absolute (Tier 5 - DEFINES-TRS)"
+title "tro-checks  ·  demo 48: trs-id-web-url (Tier 5 - DEFINES-TRS)"
 
-show "expectation met: the TRS is identified by an absolute IRI" \
+show "expectation met: the TRS is identified by an https URL" \
     report_on instance-trs-absolute-iri.jsonld
 
-show "expectation met: the TRS is identified by the compact IRI ex:trs" \
+show "expectation unmet: the TRS is identified by the compact IRI ex:trs" \
     report_on instance-trs-compact-iri.jsonld
+
+show "expectation unmet: the TRS is identified by a URN, an absolute IRI but not a web URL" \
+    report_on instance-trs-urn.jsonld
 
 show "expectation unmet: the TRS is identified by the relative id trs" \
     report_on instance-trs-relative.jsonld

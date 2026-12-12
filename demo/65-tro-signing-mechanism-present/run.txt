@@ -152,14 +152,22 @@ The sections below give the status of each tier, then the status of each expecta
 | `context-assigns-only-datatypes-to-properties` | The only thing the `@context` assigns to a property is the datatype of its values | ✅ met |
 | `context-datatypes-named-by-iri` | Every datatype the `@context` gives a property is named by a prefixed or absolute IRI | ✅ met |
 | `types-prefixed-or-absolute` | Every `@type` value is a prefixed or absolute IRI | ✅ met |
+| `member-name-expands-to-iri` | A member name is a keyword or expands to an IRI | ✅ met |
+| `member-prefix-defined` | A compact member name uses a prefix the `@context` defines | ✅ met |
+| `value-not-null` | A member value is not `null` | ✅ met |
+| `array-value-not-repeated` | An array contains each value once | ✅ met |
+| `node-defined-once` | A node with an `@id` is defined in one place | ✅ met |
+| `triples-match-member-values` | Every member value corresponds to its own triple | ✅ met |
 | **`Tier 4 - USES-TROV-CORRECTLY`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `context-and-nonempty-graph-present` | The file has a non-null `@context` and an `@graph` holding at least one node | ✅ met |
 | `core-prefixes-pinned` | `trov` is declared and is the only prefix for a TROV namespace; `rdf`, `rdfs` and `schema` prefixes, if declared, are the standard ones | ✅ met |
 | `trov-terms-known` | Every term with the `trov:` prefix is one TROV defines | ✅ met |
 | `trov-version-known` | The TRO declares, in `trov:vocabularyVersion`, a known version of TROV | ✅ met |
+| `trov-version-matches-prefix` | The TRO's `trov:vocabularyVersion` names the TROV version whose namespace the `trov` prefix maps to | ✅ met |
 | `hash-algorithms-permitted` | Every hash names an algorithm TRACE permits | ✅ met |
 | `hash-values-correct-form` | Every hash value is lowercase hexadecimal of the length its algorithm produces | ✅ met |
+| `hash-key-id-only-if-keyed` | A hash has a `trov:hashKeyId` only if its algorithm is keyed | ✅ met |
 | `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | ✅ met |
 | `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | ✅ met |
 | `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime` carries its time zone | ✅ met |
@@ -176,14 +184,15 @@ The sections below give the status of each tier, then the status of each expecta
 | **`Tier 5 - DEFINES-TRS`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |
-| `trs-id-absolute` | The TRS is identified by an absolute IRI, or a compact IRI outside the `trov` namespace | ✅ met |
+| `trs-id-web-url` | The TRS is identified by an `https` or `http` URL | ✅ met |
 | `capability-ids-absolute` | Every capability is identified by an absolute or compact IRI | ✅ met |
 | **`Tier 6 - STANDALONE-TRO`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `tro-top-level-in-graph` | The TRO is a top-level member of the `@graph` | ✅ met |
-| `trov-objects-identified` | Every object typed with a TROV class carries an `@id` | ✅ met |
-| `element-identified-and-typed` | Every element other than the TRO and TRS has an `@id` and is typed with its class | ✅ met |
+| `trov-element-identified` | A TROV element has an `@id` | ✅ met |
+| `trov-element-typed` | A TROV element has an `@type` that references its TROV class | ✅ met |
 | `tro-assembled-by-trs` | The TRO names its assembling system, typed as a TRS | ✅ met |
+| `trs-reference-resolves-to-definition` | A TRO that refers to its TRS by `@id` names the TRS the document defines | ✅ met |
 | `performance-attribute-warrants-absolute` | Every performance attribute refers to the capability warranting it by a compact or absolute IRI | ✅ met |
 | `tro-composition-present` | The TRO has a composition | ✅ met |
 | `tro-composition-single` | A `trov:hasComposition` is one object, not an array | ✅ met |
@@ -196,7 +205,8 @@ The sections below give the status of each tier, then the status of each expecta
 | `binding-names-arrangement` | An arrangement binding names its arrangement, in `trov:arrangement` | ✅ met |
 | `performance-attribute-warranted` | A performance attribute has a `trov:warrantedBy` | ✅ met |
 | `tro-attribute-warranted` | A TRO attribute has a `trov:warrantedBy` | ✅ met |
-| `custom-term-extends-class` | A custom term names the TROV class it extends, in `rdfs:subClassOf` | ✅ met |
+| `custom-term-entry-identified` | A `trov:customTerm` entry has an `@id` | ✅ met |
+| `custom-term-entry-has-superclass` | A `trov:customTerm` entry has an `rdfs:subClassOf` that references a superclass | ✅ met |
 | `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
 | `trs-key-present-if-gpg-signed` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
 | `tro-signing-mechanism-present` | The TRO names its signing mechanism | ✅ met |
@@ -354,14 +364,22 @@ The sections below give the status of each tier, then the status of each expecta
 | `context-assigns-only-datatypes-to-properties` | The only thing the `@context` assigns to a property is the datatype of its values | ✅ met |
 | `context-datatypes-named-by-iri` | Every datatype the `@context` gives a property is named by a prefixed or absolute IRI | ✅ met |
 | `types-prefixed-or-absolute` | Every `@type` value is a prefixed or absolute IRI | ✅ met |
+| `member-name-expands-to-iri` | A member name is a keyword or expands to an IRI | ✅ met |
+| `member-prefix-defined` | A compact member name uses a prefix the `@context` defines | ✅ met |
+| `value-not-null` | A member value is not `null` | ✅ met |
+| `array-value-not-repeated` | An array contains each value once | ✅ met |
+| `node-defined-once` | A node with an `@id` is defined in one place | ✅ met |
+| `triples-match-member-values` | Every member value corresponds to its own triple | ✅ met |
 | **`Tier 4 - USES-TROV-CORRECTLY`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `context-and-nonempty-graph-present` | The file has a non-null `@context` and an `@graph` holding at least one node | ✅ met |
 | `core-prefixes-pinned` | `trov` is declared and is the only prefix for a TROV namespace; `rdf`, `rdfs` and `schema` prefixes, if declared, are the standard ones | ✅ met |
 | `trov-terms-known` | Every term with the `trov:` prefix is one TROV defines | ✅ met |
 | `trov-version-known` | The TRO declares, in `trov:vocabularyVersion`, a known version of TROV | ✅ met |
+| `trov-version-matches-prefix` | The TRO's `trov:vocabularyVersion` names the TROV version whose namespace the `trov` prefix maps to | ✅ met |
 | `hash-algorithms-permitted` | Every hash names an algorithm TRACE permits | ✅ met |
 | `hash-values-correct-form` | Every hash value is lowercase hexadecimal of the length its algorithm produces | ✅ met |
+| `hash-key-id-only-if-keyed` | A hash has a `trov:hashKeyId` only if its algorithm is keyed | ✅ met |
 | `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | ✅ met |
 | `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | ✅ met |
 | `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime` carries its time zone | ✅ met |
@@ -378,14 +396,15 @@ The sections below give the status of each tier, then the status of each expecta
 | **`Tier 5 - DEFINES-TRS`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |
-| `trs-id-absolute` | The TRS is identified by an absolute IRI, or a compact IRI outside the `trov` namespace | ✅ met |
+| `trs-id-web-url` | The TRS is identified by an `https` or `http` URL | ✅ met |
 | `capability-ids-absolute` | Every capability is identified by an absolute or compact IRI | ✅ met |
 | **`Tier 6 - STANDALONE-TRO`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `tro-top-level-in-graph` | The TRO is a top-level member of the `@graph` | ✅ met |
-| `trov-objects-identified` | Every object typed with a TROV class carries an `@id` | ✅ met |
-| `element-identified-and-typed` | Every element other than the TRO and TRS has an `@id` and is typed with its class | ✅ met |
+| `trov-element-identified` | A TROV element has an `@id` | ✅ met |
+| `trov-element-typed` | A TROV element has an `@type` that references its TROV class | ✅ met |
 | `tro-assembled-by-trs` | The TRO names its assembling system, typed as a TRS | ✅ met |
+| `trs-reference-resolves-to-definition` | A TRO that refers to its TRS by `@id` names the TRS the document defines | ✅ met |
 | `performance-attribute-warrants-absolute` | Every performance attribute refers to the capability warranting it by a compact or absolute IRI | ✅ met |
 | `tro-composition-present` | The TRO has a composition | ✅ met |
 | `tro-composition-single` | A `trov:hasComposition` is one object, not an array | ✅ met |
@@ -398,7 +417,8 @@ The sections below give the status of each tier, then the status of each expecta
 | `binding-names-arrangement` | An arrangement binding names its arrangement, in `trov:arrangement` | ✅ met |
 | `performance-attribute-warranted` | A performance attribute has a `trov:warrantedBy` | ✅ met |
 | `tro-attribute-warranted` | A TRO attribute has a `trov:warrantedBy` | ✅ met |
-| `custom-term-extends-class` | A custom term names the TROV class it extends, in `rdfs:subClassOf` | ✅ met |
+| `custom-term-entry-identified` | A `trov:customTerm` entry has an `@id` | ✅ met |
+| `custom-term-entry-has-superclass` | A `trov:customTerm` entry has an `rdfs:subClassOf` that references a superclass | ✅ met |
 | `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
 | `trs-key-present-if-gpg-signed` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
 | `tro-signing-mechanism-present` | The TRO names its signing mechanism | ❌ not met |

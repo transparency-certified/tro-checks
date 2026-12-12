@@ -12,12 +12,12 @@ report_on() {
     cat "tmp/${1%.jsonld}.md"
 }
 
-title "tro-checks  ·  demo 76: custom-term-extends-class (Tier 6 - STANDALONE-TRO)"
+title "tro-checks  ·  demo 76: custom-term-entry-has-superclass (Tier 6 - STANDALONE-TRO)"
 
-show "expectation met: the custom term names the TROV class it extends" \
+show "expectation met: the trov:customTerm entry names its superclass" \
     report_on instance-extends.jsonld
 
-show "expectation unmet: the custom term has no rdfs:subClassOf" \
+show "expectation unmet: the trov:customTerm entry has no rdfs:subClassOf" \
     report_on instance-extends-nothing.jsonld
 
 exit 0
