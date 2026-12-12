@@ -151,7 +151,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `composition-identifies-artifacts` | The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array | ✅ met |
 | `artifact-hashes-present` | Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one | ✅ met |
 | `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
-| `gpg-signing-key-present` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
+| `trs-key-present-if-gpg-signed` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
@@ -298,7 +298,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `composition-identifies-artifacts` | The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array | ✅ met |
 | `artifact-hashes-present` | Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one | ❌ not met |
 | `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
-| `gpg-signing-key-present` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
+| `trs-key-present-if-gpg-signed` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
@@ -445,7 +445,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `composition-identifies-artifacts` | The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array | ✅ met |
 | `artifact-hashes-present` | Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one | ❌ not met |
 | `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
-| `gpg-signing-key-present` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
+| `trs-key-present-if-gpg-signed` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
