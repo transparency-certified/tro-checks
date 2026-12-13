@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/context-aliases-absent.schema.json",
     "title": "Context aliases absent",
-    "description": "No object the @context gives for a property has an @id, so no name in the file stands in for a property of another name. A declaration's property names are therefore spelled the same in the JSON as in the vocabulary, and a reader of the plain JSON and a reader of the RDF see the same keys.",
+    "description": "No object the @context gives for a property has an @id.",
     "summary": "The `@context` never defines aliases for property names",
     "$defs": {
         "propertyObject": {

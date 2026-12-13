@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/types-prefixed-or-absolute.schema.json",
     "title": "Types prefixed or absolute",
-    "description": "Outside the @context, every @type value is a compact IRI written with a prefix, or an absolute IRI: it has a colon before any slash. A bare name such as Thing would be resolved against the @base, naming a class nobody defined, without an error from any processor. Whether the prefix is declared is a separate expectation.",
+    "description": "Every @type value outside the @context is a prefixed or absolute IRI.",
     "summary": "Every `@type` value is a prefixed or absolute IRI",
     "$defs": {
         "typeName": {

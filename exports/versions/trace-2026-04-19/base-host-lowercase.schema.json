@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/base-host-lowercase.schema.json",
     "title": "Base host lowercase",
-    "description": "Where an @context declares a non-null @base, its host has no uppercase letter. DNS ignores case and RDF does not: two spellings of one host are two namespaces, and nothing written under the one joins what was written under the other.",
+    "description": "Where an @context declares a non-null @base, its host has no uppercase letter.",
     "summary": "The `@base` host is lowercase",
     "requires": [
         "base-declared"

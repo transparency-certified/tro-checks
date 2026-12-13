@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/base-has-path.schema.json",
     "title": "Base has path",
-    "description": "Where an @context declares a non-null @base, it has a path with at least one path segment. A base that is only a host is shared by every TRO its system mints, so all their element identifiers collide.",
+    "description": "Where an @context declares a non-null @base, it has a path with at least one path segment.",
     "summary": "The `@base` has a path with at least one path segment",
     "requires": [
         "base-declared"

@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/id-segments-portable.schema.json",
     "title": "Id segments portable",
-    "description": "Outside the @context, every @id with no colon before its first /, ? or # is a path of portable segments: each segment holds only letters, digits, dots, hyphens and underscores -- the POSIX portable filename character set -- and begins and ends with a letter or digit. The named denials below say the same thing of the mistakes a producer is likeliest to make, so that the message names the mistake rather than the pattern.",
+    "description": "Every relative @id is a path whose segments use only letters, digits, dots, hyphens and underscores, and begin and end with a letter or digit.",
     "summary": "Every segment of a relative `@id` is a portable name: letters, digits, dots, hyphens and underscores, beginning and ending with a letter or digit",
     "$defs": {
         "id": {
