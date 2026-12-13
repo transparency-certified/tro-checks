@@ -179,8 +179,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `base-simple-url` | The `@base`, if any, is a simple URL. It names a host, has a path of portable names, uses only URL characters, and ends in `/`. It has no user info, dot segments, query or fragment | ✅ met |
 | `prefix-namespaces-terminated` | Every prefix maps to an absolute IRI ending in `#` or `/` | ✅ met |
 | `context-aliases-absent` | The `@context` never defines aliases for property names | ✅ met |
-| `context-assigns-only-datatypes-to-properties` | The only thing the `@context` assigns to a property is the datatype of its values | ✅ met |
-| `context-datatypes-identified-by-iri` | Every datatype the `@context` gives a property is identified by a prefixed or absolute IRI | ✅ met |
+| `context-prefixes-and-base-only` | Every member of the `@context` other than `@base` maps a prefix to a namespace IRI | ✅ met |
 | `types-prefixed-or-absolute` | Every `@type` value is a prefixed or absolute IRI | ✅ met |
 | `member-name-expands-to-iri` | A member name is a keyword or expands to an IRI | ✅ met |
 | `member-prefix-defined` | A compact member name uses a prefix the `@context` defines | ✅ met |
@@ -239,7 +238,7 @@ The sections below give the status of each tier, then the status of each expecta
 | *`custom-term-entry-has-superclass`* | *A `trov:customTerm` entry has an `rdfs:subClassOf` that references a superclass* | *not claimed* |
 | *`created-with-single-tool`* | *The value of a `trov:createdWith` is one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
-| *`tro-signing-mechanism-present`* | *The TRO has a `trov:signingMechanism`* | *not claimed* |
+| *`tro-signing-mechanism-present`* | *The TRO names its signing mechanism* | *not claimed* |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
@@ -432,8 +431,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `base-simple-url` | The `@base`, if any, is a simple URL. It names a host, has a path of portable names, uses only URL characters, and ends in `/`. It has no user info, dot segments, query or fragment | ✅ met |
 | `prefix-namespaces-terminated` | Every prefix maps to an absolute IRI ending in `#` or `/` | ✅ met |
 | `context-aliases-absent` | The `@context` never defines aliases for property names | ✅ met |
-| `context-assigns-only-datatypes-to-properties` | The only thing the `@context` assigns to a property is the datatype of its values | ✅ met |
-| `context-datatypes-identified-by-iri` | Every datatype the `@context` gives a property is identified by a prefixed or absolute IRI | ✅ met |
+| `context-prefixes-and-base-only` | Every member of the `@context` other than `@base` maps a prefix to a namespace IRI | ✅ met |
 | `types-prefixed-or-absolute` | Every `@type` value is a prefixed or absolute IRI | ✅ met |
 | `member-name-expands-to-iri` | A member name is a keyword or expands to an IRI | ✅ met |
 | `member-prefix-defined` | A compact member name uses a prefix the `@context` defines | ✅ met |
@@ -492,7 +490,7 @@ The sections below give the status of each tier, then the status of each expecta
 | *`custom-term-entry-has-superclass`* | *A `trov:customTerm` entry has an `rdfs:subClassOf` that references a superclass* | *not claimed* |
 | *`created-with-single-tool`* | *The value of a `trov:createdWith` is one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
-| *`tro-signing-mechanism-present`* | *The TRO has a `trov:signingMechanism`* | *not claimed* |
+| *`tro-signing-mechanism-present`* | *The TRO names its signing mechanism* | *not claimed* |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
