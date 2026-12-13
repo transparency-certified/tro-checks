@@ -249,7 +249,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `blank-node-ids-absent` | No `@id` is a blank node identifier | ✅ met |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: base-host-lowercase
-Detailed expectation: Where an @context declares a non-null @base, its host has no uppercase letter. DNS ignores case and RDF does not: two spellings of one host are two namespaces, and nothing written under the one joins what was written under the other.
+Detailed expectation: Where an @context declares a non-null @base, its host has no uppercase letter.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 1 place:
 |  |  |

@@ -227,7 +227,7 @@ The sections below give the status of each tier, then the status of each expecta
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: utf8-encoded
-Detailed expectation: The candidate's bytes are valid UTF-8. This rule judges bytes. Whether a \u escape spells a whole character is checked by unicode-escapes-spell-whole-characters, since an escape is ASCII and is decoded after these bytes are read.
+Detailed expectation: The candidate's bytes are valid UTF-8.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 1 place:
 |  |  |

@@ -245,7 +245,7 @@ The sections below give the status of each tier, then the status of each expecta
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: context-aliases-absent
-Detailed expectation: No object the @context gives for a property has an @id, so no name in the file stands in for a property of another name. A declaration's property names are therefore spelled the same in the JSON as in the vocabulary, and a reader of the plain JSON and a reader of the RDF see the same keys.
+Detailed expectation: No object the @context gives for a property has an @id.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 1 place:
 |  |  |

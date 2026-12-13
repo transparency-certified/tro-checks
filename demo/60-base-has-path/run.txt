@@ -249,7 +249,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `blank-node-ids-absent` | No `@id` is a blank node identifier | ✅ met |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: base-has-path
-Detailed expectation: Where an @context declares a non-null @base, it has a path with at least one path segment. A base that is only a host is shared by every TRO its system mints, so all their element identifiers collide.
+Detailed expectation: Where an @context declares a non-null @base, it has a path with at least one path segment.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 1 place:
 |  |  |

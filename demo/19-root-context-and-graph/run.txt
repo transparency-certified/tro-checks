@@ -334,7 +334,7 @@ The sections below give the status of each tier, then the status of each expecta
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: root-context-and-graph-only
-Detailed expectation: The file is a JSON object whose top level holds no member other than @context and @graph. Neither is required here: a file with no context, or no graph, passes, and `Tier 4 - USES-TROV-CORRECTLY` is where both are required. A top level that is an array of nodes, or a node written at the top level with its own @id and properties, is refused.
+Detailed expectation: The file is a JSON object with no top-level member other than @context and @graph.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 2 places:
 |  |  |
@@ -462,7 +462,7 @@ The sections below give the status of each tier, then the status of each expecta
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: root-context-and-graph-only
-Detailed expectation: The file is a JSON object whose top level holds no member other than @context and @graph. Neither is required here: a file with no context, or no graph, passes, and `Tier 4 - USES-TROV-CORRECTLY` is where both are required. A top level that is an array of nodes, or a node written at the top level with its own @id and properties, is refused.
+Detailed expectation: The file is a JSON object with no top-level member other than @context and @graph.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 1 place:
 |  |  |

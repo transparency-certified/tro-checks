@@ -227,7 +227,7 @@ The sections below give the status of each tier, then the status of each expecta
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: duplicate-member-names-absent
-Detailed expectation: No object in the candidate repeats a member name. The validators check this as they parse the candidate, so the schema itself asserts nothing.
+Detailed expectation: No object in the candidate repeats a member name.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 1 place:
 |  |  |
@@ -349,7 +349,7 @@ The sections below give the status of each tier, then the status of each expecta
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: duplicate-member-names-absent
-Detailed expectation: No object in the candidate repeats a member name. The validators check this as they parse the candidate, so the schema itself asserts nothing.
+Detailed expectation: No object in the candidate repeats a member name.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 1 place:
 |  |  |
