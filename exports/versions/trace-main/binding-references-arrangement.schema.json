@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://w3id.org/trace/tro/main/binding-names-arrangement.schema.json",
-    "title": "Binding names arrangement",
+    "$id": "https://w3id.org/trace/tro/main/binding-references-arrangement.schema.json",
+    "title": "Binding references arrangement",
     "description": "An arrangement binding, a value of a performance's trov:accessedArrangement or trov:contributedToArrangement, has trov:arrangement.",
     "summary": "An arrangement binding names its arrangement, in `trov:arrangement`",
     "requires": ["core-prefixes-pinned"],
