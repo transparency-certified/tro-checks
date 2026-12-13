@@ -109,8 +109,7 @@ rather than the rows below.
 <tr><td nowrap><samp>base-simple-url</samp></td><td>The <code>@base</code>, if any, is a simple URL. It names a host, has a path of portable names, uses only URL characters, and ends in <code>/</code>. It has no user info, dot segments, query or fragment</td><td>all</td></tr>
 <tr><td nowrap><samp>prefix-namespaces-terminated</samp></td><td>Every prefix maps to an absolute IRI ending in <code>#</code> or <code>/</code></td><td>all</td></tr>
 <tr><td nowrap><samp>context-aliases-absent</samp></td><td>The <code>@context</code> never defines aliases for property names</td><td>all</td></tr>
-<tr><td nowrap><samp>context-assigns-only-datatypes-to-properties</samp></td><td>The only thing the <code>@context</code> assigns to a property is the datatype of its values</td><td>all</td></tr>
-<tr><td nowrap><samp>context-datatypes-identified-by-iri</samp></td><td>Every datatype the <code>@context</code> gives a property is identified by a prefixed or absolute IRI</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>context-prefixes-and-base-only</samp></td><td>Every member of the <code>@context</code> other than <code>@base</code> maps a prefix to a namespace IRI</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>types-prefixed-or-absolute</samp></td><td>Every <code>@type</code> value is a prefixed or absolute IRI</td><td>all</td></tr>
 <tr><td nowrap><samp>member-name-expands-to-iri</samp></td><td>A member name is a keyword or expands to an IRI</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>member-prefix-defined</samp></td><td>A compact member name uses a prefix the <code>@context</code> defines</td><td>from <code>trace-main</code></td></tr>
