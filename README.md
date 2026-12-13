@@ -175,7 +175,7 @@ rather than the rows below.
 <tr><td nowrap><samp>custom-term-entry-has-superclass</samp></td><td>A <code>trov:customTerm</code> entry has an <code>rdfs:subClassOf</code> that references a superclass</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>created-with-single-tool</samp></td><td>The value of a <code>trov:createdWith</code> is one software tool, given as a node</td><td>all</td></tr>
 <tr><td nowrap><samp>trs-key-present-if-gpg-signed</samp></td><td>A TRO signed with <code>trov:GPGSigning</code> gives its TRS a <code>trov:publicKey</code></td><td>redefined in <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>tro-signing-mechanism-present</samp></td><td>The TRO has a <code>trov:signingMechanism</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>tro-signing-mechanism-present</samp></td><td>The TRO names its signing mechanism</td><td>from <code>trace-main</code></td></tr>
 </tbody>
 <tbody>
 <tr><th colspan="3" align="left"><br><samp>Tier&nbsp;7&nbsp;&#8209;&nbsp;LINKABLE&#8209;TRO</samp></th></tr>
