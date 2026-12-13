@@ -130,21 +130,21 @@ The sections below give the status of each tier, then the status of each expecta
 | **`Tier 6 - STANDALONE-TRO`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `tro-top-level-in-graph` | The TRO is a top-level member of the `@graph` | ✅ met |
-| `trov-objects-identified` | Every object typed with a TROV class carries an `@id` | ✅ met |
-| `tro-assembled-by-trs` | The TRO names its assembling system, typed as a TRS | ✅ met |
+| `trov-objects-identified` | Every object typed with a TROV class has an `@id` | ✅ met |
+| `tro-assembled-by-trs` | The value of the TRO's `trov:wasAssembledBy` is the TRS | ✅ met |
 | `tro-composition-single` | A `trov:hasComposition` is one object, not an array | ✅ met |
-| `composition-has-fingerprint` | The TRO's composition, if any, carries one fingerprint, which carries one hash | ✅ met |
-| `composition-identifies-artifacts` | The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array | ✅ met |
-| `artifact-hashes-present` | Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one | ✅ met |
-| `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
+| `composition-has-fingerprint` | The TRO's composition, if any, has one fingerprint, which has one hash | ✅ met |
+| `composition-identifies-artifacts` | The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact | ✅ met |
+| `artifact-hashes-present` | Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one | ✅ met |
+| `created-with-single-tool` | The value of a `trov:createdWith` is one software tool, given as a node | ✅ met |
 | `trs-key-present-if-gpg-signed` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
-| *`base-has-path`* | *The `@base` names something below the host, not the host alone* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
 | *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
-| *`node-ids-present`* | *Every node carries an explicit `@id`* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 
 ----- [2] expectation unmet: the composition carries no fingerprint ----------
@@ -265,30 +265,30 @@ The sections below give the status of each tier, then the status of each expecta
 | **`Tier 6 - STANDALONE-TRO`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `tro-top-level-in-graph` | The TRO is a top-level member of the `@graph` | ✅ met |
-| `trov-objects-identified` | Every object typed with a TROV class carries an `@id` | ✅ met |
-| `tro-assembled-by-trs` | The TRO names its assembling system, typed as a TRS | ✅ met |
+| `trov-objects-identified` | Every object typed with a TROV class has an `@id` | ✅ met |
+| `tro-assembled-by-trs` | The value of the TRO's `trov:wasAssembledBy` is the TRS | ✅ met |
 | `tro-composition-single` | A `trov:hasComposition` is one object, not an array | ✅ met |
-| `composition-has-fingerprint` | The TRO's composition, if any, carries one fingerprint, which carries one hash | ❌ not met |
-| `composition-identifies-artifacts` | The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array | ✅ met |
-| `artifact-hashes-present` | Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one | ✅ met |
-| `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
+| `composition-has-fingerprint` | The TRO's composition, if any, has one fingerprint, which has one hash | ❌ not met |
+| `composition-identifies-artifacts` | The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact | ✅ met |
+| `artifact-hashes-present` | Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one | ✅ met |
+| `created-with-single-tool` | The value of a `trov:createdWith` is one software tool, given as a node | ✅ met |
 | `trs-key-present-if-gpg-signed` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
-| *`base-has-path`* | *The `@base` names something below the host, not the host alone* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
 | *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
-| *`node-ids-present`* | *Every node carries an explicit `@id`* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: composition-has-fingerprint
-Detailed expectation: Where the TRO carries a trov:hasComposition, the composition carries one trov:hasFingerprint, an object, and the fingerprint carries one trov:hash, an object.
+Detailed expectation: Where the TRO has a trov:hasComposition, the composition has one trov:hasFingerprint, an object, and the fingerprint has one trov:hash, an object.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
-| **Rule** | a composition carries a trov:hasFingerprint |
+| **Rule** | a composition has a trov:hasFingerprint |
 | **Problem** | `trov:hasComposition` is missing the required member `trov:hasFingerprint` |
 | **Found** | `{"@id":"composition","@type":"trov:ArtifactComposition","trov:hasArtifact":[{"@id":"composition/artifact/0","@type":"trov:ResearchArtifact","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"208fadf260c2cb9b1c747f03326626e66ddbb3cc6eee10b6e111ff0b803686fe"}}]}` |
 | **Where** | `/@graph/0/trov:hasComposition` |
@@ -421,30 +421,30 @@ The sections below give the status of each tier, then the status of each expecta
 | **`Tier 6 - STANDALONE-TRO`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `tro-top-level-in-graph` | The TRO is a top-level member of the `@graph` | ✅ met |
-| `trov-objects-identified` | Every object typed with a TROV class carries an `@id` | ✅ met |
-| `tro-assembled-by-trs` | The TRO names its assembling system, typed as a TRS | ✅ met |
+| `trov-objects-identified` | Every object typed with a TROV class has an `@id` | ✅ met |
+| `tro-assembled-by-trs` | The value of the TRO's `trov:wasAssembledBy` is the TRS | ✅ met |
 | `tro-composition-single` | A `trov:hasComposition` is one object, not an array | ✅ met |
-| `composition-has-fingerprint` | The TRO's composition, if any, carries one fingerprint, which carries one hash | ❌ not met |
-| `composition-identifies-artifacts` | The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array | ✅ met |
-| `artifact-hashes-present` | Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one | ✅ met |
-| `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
+| `composition-has-fingerprint` | The TRO's composition, if any, has one fingerprint, which has one hash | ❌ not met |
+| `composition-identifies-artifacts` | The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact | ✅ met |
+| `artifact-hashes-present` | Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one | ✅ met |
+| `created-with-single-tool` | The value of a `trov:createdWith` is one software tool, given as a node | ✅ met |
 | `trs-key-present-if-gpg-signed` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
-| *`base-has-path`* | *The `@base` names something below the host, not the host alone* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
 | *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
-| *`node-ids-present`* | *Every node carries an explicit `@id`* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: composition-has-fingerprint
-Detailed expectation: Where the TRO carries a trov:hasComposition, the composition carries one trov:hasFingerprint, an object, and the fingerprint carries one trov:hash, an object.
+Detailed expectation: Where the TRO has a trov:hasComposition, the composition has one trov:hasFingerprint, an object, and the fingerprint has one trov:hash, an object.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
-| **Rule** | a composition carries one fingerprint, an object, not an array of them |
+| **Rule** | a composition's trov:hasFingerprint is written as a single object |
 | **Problem** | `trov:hasFingerprint` was expected to be of type object |
 | **Found** | `[{"@id":"fingerprint","@type":"trov:CompositionFingerprint","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"44863b03e9909b7100e05b02526909a346fd7455183f6619e0fe6198c89981e0"}}]` |
 | **Where** | `/@graph/0/trov:hasComposition/trov:hasFingerprint` |
@@ -577,30 +577,30 @@ The sections below give the status of each tier, then the status of each expecta
 | **`Tier 6 - STANDALONE-TRO`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `tro-top-level-in-graph` | The TRO is a top-level member of the `@graph` | ✅ met |
-| `trov-objects-identified` | Every object typed with a TROV class carries an `@id` | ✅ met |
-| `tro-assembled-by-trs` | The TRO names its assembling system, typed as a TRS | ✅ met |
+| `trov-objects-identified` | Every object typed with a TROV class has an `@id` | ✅ met |
+| `tro-assembled-by-trs` | The value of the TRO's `trov:wasAssembledBy` is the TRS | ✅ met |
 | `tro-composition-single` | A `trov:hasComposition` is one object, not an array | ✅ met |
-| `composition-has-fingerprint` | The TRO's composition, if any, carries one fingerprint, which carries one hash | ❌ not met |
-| `composition-identifies-artifacts` | The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array | ✅ met |
-| `artifact-hashes-present` | Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one | ✅ met |
-| `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
+| `composition-has-fingerprint` | The TRO's composition, if any, has one fingerprint, which has one hash | ❌ not met |
+| `composition-identifies-artifacts` | The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact | ✅ met |
+| `artifact-hashes-present` | Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one | ✅ met |
+| `created-with-single-tool` | The value of a `trov:createdWith` is one software tool, given as a node | ✅ met |
 | `trs-key-present-if-gpg-signed` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
-| *`base-has-path`* | *The `@base` names something below the host, not the host alone* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
 | *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
-| *`node-ids-present`* | *Every node carries an explicit `@id`* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: composition-has-fingerprint
-Detailed expectation: Where the TRO carries a trov:hasComposition, the composition carries one trov:hasFingerprint, an object, and the fingerprint carries one trov:hash, an object.
+Detailed expectation: Where the TRO has a trov:hasComposition, the composition has one trov:hasFingerprint, an object, and the fingerprint has one trov:hash, an object.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
-| **Rule** | a fingerprint carries one hash, an object, not an array of them |
+| **Rule** | a fingerprint's trov:hash is written as a single object |
 | **Problem** | `trov:hash` was expected to be of type object |
 | **Found** | `[{"trov:hashAlgorithm":"sha256","trov:hashValue":"44863b03e9909b7100e05b02526909a346fd7455183f6619e0fe6198c89981e0"}]` |
 | **Where** | `/@graph/0/trov:hasComposition/trov:hasFingerprint/trov:hash` |

@@ -1,10 +1,10 @@
 ##############################################################################
 #
-#   tro-checks  ·  demo 73: binding-names-arrangement (Tier 6 - STANDALONE-TRO)
+#   tro-checks  ·  demo 73: binding-references-arrangement (Tier 6 - STANDALONE-TRO)
 #
 ##############################################################################
 
------ [1] expectation met: the arrangement binding names its arrangement -----
+----- [1] expectation met: the arrangement binding has a trov:arrangement that references its arrangement -----
 
 $ report_on instance-binding-named.jsonld
 {
@@ -180,14 +180,14 @@ The sections below give the status of each tier, then the status of each expecta
 | `prefix-namespaces-terminated` | Every prefix maps to an absolute IRI ending in `#` or `/` | ✅ met |
 | `context-aliases-absent` | The `@context` never defines aliases for property names | ✅ met |
 | `context-assigns-only-datatypes-to-properties` | The only thing the `@context` assigns to a property is the datatype of its values | ✅ met |
-| `context-datatypes-named-by-iri` | Every datatype the `@context` gives a property is named by a prefixed or absolute IRI | ✅ met |
+| `context-datatypes-identified-by-iri` | Every datatype the `@context` gives a property is identified by a prefixed or absolute IRI | ✅ met |
 | `types-prefixed-or-absolute` | Every `@type` value is a prefixed or absolute IRI | ✅ met |
 | `member-name-expands-to-iri` | A member name is a keyword or expands to an IRI | ✅ met |
 | `member-prefix-defined` | A compact member name uses a prefix the `@context` defines | ✅ met |
 | `value-not-null` | A member value is not `null` | ✅ met |
 | `array-value-not-repeated` | An array contains each value once | ✅ met |
 | `node-defined-once` | A node with an `@id` is defined in one place | ✅ met |
-| `triples-match-member-values` | Every member value corresponds to its own triple | ✅ met |
+| `triples-match-member-values` | No member value is lost or merged when the TRO is read as RDF | ✅ met |
 | **`Tier 4 - USES-TROV-CORRECTLY`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `context-and-nonempty-graph-present` | The file has a non-null `@context` and an `@graph` holding at least one node | ✅ met |
@@ -200,7 +200,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `hash-key-id-only-if-keyed` | A hash has a `trov:hashKeyId` only if its algorithm is keyed | ✅ met |
 | `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | ✅ met |
 | `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | ✅ met |
-| `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime` carries its time zone | ✅ met |
+| `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime` has a time zone | ✅ met |
 | `tro-name-description-text` | The TRO's `schema:name` and `schema:description`, if present, are Text: a string or an array of strings | ✅ met |
 | `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
 | `trov-capabilities-predefined` | A capability's `trov:` type is one TROV predefines | ✅ met |
@@ -221,32 +221,32 @@ The sections below give the status of each tier, then the status of each expecta
 | `tro-top-level-in-graph` | The TRO is a top-level member of the `@graph` | ✅ met |
 | `trov-element-identified` | A TROV element has an `@id` | ✅ met |
 | `trov-element-typed` | A TROV element has an `@type` that references its TROV class | ✅ met |
-| `tro-assembled-by-trs` | The TRO names its assembling system, typed as a TRS | ✅ met |
-| `trs-reference-resolves-to-definition` | A TRO that refers to its TRS by `@id` names the TRS the document defines | ✅ met |
+| `tro-assembled-by-trs` | The value of the TRO's `trov:wasAssembledBy` is the TRS | ✅ met |
+| `trs-reference-resolves-to-definition` | A reference to the TRS by `@id` identifies the TRS the document defines | ✅ met |
 | `performance-attribute-warrants-absolute` | Every performance attribute refers to the capability warranting it by a compact or absolute IRI | ✅ met |
 | `tro-composition-present` | The TRO has a composition | ✅ met |
 | `tro-composition-single` | A `trov:hasComposition` is one object, not an array | ✅ met |
-| `composition-has-fingerprint` | The TRO's composition, if any, carries one fingerprint, which carries one hash | ✅ met |
-| `composition-identifies-artifacts` | The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array | ✅ met |
-| `artifact-hashes-present` | Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one | ✅ met |
+| `composition-has-fingerprint` | The TRO's composition, if any, has one fingerprint, which has one hash | ✅ met |
+| `composition-identifies-artifacts` | The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact | ✅ met |
+| `artifact-hashes-present` | Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one | ✅ met |
 | `tro-arrangements-present` | The TRO has at least one arrangement, in a `trov:hasArrangement` array | ✅ met |
 | `artifact-location-has-path-and-artifact` | An artifact location has a `trov:path` and a `trov:artifact` | ✅ met |
-| `performance-conducted-by-trs` | A performance names the TRS that conducted it, in `trov:wasConductedBy` | ✅ met |
-| `binding-names-arrangement` | An arrangement binding names its arrangement, in `trov:arrangement` | ✅ met |
+| `performance-conducted-by-trs` | The value of a performance's `trov:wasConductedBy` is the TRS | ✅ met |
+| `binding-references-arrangement` | An arrangement binding has a `trov:arrangement` that references an arrangement | ✅ met |
 | `performance-attribute-warranted` | A performance attribute has a `trov:warrantedBy` | ✅ met |
 | `tro-attribute-warranted` | A TRO attribute has a `trov:warrantedBy` | ✅ met |
 | `custom-term-entry-identified` | A `trov:customTerm` entry has an `@id` | ✅ met |
 | `custom-term-entry-has-superclass` | A `trov:customTerm` entry has an `rdfs:subClassOf` that references a superclass | ✅ met |
-| `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
+| `created-with-single-tool` | The value of a `trov:createdWith` is one software tool, given as a node | ✅ met |
 | `trs-key-present-if-gpg-signed` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
-| `tro-signing-mechanism-present` | The TRO names its signing mechanism | ✅ met |
+| `tro-signing-mechanism-present` | The TRO has a `trov:signingMechanism` | ✅ met |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
-| *`base-has-path`* | *The `@base` names something below the host, not the host alone* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
 | *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
-| *`node-ids-present`* | *Every node carries an explicit `@id`* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 
 ----- [2] expectation unmet: the arrangement binding has no trov:arrangement -----
@@ -422,14 +422,14 @@ The sections below give the status of each tier, then the status of each expecta
 | `prefix-namespaces-terminated` | Every prefix maps to an absolute IRI ending in `#` or `/` | ✅ met |
 | `context-aliases-absent` | The `@context` never defines aliases for property names | ✅ met |
 | `context-assigns-only-datatypes-to-properties` | The only thing the `@context` assigns to a property is the datatype of its values | ✅ met |
-| `context-datatypes-named-by-iri` | Every datatype the `@context` gives a property is named by a prefixed or absolute IRI | ✅ met |
+| `context-datatypes-identified-by-iri` | Every datatype the `@context` gives a property is identified by a prefixed or absolute IRI | ✅ met |
 | `types-prefixed-or-absolute` | Every `@type` value is a prefixed or absolute IRI | ✅ met |
 | `member-name-expands-to-iri` | A member name is a keyword or expands to an IRI | ✅ met |
 | `member-prefix-defined` | A compact member name uses a prefix the `@context` defines | ✅ met |
 | `value-not-null` | A member value is not `null` | ✅ met |
 | `array-value-not-repeated` | An array contains each value once | ✅ met |
 | `node-defined-once` | A node with an `@id` is defined in one place | ✅ met |
-| `triples-match-member-values` | Every member value corresponds to its own triple | ✅ met |
+| `triples-match-member-values` | No member value is lost or merged when the TRO is read as RDF | ✅ met |
 | **`Tier 4 - USES-TROV-CORRECTLY`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `context-and-nonempty-graph-present` | The file has a non-null `@context` and an `@graph` holding at least one node | ✅ met |
@@ -442,7 +442,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `hash-key-id-only-if-keyed` | A hash has a `trov:hashKeyId` only if its algorithm is keyed | ✅ met |
 | `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | ✅ met |
 | `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | ✅ met |
-| `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime` carries its time zone | ✅ met |
+| `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime` has a time zone | ✅ met |
 | `tro-name-description-text` | The TRO's `schema:name` and `schema:description`, if present, are Text: a string or an array of strings | ✅ met |
 | `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
 | `trov-capabilities-predefined` | A capability's `trov:` type is one TROV predefines | ✅ met |
@@ -463,41 +463,41 @@ The sections below give the status of each tier, then the status of each expecta
 | `tro-top-level-in-graph` | The TRO is a top-level member of the `@graph` | ✅ met |
 | `trov-element-identified` | A TROV element has an `@id` | ✅ met |
 | `trov-element-typed` | A TROV element has an `@type` that references its TROV class | ✅ met |
-| `tro-assembled-by-trs` | The TRO names its assembling system, typed as a TRS | ✅ met |
-| `trs-reference-resolves-to-definition` | A TRO that refers to its TRS by `@id` names the TRS the document defines | ✅ met |
+| `tro-assembled-by-trs` | The value of the TRO's `trov:wasAssembledBy` is the TRS | ✅ met |
+| `trs-reference-resolves-to-definition` | A reference to the TRS by `@id` identifies the TRS the document defines | ✅ met |
 | `performance-attribute-warrants-absolute` | Every performance attribute refers to the capability warranting it by a compact or absolute IRI | ✅ met |
 | `tro-composition-present` | The TRO has a composition | ✅ met |
 | `tro-composition-single` | A `trov:hasComposition` is one object, not an array | ✅ met |
-| `composition-has-fingerprint` | The TRO's composition, if any, carries one fingerprint, which carries one hash | ✅ met |
-| `composition-identifies-artifacts` | The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array | ✅ met |
-| `artifact-hashes-present` | Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one | ✅ met |
+| `composition-has-fingerprint` | The TRO's composition, if any, has one fingerprint, which has one hash | ✅ met |
+| `composition-identifies-artifacts` | The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact | ✅ met |
+| `artifact-hashes-present` | Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one | ✅ met |
 | `tro-arrangements-present` | The TRO has at least one arrangement, in a `trov:hasArrangement` array | ✅ met |
 | `artifact-location-has-path-and-artifact` | An artifact location has a `trov:path` and a `trov:artifact` | ✅ met |
-| `performance-conducted-by-trs` | A performance names the TRS that conducted it, in `trov:wasConductedBy` | ✅ met |
-| `binding-names-arrangement` | An arrangement binding names its arrangement, in `trov:arrangement` | ❌ not met |
+| `performance-conducted-by-trs` | The value of a performance's `trov:wasConductedBy` is the TRS | ✅ met |
+| `binding-references-arrangement` | An arrangement binding has a `trov:arrangement` that references an arrangement | ❌ not met |
 | `performance-attribute-warranted` | A performance attribute has a `trov:warrantedBy` | ✅ met |
 | `tro-attribute-warranted` | A TRO attribute has a `trov:warrantedBy` | ✅ met |
 | `custom-term-entry-identified` | A `trov:customTerm` entry has an `@id` | ✅ met |
 | `custom-term-entry-has-superclass` | A `trov:customTerm` entry has an `rdfs:subClassOf` that references a superclass | ✅ met |
-| `created-with-single-tool` | A `trov:createdWith` names one software tool, given as a node | ✅ met |
+| `created-with-single-tool` | The value of a `trov:createdWith` is one software tool, given as a node | ✅ met |
 | `trs-key-present-if-gpg-signed` | A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey` | ✅ met |
-| `tro-signing-mechanism-present` | The TRO names its signing mechanism | ✅ met |
+| `tro-signing-mechanism-present` | The TRO has a `trov:signingMechanism` | ✅ met |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
-| *`base-has-path`* | *The `@base` names something below the host, not the host alone* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
 | *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
-| *`node-ids-present`* | *Every node carries an explicit `@id`* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
-### Unmet expectation: binding-names-arrangement
+### Unmet expectation: binding-references-arrangement
 Detailed expectation: An arrangement binding, a value of a performance's trov:accessedArrangement or trov:contributedToArrangement, has trov:arrangement.
 Defined in version: `trace-main`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
-| **Rule** | an arrangement binding names its arrangement, in trov:arrangement |
+| **Rule** | an arrangement binding has a trov:arrangement that references an arrangement |
 | **Problem** | `trov:accessedArrangement` is missing the required member `trov:arrangement` |
 | **Found** | `{"@id":"trp/0/binding/0","@type":"trov:ArrangementBinding"}` |
 | **Where** | `/@graph/0/trov:hasPerformance/0/trov:accessedArrangement` |

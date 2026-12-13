@@ -12,9 +12,9 @@ report_on() {
     cat "tmp/${1%.jsonld}.md"
 }
 
-title "tro-checks  ·  demo 73: binding-names-arrangement (Tier 6 - STANDALONE-TRO)"
+title "tro-checks  ·  demo 73: binding-references-arrangement (Tier 6 - STANDALONE-TRO)"
 
-show "expectation met: the arrangement binding names its arrangement" \
+show "expectation met: the arrangement binding has a trov:arrangement that references its arrangement" \
     report_on instance-binding-named.jsonld
 
 show "expectation unmet: the arrangement binding has no trov:arrangement" \

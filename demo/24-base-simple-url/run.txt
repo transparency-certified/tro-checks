@@ -100,21 +100,21 @@ The sections below give the status of each tier, then the status of each expecta
 | *`Tier 6 - STANDALONE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
-| *`trov-objects-identified`* | *Every object typed with a TROV class carries an `@id`* | *not claimed* |
-| *`tro-assembled-by-trs`* | *The TRO names its assembling system, typed as a TRS* | *not claimed* |
+| *`trov-objects-identified`* | *Every object typed with a TROV class has an `@id`* | *not claimed* |
+| *`tro-assembled-by-trs`* | *The value of the TRO's `trov:wasAssembledBy` is the TRS* | *not claimed* |
 | *`tro-composition-single`* | *A `trov:hasComposition` is one object, not an array* | *not claimed* |
-| *`composition-has-fingerprint`* | *The TRO's composition, if any, carries one fingerprint, which carries one hash* | *not claimed* |
-| *`composition-identifies-artifacts`* | *The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array* | *not claimed* |
-| *`artifact-hashes-present`* | *Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one* | *not claimed* |
-| *`created-with-single-tool`* | *A `trov:createdWith` names one software tool, given as a node* | *not claimed* |
+| *`composition-has-fingerprint`* | *The TRO's composition, if any, has one fingerprint, which has one hash* | *not claimed* |
+| *`composition-identifies-artifacts`* | *The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact* | *not claimed* |
+| *`artifact-hashes-present`* | *Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one* | *not claimed* |
+| *`created-with-single-tool`* | *The value of a `trov:createdWith` is one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
-| *`base-has-path`* | *The `@base` names something below the host, not the host alone* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
 | *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
-| *`node-ids-present`* | *Every node carries an explicit `@id`* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 
 ----- [2] expectation unmet: the @base names no host -------------------------
@@ -213,25 +213,25 @@ The sections below give the status of each tier, then the status of each expecta
 | *`Tier 6 - STANDALONE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
-| *`trov-objects-identified`* | *Every object typed with a TROV class carries an `@id`* | *not claimed* |
-| *`tro-assembled-by-trs`* | *The TRO names its assembling system, typed as a TRS* | *not claimed* |
+| *`trov-objects-identified`* | *Every object typed with a TROV class has an `@id`* | *not claimed* |
+| *`tro-assembled-by-trs`* | *The value of the TRO's `trov:wasAssembledBy` is the TRS* | *not claimed* |
 | *`tro-composition-single`* | *A `trov:hasComposition` is one object, not an array* | *not claimed* |
-| *`composition-has-fingerprint`* | *The TRO's composition, if any, carries one fingerprint, which carries one hash* | *not claimed* |
-| *`composition-identifies-artifacts`* | *The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array* | *not claimed* |
-| *`artifact-hashes-present`* | *Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one* | *not claimed* |
-| *`created-with-single-tool`* | *A `trov:createdWith` names one software tool, given as a node* | *not claimed* |
+| *`composition-has-fingerprint`* | *The TRO's composition, if any, has one fingerprint, which has one hash* | *not claimed* |
+| *`composition-identifies-artifacts`* | *The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact* | *not claimed* |
+| *`artifact-hashes-present`* | *Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one* | *not claimed* |
+| *`created-with-single-tool`* | *The value of a `trov:createdWith` is one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
-| *`base-has-path`* | *The `@base` names something below the host, not the host alone* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
 | *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
-| *`node-ids-present`* | *Every node carries an explicit `@id`* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: base-simple-url
-Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It carries no user name or password, no . or .. segments, and no ? or #.
+Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It has no user name or password, no . or .. segments, and no ? or #.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 2 places:
 |  |  |
@@ -342,30 +342,30 @@ The sections below give the status of each tier, then the status of each expecta
 | *`Tier 6 - STANDALONE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
-| *`trov-objects-identified`* | *Every object typed with a TROV class carries an `@id`* | *not claimed* |
-| *`tro-assembled-by-trs`* | *The TRO names its assembling system, typed as a TRS* | *not claimed* |
+| *`trov-objects-identified`* | *Every object typed with a TROV class has an `@id`* | *not claimed* |
+| *`tro-assembled-by-trs`* | *The value of the TRO's `trov:wasAssembledBy` is the TRS* | *not claimed* |
 | *`tro-composition-single`* | *A `trov:hasComposition` is one object, not an array* | *not claimed* |
-| *`composition-has-fingerprint`* | *The TRO's composition, if any, carries one fingerprint, which carries one hash* | *not claimed* |
-| *`composition-identifies-artifacts`* | *The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array* | *not claimed* |
-| *`artifact-hashes-present`* | *Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one* | *not claimed* |
-| *`created-with-single-tool`* | *A `trov:createdWith` names one software tool, given as a node* | *not claimed* |
+| *`composition-has-fingerprint`* | *The TRO's composition, if any, has one fingerprint, which has one hash* | *not claimed* |
+| *`composition-identifies-artifacts`* | *The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact* | *not claimed* |
+| *`artifact-hashes-present`* | *Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one* | *not claimed* |
+| *`created-with-single-tool`* | *The value of a `trov:createdWith` is one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
-| *`base-has-path`* | *The `@base` names something below the host, not the host alone* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
 | *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
-| *`node-ids-present`* | *Every node carries an explicit `@id`* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: base-simple-url
-Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It carries no user name or password, no . or .. segments, and no ? or #.
+Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It has no user name or password, no . or .. segments, and no ? or #.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
-| **Rule** | an @base carries no user name or password |
+| **Rule** | an @base has no user name or password |
 | **Problem** | the `@base` of `@context` has a form the rule rules out |
 | **Found** | `"https://producer:secret@example.org/tro/2f8a1c94/"` |
 | **Where** | `/@context/@base` |
@@ -466,25 +466,25 @@ The sections below give the status of each tier, then the status of each expecta
 | *`Tier 6 - STANDALONE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
-| *`trov-objects-identified`* | *Every object typed with a TROV class carries an `@id`* | *not claimed* |
-| *`tro-assembled-by-trs`* | *The TRO names its assembling system, typed as a TRS* | *not claimed* |
+| *`trov-objects-identified`* | *Every object typed with a TROV class has an `@id`* | *not claimed* |
+| *`tro-assembled-by-trs`* | *The value of the TRO's `trov:wasAssembledBy` is the TRS* | *not claimed* |
 | *`tro-composition-single`* | *A `trov:hasComposition` is one object, not an array* | *not claimed* |
-| *`composition-has-fingerprint`* | *The TRO's composition, if any, carries one fingerprint, which carries one hash* | *not claimed* |
-| *`composition-identifies-artifacts`* | *The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array* | *not claimed* |
-| *`artifact-hashes-present`* | *Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one* | *not claimed* |
-| *`created-with-single-tool`* | *A `trov:createdWith` names one software tool, given as a node* | *not claimed* |
+| *`composition-has-fingerprint`* | *The TRO's composition, if any, has one fingerprint, which has one hash* | *not claimed* |
+| *`composition-identifies-artifacts`* | *The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact* | *not claimed* |
+| *`artifact-hashes-present`* | *Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one* | *not claimed* |
+| *`created-with-single-tool`* | *The value of a `trov:createdWith` is one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
-| *`base-has-path`* | *The `@base` names something below the host, not the host alone* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
 | *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
-| *`node-ids-present`* | *Every node carries an explicit `@id`* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: base-simple-url
-Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It carries no user name or password, no . or .. segments, and no ? or #.
+Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It has no user name or password, no . or .. segments, and no ? or #.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 2 places:
 |  |  |
@@ -595,25 +595,25 @@ The sections below give the status of each tier, then the status of each expecta
 | *`Tier 6 - STANDALONE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
-| *`trov-objects-identified`* | *Every object typed with a TROV class carries an `@id`* | *not claimed* |
-| *`tro-assembled-by-trs`* | *The TRO names its assembling system, typed as a TRS* | *not claimed* |
+| *`trov-objects-identified`* | *Every object typed with a TROV class has an `@id`* | *not claimed* |
+| *`tro-assembled-by-trs`* | *The value of the TRO's `trov:wasAssembledBy` is the TRS* | *not claimed* |
 | *`tro-composition-single`* | *A `trov:hasComposition` is one object, not an array* | *not claimed* |
-| *`composition-has-fingerprint`* | *The TRO's composition, if any, carries one fingerprint, which carries one hash* | *not claimed* |
-| *`composition-identifies-artifacts`* | *The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array* | *not claimed* |
-| *`artifact-hashes-present`* | *Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one* | *not claimed* |
-| *`created-with-single-tool`* | *A `trov:createdWith` names one software tool, given as a node* | *not claimed* |
+| *`composition-has-fingerprint`* | *The TRO's composition, if any, has one fingerprint, which has one hash* | *not claimed* |
+| *`composition-identifies-artifacts`* | *The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact* | *not claimed* |
+| *`artifact-hashes-present`* | *Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one* | *not claimed* |
+| *`created-with-single-tool`* | *The value of a `trov:createdWith` is one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
-| *`base-has-path`* | *The `@base` names something below the host, not the host alone* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
 | *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
-| *`node-ids-present`* | *Every node carries an explicit `@id`* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: base-simple-url
-Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It carries no user name or password, no . or .. segments, and no ? or #.
+Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It has no user name or password, no . or .. segments, and no ? or #.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 2 places:
 |  |  |
@@ -724,25 +724,25 @@ The sections below give the status of each tier, then the status of each expecta
 | *`Tier 6 - STANDALONE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
-| *`trov-objects-identified`* | *Every object typed with a TROV class carries an `@id`* | *not claimed* |
-| *`tro-assembled-by-trs`* | *The TRO names its assembling system, typed as a TRS* | *not claimed* |
+| *`trov-objects-identified`* | *Every object typed with a TROV class has an `@id`* | *not claimed* |
+| *`tro-assembled-by-trs`* | *The value of the TRO's `trov:wasAssembledBy` is the TRS* | *not claimed* |
 | *`tro-composition-single`* | *A `trov:hasComposition` is one object, not an array* | *not claimed* |
-| *`composition-has-fingerprint`* | *The TRO's composition, if any, carries one fingerprint, which carries one hash* | *not claimed* |
-| *`composition-identifies-artifacts`* | *The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array* | *not claimed* |
-| *`artifact-hashes-present`* | *Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one* | *not claimed* |
-| *`created-with-single-tool`* | *A `trov:createdWith` names one software tool, given as a node* | *not claimed* |
+| *`composition-has-fingerprint`* | *The TRO's composition, if any, has one fingerprint, which has one hash* | *not claimed* |
+| *`composition-identifies-artifacts`* | *The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact* | *not claimed* |
+| *`artifact-hashes-present`* | *Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one* | *not claimed* |
+| *`created-with-single-tool`* | *The value of a `trov:createdWith` is one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
-| *`base-has-path`* | *The `@base` names something below the host, not the host alone* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
 | *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
-| *`node-ids-present`* | *Every node carries an explicit `@id`* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: base-simple-url
-Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It carries no user name or password, no . or .. segments, and no ? or #.
+Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It has no user name or password, no . or .. segments, and no ? or #.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 2 places:
 |  |  |
@@ -853,25 +853,25 @@ The sections below give the status of each tier, then the status of each expecta
 | *`Tier 6 - STANDALONE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
-| *`trov-objects-identified`* | *Every object typed with a TROV class carries an `@id`* | *not claimed* |
-| *`tro-assembled-by-trs`* | *The TRO names its assembling system, typed as a TRS* | *not claimed* |
+| *`trov-objects-identified`* | *Every object typed with a TROV class has an `@id`* | *not claimed* |
+| *`tro-assembled-by-trs`* | *The value of the TRO's `trov:wasAssembledBy` is the TRS* | *not claimed* |
 | *`tro-composition-single`* | *A `trov:hasComposition` is one object, not an array* | *not claimed* |
-| *`composition-has-fingerprint`* | *The TRO's composition, if any, carries one fingerprint, which carries one hash* | *not claimed* |
-| *`composition-identifies-artifacts`* | *The TRO's composition, if any, names at least one artifact in a `trov:hasArtifact` array* | *not claimed* |
-| *`artifact-hashes-present`* | *Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one* | *not claimed* |
-| *`created-with-single-tool`* | *A `trov:createdWith` names one software tool, given as a node* | *not claimed* |
+| *`composition-has-fingerprint`* | *The TRO's composition, if any, has one fingerprint, which has one hash* | *not claimed* |
+| *`composition-identifies-artifacts`* | *The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact* | *not claimed* |
+| *`artifact-hashes-present`* | *Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one* | *not claimed* |
+| *`created-with-single-tool`* | *The value of a `trov:createdWith` is one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
-| *`base-has-path`* | *The `@base` names something below the host, not the host alone* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
 | *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
-| *`node-ids-present`* | *Every node carries an explicit `@id`* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: base-simple-url
-Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It carries no user name or password, no . or .. segments, and no ? or #.
+Detailed expectation: Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It has no user name or password, no . or .. segments, and no ? or #.
 Defined in version: `trace-2026-04-19`
 Expectation unmet in 2 places:
 |  |  |
