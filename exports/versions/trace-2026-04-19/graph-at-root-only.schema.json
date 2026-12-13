@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/graph-at-root-only.schema.json",
     "title": "Graph at root only",
-    "description": "The only @graph is the one at the document's root: no node within it carries an @graph of its own.",
+    "description": "The only @graph is the one at the document's root: no node within it has an @graph of its own.",
     "summary": "`@graph` appears only at the root",
     "$defs": {
         "graphFree": {

@@ -3,7 +3,7 @@
     "$id": "https://w3id.org/trace/tro/main/binding-references-arrangement.schema.json",
     "title": "Binding references arrangement",
     "description": "An arrangement binding, a value of a performance's trov:accessedArrangement or trov:contributedToArrangement, has trov:arrangement.",
-    "summary": "An arrangement binding names its arrangement, in `trov:arrangement`",
+    "summary": "An arrangement binding has a `trov:arrangement` that references an arrangement",
     "requires": ["core-prefixes-pinned"],
     "type": "object",
     "properties": { "@graph": { "$ref": "#/$defs/sweep" } },
@@ -18,7 +18,7 @@
         },
         "binding": {
             "required": ["trov:arrangement"],
-            "errorMessage": { "required": "an arrangement binding names its arrangement, in trov:arrangement" },
+            "errorMessage": { "required": "an arrangement binding has a trov:arrangement that references an arrangement" },
             "items": { "$ref": "#/$defs/binding" }
         }
     }

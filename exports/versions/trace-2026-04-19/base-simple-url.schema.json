@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/base-simple-url.schema.json",
     "title": "Base simple URL",
-    "description": "Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It carries no user name or password, no . or .. segments, and no ? or #.",
+    "description": "Where an @context declares an @base as a string, the @base is a simple URL. It names a host, uses only characters allowed in a URL, ends in /, and has a path whose segments are portable names: letters, digits, dots, hyphens and underscores, each beginning and ending with a letter or digit. It has no user name or password, no . or .. segments, and no ? or #.",
     "summary": "The `@base`, if any, is a simple URL. It names a host, has a path of portable names, uses only URL characters, and ends in `/`. It has no user info, dot segments, query or fragment",
     "$defs": {
         "base": {
@@ -18,7 +18,7 @@
                     {
                         "not": { "pattern": "^[^:/?#]+://[^/?#]*@" },
                         "errorMessage": {
-                            "not": "an @base carries no user name or password"
+                            "not": "an @base has no user name or password"
                         }
                     },
                     {

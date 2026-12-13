@@ -3,7 +3,7 @@
     "$id": "https://w3id.org/trace/tro/main/performance-conducted-by-trs.schema.json",
     "title": "Performance conducted by TRS",
     "description": "A performance, a member of the TRO's trov:hasPerformance, has trov:wasConductedBy.",
-    "summary": "A performance names the TRS that conducted it, in `trov:wasConductedBy`",
+    "summary": "The value of a performance's `trov:wasConductedBy` is the TRS",
     "requires": ["core-prefixes-pinned"],
     "type": "object",
     "properties": { "@graph": { "$ref": "#/$defs/sweep" } },
@@ -17,7 +17,7 @@
         },
         "performance": {
             "required": ["trov:wasConductedBy"],
-            "errorMessage": { "required": "a performance names the TRS that conducted it, in trov:wasConductedBy" },
+            "errorMessage": { "required": "the value of a performance's trov:wasConductedBy is the TRS" },
             "items": { "$ref": "#/$defs/performance" }
         }
     }

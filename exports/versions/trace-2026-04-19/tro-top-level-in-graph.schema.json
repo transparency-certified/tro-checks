@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/tro-top-level-in-graph.schema.json",
     "title": "TRO top-level in graph",
-    "description": "Where a declaration carries an @graph, it is an array and a top-level member of it is the TRO: a node typed trov:TransparentResearchObject.",
+    "description": "Where a declaration has an @graph, it is an array and a top-level member of it is the TRO: a node typed trov:TransparentResearchObject.",
     "summary": "The TRO is a top-level member of the `@graph`",
     "requires": [
         "core-prefixes-pinned"
@@ -32,7 +32,7 @@
                 }
             },
             "errorMessage": {
-                "type": "a TRO declaration carries its nodes in an @graph array",
+                "type": "a TRO declaration has an @graph array that contains its nodes",
                 "contains": "a top-level member of the @graph is typed trov:TransparentResearchObject"
             }
         }

@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/graph-object-or-array.schema.json",
     "title": "Graph object or array",
-    "description": "Where the document carries an @graph at its root, the value is an object or an array of objects.",
+    "description": "Where the document has an @graph at its root, the value is an object or an array of objects.",
     "summary": "The `@graph`, if present, is an object or an array of objects",
     "properties": {
         "@graph": {

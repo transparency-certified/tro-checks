@@ -110,14 +110,14 @@ rather than the rows below.
 <tr><td nowrap><samp>prefix-namespaces-terminated</samp></td><td>Every prefix maps to an absolute IRI ending in <code>#</code> or <code>/</code></td><td>all</td></tr>
 <tr><td nowrap><samp>context-aliases-absent</samp></td><td>The <code>@context</code> never defines aliases for property names</td><td>all</td></tr>
 <tr><td nowrap><samp>context-assigns-only-datatypes-to-properties</samp></td><td>The only thing the <code>@context</code> assigns to a property is the datatype of its values</td><td>all</td></tr>
-<tr><td nowrap><samp>context-datatypes-identified-by-iri</samp></td><td>Every datatype the <code>@context</code> gives a property is named by a prefixed or absolute IRI</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>context-datatypes-identified-by-iri</samp></td><td>Every datatype the <code>@context</code> gives a property is identified by a prefixed or absolute IRI</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>types-prefixed-or-absolute</samp></td><td>Every <code>@type</code> value is a prefixed or absolute IRI</td><td>all</td></tr>
 <tr><td nowrap><samp>member-name-expands-to-iri</samp></td><td>A member name is a keyword or expands to an IRI</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>member-prefix-defined</samp></td><td>A compact member name uses a prefix the <code>@context</code> defines</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>value-not-null</samp></td><td>A member value is not <code>null</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>array-value-not-repeated</samp></td><td>An array contains each value once</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>node-defined-once</samp></td><td>A node with an <code>@id</code> is defined in one place</td><td>from <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>triples-match-member-values</samp></td><td>Every member value corresponds to its own triple</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>triples-match-member-values</samp></td><td>No member value is lost or merged when the TRO is read as RDF</td><td>from <code>trace-main</code></td></tr>
 </tbody>
 <tbody>
 <tr><th colspan="3" align="left"><br><samp>Tier&nbsp;4&nbsp;&#8209;&nbsp;USES&#8209;TROV&#8209;CORRECTLY</samp></th></tr>
@@ -132,7 +132,7 @@ rather than the rows below.
 <tr><td nowrap><samp>hash-key-id-only-if-keyed</samp></td><td>A hash has a <code>trov:hashKeyId</code> only if its algorithm is keyed</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>mime-types-two-part</samp></td><td>Every artifact's <code>trov:mimeType</code> is a string of the form <code>type/subtype</code></td><td>all</td></tr>
 <tr><td nowrap><samp>times-iso-8601</samp></td><td>Every <code>trov:startedAtTime</code> and <code>trov:endedAtTime</code> is an ISO 8601 date-time; the TRO's <code>schema:dateCreated</code>, if present, an ISO 8601 date or date-time</td><td>all</td></tr>
-<tr><td nowrap><samp>times-zoned</samp></td><td>Every <code>trov:startedAtTime</code> and <code>trov:endedAtTime</code> carries its time zone</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>times-zoned</samp></td><td>Every <code>trov:startedAtTime</code> and <code>trov:endedAtTime</code> has a time zone</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-name-description-text</samp></td><td>The TRO's <code>schema:name</code> and <code>schema:description</code>, if present, are Text: a string or an array of strings</td><td>all</td></tr>
 <tr><td nowrap><samp>creators-person-or-organization</samp></td><td>The TRO's <code>schema:creator</code>, if present, is a node typed <code>schema:Person</code> or <code>schema:Organization</code>, never a string</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>trov-capabilities-predefined</samp></td><td>A capability's <code>trov:</code> type is one TROV predefines</td><td>redefined in <code>trace-main</code></td></tr>
@@ -157,34 +157,34 @@ rather than the rows below.
 <tr><td nowrap><samp>tro-top-level-in-graph</samp></td><td>The TRO is a top-level member of the <code>@graph</code></td><td>all</td></tr>
 <tr><td nowrap><samp>trov-element-identified</samp></td><td>A TROV element has an <code>@id</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>trov-element-typed</samp></td><td>A TROV element has an <code>@type</code> that references its TROV class</td><td>from <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>tro-assembled-by-trs</samp></td><td>The TRO names its assembling system, typed as a TRS</td><td>redefined in <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>trs-reference-resolves-to-definition</samp></td><td>A TRO that refers to its TRS by <code>@id</code> names the TRS the document defines</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>tro-assembled-by-trs</samp></td><td>The value of the TRO's <code>trov:wasAssembledBy</code> is the TRS</td><td>redefined in <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>trs-reference-resolves-to-definition</samp></td><td>A reference to the TRS by <code>@id</code> identifies the TRS the document defines</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>performance-attribute-warrants-absolute</samp></td><td>Every performance attribute refers to the capability warranting it by a compact or absolute IRI</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-composition-present</samp></td><td>The TRO has a composition</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-composition-single</samp></td><td>A <code>trov:hasComposition</code> is one object, not an array</td><td>all</td></tr>
-<tr><td nowrap><samp>composition-has-fingerprint</samp></td><td>The TRO's composition, if any, carries one fingerprint, which carries one hash</td><td>all</td></tr>
-<tr><td nowrap><samp>composition-identifies-artifacts</samp></td><td>The TRO's composition, if any, names at least one artifact in a <code>trov:hasArtifact</code> array</td><td>all</td></tr>
-<tr><td nowrap><samp>artifact-hashes-present</samp></td><td>Every artifact in the composition carries a <code>trov:hash</code>, one hash or an array of at least one</td><td>all</td></tr>
+<tr><td nowrap><samp>composition-has-fingerprint</samp></td><td>The TRO's composition, if any, has one fingerprint, which has one hash</td><td>all</td></tr>
+<tr><td nowrap><samp>composition-identifies-artifacts</samp></td><td>The TRO's composition, if any, has a <code>trov:hasArtifact</code> array that contains at least one artifact</td><td>all</td></tr>
+<tr><td nowrap><samp>artifact-hashes-present</samp></td><td>Every artifact in the composition has a <code>trov:hash</code>: one hash, or an array that contains at least one</td><td>all</td></tr>
 <tr><td nowrap><samp>tro-arrangements-present</samp></td><td>The TRO has at least one arrangement, in a <code>trov:hasArrangement</code> array</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>artifact-location-has-path-and-artifact</samp></td><td>An artifact location has a <code>trov:path</code> and a <code>trov:artifact</code></td><td>from <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>performance-conducted-by-trs</samp></td><td>A performance names the TRS that conducted it, in <code>trov:wasConductedBy</code></td><td>from <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>binding-references-arrangement</samp></td><td>An arrangement binding names its arrangement, in <code>trov:arrangement</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>performance-conducted-by-trs</samp></td><td>The value of a performance's <code>trov:wasConductedBy</code> is the TRS</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>binding-references-arrangement</samp></td><td>An arrangement binding has a <code>trov:arrangement</code> that references an arrangement</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>performance-attribute-warranted</samp></td><td>A performance attribute has a <code>trov:warrantedBy</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-attribute-warranted</samp></td><td>A TRO attribute has a <code>trov:warrantedBy</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>custom-term-entry-identified</samp></td><td>A <code>trov:customTerm</code> entry has an <code>@id</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>custom-term-entry-has-superclass</samp></td><td>A <code>trov:customTerm</code> entry has an <code>rdfs:subClassOf</code> that references a superclass</td><td>from <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>created-with-single-tool</samp></td><td>A <code>trov:createdWith</code> names one software tool, given as a node</td><td>all</td></tr>
+<tr><td nowrap><samp>created-with-single-tool</samp></td><td>The value of a <code>trov:createdWith</code> is one software tool, given as a node</td><td>all</td></tr>
 <tr><td nowrap><samp>trs-key-present-if-gpg-signed</samp></td><td>A TRO signed with <code>trov:GPGSigning</code> gives its TRS a <code>trov:publicKey</code></td><td>redefined in <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>tro-signing-mechanism-present</samp></td><td>The TRO names its signing mechanism</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>tro-signing-mechanism-present</samp></td><td>The TRO has a <code>trov:signingMechanism</code></td><td>from <code>trace-main</code></td></tr>
 </tbody>
 <tbody>
 <tr><th colspan="3" align="left"><br><samp>Tier&nbsp;7&nbsp;&#8209;&nbsp;LINKABLE&#8209;TRO</samp></th></tr>
 <tr><th align="left">Expectation</th><th align="left">What it requires</th><th align="left">Versions</th></tr>
 <tr><td nowrap><samp>base-declared</samp></td><td>The <code>@context</code> includes an <code>@base</code></td><td>all</td></tr>
-<tr><td nowrap><samp>base-has-path</samp></td><td>The <code>@base</code> names something below the host, not the host alone</td><td>all</td></tr>
+<tr><td nowrap><samp>base-has-path</samp></td><td>The <code>@base</code> has a path with at least one path segment</td><td>all</td></tr>
 <tr><td nowrap><samp>base-host-lowercase</samp></td><td>The <code>@base</code> host is lowercase</td><td>all</td></tr>
 <tr><td nowrap><samp>base-host-ownable</samp></td><td>The <code>@base</code> host is a domain name the minter could hold, not a reserved or documentation name</td><td>all</td></tr>
-<tr><td nowrap><samp>node-ids-present</samp></td><td>Every node carries an explicit <code>@id</code></td><td>redefined in <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>node-ids-present</samp></td><td>Every node has an explicit <code>@id</code></td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>blank-node-ids-absent</samp></td><td>No <code>@id</code> is a blank node identifier</td><td>all</td></tr>
 </tbody>
 </table>

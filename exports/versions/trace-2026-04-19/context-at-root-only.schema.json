@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/context-at-root-only.schema.json",
     "title": "Context at root only",
-    "description": "The only @context is the one at the document's root: no node below it carries an @context, and no term definition within it carries one either.",
+    "description": "The only @context is the one at the document's root: no node below it has an @context, and no term definition within it has one either.",
     "summary": "The file's only `@context` is at its top",
     "$defs": {
         "contextFree": {

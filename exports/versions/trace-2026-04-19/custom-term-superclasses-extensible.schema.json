@@ -85,7 +85,7 @@
         "superclass": {
             "type": "object",
             "errorMessage": {
-                "type": "a custom term names its superclass by reference, {\"@id\": \u2026}, not as a string"
+                "type": "a trov:customTerm entry's rdfs:subClassOf is a reference, {\"@id\": \u2026}, not a string"
             },
             "properties": {
                 "@id": {

@@ -2,8 +2,8 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/context-datatypes-identified-by-iri.schema.json",
     "title": "Context datatypes identified by IRI",
-    "description": "Where an object the @context gives for a property has a @type, it is a string naming a datatype by an absolute IRI or by a prefixed name, never a keyword such as @vocab, @json or @none.",
-    "summary": "Every datatype the `@context` gives a property is named by a prefixed or absolute IRI",
+    "description": "Where an object the @context gives for a property has a @type, it is a string that identifies a datatype by an absolute IRI or by a prefixed name, never a keyword such as @vocab, @json or @none.",
+    "summary": "Every datatype the `@context` gives a property is identified by a prefixed or absolute IRI",
     "$defs": {
         "propertyObject": {
             "if": { "type": "object" },
@@ -14,7 +14,7 @@
                         "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
                         "errorMessage": {
                             "type": "the datatype the @context gives a property is a string",
-                            "pattern": "the datatype the @context gives a property is named by a prefixed or absolute IRI"
+                            "pattern": "the datatype the @context gives a property is identified by a prefixed or absolute IRI"
                         }
                     }
                 }

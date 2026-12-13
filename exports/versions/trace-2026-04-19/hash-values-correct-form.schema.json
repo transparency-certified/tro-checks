@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/hash-values-correct-form.schema.json",
     "title": "Hash values correct form",
-    "description": "Every trov:hash on the TRO's artifacts and composition fingerprint carries its value in trov:hashValue as its algorithm writes one: lowercase hexadecimal digits, 64 of them for sha256, sha3-256, blake2s and blake3; 96 for sha384 and sha3-384; 128 for sha512, sha3-512 and blake2b.",
+    "description": "Every trov:hash on the TRO's artifacts and composition fingerprint has a trov:hashValue written as its algorithm writes one: lowercase hexadecimal digits, 64 of them for sha256, sha3-256, blake2s and blake3; 96 for sha384 and sha3-384; 128 for sha512, sha3-512 and blake2b.",
     "summary": "Every hash value is lowercase hexadecimal of the length its algorithm produces",
     "requires": [
         "hash-algorithms-permitted"
@@ -89,7 +89,7 @@
                     "trov:hashValue": {
                         "type": "string",
                         "errorMessage": {
-                            "type": "a hash carries its value as a string"
+                            "type": "a hash's trov:hashValue is a string"
                         }
                     }
                 },
@@ -123,7 +123,7 @@
                     }
                 ],
                 "errorMessage": {
-                    "required": "a hash carries its value in trov:hashValue"
+                    "required": "a hash has a trov:hashValue"
                 }
             }
         },

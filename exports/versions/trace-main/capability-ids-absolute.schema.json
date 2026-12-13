@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/capability-ids-absolute.schema.json",
     "title": "Capability ids absolute",
-    "description": "Every value of trov:hasCapability that carries an @id carries an absolute IRI or a compact IRI, never a relative id.",
+    "description": "The @id of every value of trov:hasCapability is an absolute IRI or a compact IRI, never a relative id.",
     "summary": "Every capability is identified by an absolute or compact IRI",
     "requires": [
         "trs-defined"

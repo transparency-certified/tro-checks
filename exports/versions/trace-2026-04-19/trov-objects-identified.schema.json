@@ -2,8 +2,8 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/trov-objects-identified.schema.json",
     "title": "TROV objects identified",
-    "description": "Every object typed with a TROV class carries an @id, so that anything the declaration describes can be referred to.",
-    "summary": "Every object typed with a TROV class carries an `@id`",
+    "description": "Every object typed with a TROV class has an @id, so that anything the declaration describes can be referred to.",
+    "summary": "Every object typed with a TROV class has an `@id`",
     "requires": [
         "core-prefixes-pinned"
     ],
@@ -71,7 +71,7 @@
                     "@id"
                 ],
                 "errorMessage": {
-                    "required": "an object typed with a TROV class carries an @id"
+                    "required": "an object typed with a TROV class has an @id"
                 }
             }
         }

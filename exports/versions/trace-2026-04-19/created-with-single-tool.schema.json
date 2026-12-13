@@ -2,8 +2,8 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/created-with-single-tool.schema.json",
     "title": "Created with single tool",
-    "description": "A trov:createdWith, where one is present, names one software tool that generated the declaration, given as a node or a reference to one. It is not the system that assembled the TRO, which trov:wasAssembledBy names.",
-    "summary": "A `trov:createdWith` names one software tool, given as a node",
+    "description": "The value of a trov:createdWith, where one is present, is one software tool that generated the declaration, given as a node or a reference to one. It is not the system that assembled the TRO, the value of trov:wasAssembledBy.",
+    "summary": "The value of a `trov:createdWith` is one software tool, given as a node",
     "properties": {
         "@graph": {
             "items": {
@@ -17,7 +17,7 @@
                                 "type": "array"
                             },
                             "errorMessage": {
-                                "not": "a TRO names one software tool in trov:createdWith, not an array of them"
+                                "not": "the value of a TRO's trov:createdWith is one software tool, not an array of them"
                             }
                         },
                         "else": {

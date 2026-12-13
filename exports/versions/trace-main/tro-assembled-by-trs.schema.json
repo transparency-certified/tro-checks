@@ -3,7 +3,7 @@
     "$id": "https://w3id.org/trace/tro/main/tro-assembled-by-trs.schema.json",
     "title": "TRO assembled by TRS",
     "description": "The value of the TRO's trov:wasAssembledBy is the TRS, or a reference to the TRS by its @id.",
-    "summary": "The TRO names its assembling system, typed as a TRS",
+    "summary": "The value of the TRO's `trov:wasAssembledBy` is the TRS",
     "requires": [
         "tro-top-level-in-graph"
     ],
@@ -79,7 +79,7 @@
                         }
                     },
                     "errorMessage": {
-                        "required": "a TRO names the system that assembled it, in trov:wasAssembledBy"
+                        "required": "a TRO has a trov:wasAssembledBy"
                     }
                 }
             }

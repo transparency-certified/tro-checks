@@ -2,8 +2,8 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/node-ids-present.schema.json",
     "title": "Node ids present",
-    "description": "Every node object carries an explicit @id.",
-    "summary": "Every node carries an explicit `@id`",
+    "description": "Every node object has an explicit @id.",
+    "summary": "Every node has an explicit `@id`",
     "requires": [
         "trov-element-identified"
     ],
@@ -38,7 +38,7 @@
                 "required": [
                     "@id"
                 ],
-                "errorMessage": "a node object carries an @id",
+                "errorMessage": "a node object has an @id",
                 "properties": {
                     "@context": true
                 },

@@ -2,8 +2,8 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/artifact-hashes-present.schema.json",
     "title": "Artifact hashes present",
-    "description": "Every artifact in the TRO's composition carries a trov:hash: one hash object, or an array holding at least one.",
-    "summary": "Every artifact in the composition carries a `trov:hash`, one hash or an array of at least one",
+    "description": "Every artifact in the TRO's composition has a trov:hash: one hash object, or an array that contains at least one.",
+    "summary": "Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one",
     "requires": [
         "tro-top-level-in-graph"
     ],
@@ -60,7 +60,7 @@
                                                         }
                                                     },
                                                     "errorMessage": {
-                                                        "required": "an artifact carries a trov:hash"
+                                                        "required": "an artifact has a trov:hash"
                                                     }
                                                 }
                                             }

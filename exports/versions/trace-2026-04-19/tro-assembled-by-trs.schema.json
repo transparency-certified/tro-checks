@@ -2,8 +2,8 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/tro-assembled-by-trs.schema.json",
     "title": "TRO assembled by TRS",
-    "description": "The TRO names the system that assembled it, and that system is typed trov:TrustedResearchSystem.",
-    "summary": "The TRO names its assembling system, typed as a TRS",
+    "description": "The value of the TRO's trov:wasAssembledBy is the system that assembled it, typed trov:TrustedResearchSystem.",
+    "summary": "The value of the TRO's `trov:wasAssembledBy` is the TRS",
     "requires": [
         "tro-top-level-in-graph"
     ],
@@ -65,12 +65,12 @@
                                 }
                             },
                             "errorMessage": {
-                                "required": "the assembling system carries an @type"
+                                "required": "the assembling system has an @type"
                             }
                         }
                     },
                     "errorMessage": {
-                        "required": "a TRO names the system that assembled it, in trov:wasAssembledBy"
+                        "required": "a TRO has a trov:wasAssembledBy"
                     }
                 }
             }

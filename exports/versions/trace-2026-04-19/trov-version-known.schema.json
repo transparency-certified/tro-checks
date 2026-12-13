@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/trov-version-known.schema.json",
     "title": "TROV version known",
-    "description": "The TRO carries trov:vocabularyVersion, a string naming a known version of TROV: 0.1.",
+    "description": "The TRO has a trov:vocabularyVersion, a string naming a known version of TROV: 0.1.",
     "summary": "The TRO declares, in `trov:vocabularyVersion`, a known version of TROV",
     "requires": [
         "core-prefixes-pinned"

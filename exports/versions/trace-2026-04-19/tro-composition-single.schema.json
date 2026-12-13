@@ -11,7 +11,7 @@
                     "trov:hasComposition": {
                         "type": "object",
                         "errorMessage": {
-                            "type": "a TRO carries one composition, an object, not an array of them"
+                            "type": "a TRO's trov:hasComposition is written as a single object"
                         }
                     }
                 }

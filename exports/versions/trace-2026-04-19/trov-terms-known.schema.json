@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/trov-terms-known.schema.json",
     "title": "TROV terms known",
-    "description": "Where a property name or a string value carries the trov: prefix, it is a term TROV defines.",
+    "description": "Where a property name or a string value uses the trov: prefix, it is a term TROV defines.",
     "summary": "Every term with the `trov:` prefix is one TROV defines",
     "requires": [
         "core-prefixes-pinned"

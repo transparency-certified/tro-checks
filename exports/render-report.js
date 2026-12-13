@@ -229,7 +229,7 @@ function stateConstraint(diagnostic) {
         case 'surrogate': return `${subject} has a \`\\u\` escape that does not spell a whole character`
         case 'numberRange': return `${subject} is a number outside the range a double holds exactly`
         case 'duplicateMember': return `${subject} repeats the member name \`${particulars.memberName}\``
-        case 'unresolvedReference': return `${subject} names no TRS the document defines`
+        case 'unresolvedReference': return `${subject} identifies no TRS the document defines`
         case 'tripleCount':
             return `${subject} has ${particulars.statements} member values, which correspond to only`
                 + ` ${particulars.triples} distinct triples`

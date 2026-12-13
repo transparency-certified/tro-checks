@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/2026-04-19/tro-name-description-text.schema.json",
     "title": "TRO name and description text",
-    "description": "Where the TRO carries schema:name or schema:description, each is Text as schema.org defines it: a string, or an array of strings.",
+    "description": "Where the TRO has schema:name or schema:description, each is Text as schema.org defines it: a string, or an array of strings.",
     "summary": "The TRO's `schema:name` and `schema:description`, if present, are Text: a string or an array of strings",
     "requires": [
         "core-prefixes-pinned"

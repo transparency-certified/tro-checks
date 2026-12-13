@@ -821,7 +821,7 @@ const PARSE_CHECKS = {
         if (triples === statements) return []
         return [{
             site: [], keyword: 'tripleCount', clause: [], particulars: { statements, triples },
-            message: 'every member value corresponds to its own triple',
+            message: 'no member value is lost or merged when the TRO is read as RDF',
         }]
     },
     'trs-reference-resolves-to-definition': (candidate) => {
@@ -839,7 +839,7 @@ const PARSE_CHECKS = {
                 diagnostics.push({
                     site: ['@graph', index, 'trov:wasAssembledBy', '@id'], keyword: 'unresolvedReference', clause: [],
                     found: reference['@id'],
-                    message: 'a TRO that refers to its TRS by @id names the TRS the document defines',
+                    message: 'a reference to the TRS by @id identifies the TRS the document defines',
                 })
             }
         })
