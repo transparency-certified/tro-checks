@@ -2,15 +2,24 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://w3id.org/trace/tro/main/times-zoned.schema.json",
     "title": "Times zoned",
-    "description": "Every trov:startedAtTime and trov:endedAtTime has a time zone: Z, or an offset of the form +hh:mm or -hh:mm.",
-    "summary": "Every `trov:startedAtTime` and `trov:endedAtTime` has a time zone",
+    "description": "Every trov:startedAtTime and trov:endedAtTime, and the TRO's schema:dateCreated where it gives a time, has a time zone: Z, or an offset of the form +hh:mm or -hh:mm.",
+    "summary": "Every `trov:startedAtTime` and `trov:endedAtTime`, and the TRO's `schema:dateCreated` if it gives a time, has a time zone",
     "requires": [
         "times-iso-8601"
     ],
     "type": "object",
     "properties": {
         "@graph": {
-            "$ref": "#/$defs/sweep"
+            "allOf": [
+                {
+                    "$ref": "#/$defs/sweep"
+                },
+                {
+                    "items": {
+                        "$ref": "#/$defs/tro"
+                    }
+                }
+            ]
         }
     },
     "$defs": {
@@ -55,6 +64,45 @@
                 "errorMessage": {
                     "pattern": "a time has a time zone: Z, or an offset +hh:mm or -hh:mm"
                 }
+            }
+        },
+        "tro": {
+            "if": {
+                "type": "object",
+                "required": [
+                    "@type"
+                ],
+                "properties": {
+                    "@type": {
+                        "anyOf": [
+                            {
+                                "const": "trov:TransparentResearchObject"
+                            },
+                            {
+                                "type": "array",
+                                "contains": {
+                                    "const": "trov:TransparentResearchObject"
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "schema:dateCreated": {
+                        "$ref": "#/$defs/zoned-if-time"
+                    }
+                }
+            }
+        },
+        "zoned-if-time": {
+            "if": {
+                "type": "string",
+                "pattern": "T"
+            },
+            "then": {
+                "$ref": "#/$defs/zoned"
             }
         }
     }

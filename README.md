@@ -138,7 +138,7 @@ rather than the rows below.
 <tr><td nowrap><samp>hash-key-id-only-if-keyed</samp></td><td>A hash has a <code>trov:hashKeyId</code> only if its algorithm is keyed</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>mime-types-two-part</samp></td><td>Every artifact's <code>trov:mimeType</code> is a string of the form <code>type/subtype</code></td><td>all</td></tr>
 <tr><td nowrap><samp>times-iso-8601</samp></td><td>Every <code>trov:startedAtTime</code> and <code>trov:endedAtTime</code> is an ISO 8601 date-time; the TRO's <code>schema:dateCreated</code>, if present, an ISO 8601 date or date-time</td><td>all</td></tr>
-<tr><td nowrap><samp>times-zoned</samp></td><td>Every <code>trov:startedAtTime</code> and <code>trov:endedAtTime</code> has a time zone</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>times-zoned</samp></td><td>Every <code>trov:startedAtTime</code> and <code>trov:endedAtTime</code>, and the TRO's <code>schema:dateCreated</code> if it gives a time, has a time zone</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-name-description-text</samp></td><td>The TRO's <code>schema:name</code> and <code>schema:description</code>, if present, are Text: a string or an array of strings</td><td>all</td></tr>
 <tr><td nowrap><samp>creators-person-or-organization</samp></td><td>The TRO's <code>schema:creator</code>, if present, is a node typed <code>schema:Person</code> or <code>schema:Organization</code>, never a string</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>singleton-property-not-in-array</samp></td><td>A property that can hold only one value is not written as an array</td><td>from <code>trace-main</code></td></tr>
