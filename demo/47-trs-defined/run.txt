@@ -878,7 +878,7 @@ wrote tmp/instance-trs-in-both-places__trace-main.md; Tier 1 - SAFE-JSON met, Ti
 
 # Report on `instance-trs-in-both-places.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
-This candidate is expected to satisfy `Tier 6 - DEFINES-TRS` at version `trace-main`. The candidate does not meet two of the expectations in `Tier 3 - TRACE-PERMISSIBLE-JSON-LD`. A further 30 expectations were not assessed, because a tier below them, or an expectation they require, was not met.
+This candidate is expected to satisfy `Tier 6 - DEFINES-TRS` at version `trace-main`. The candidate does not meet two of the expectations in `Tier 3 - TRACE-PERMISSIBLE-JSON-LD`. A further 34 expectations were not assessed, because a tier below them, or an expectation they require, was not met.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
@@ -969,9 +969,13 @@ The sections below give the status of each tier, then the status of each expecta
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | not assessed |
 | `procedure-subject-is-trp` | Only a TRP has a `trov:procedure` | not assessed |
 | `command-subject-is-trp` | Only a TRP has a `trov:command` | not assessed |
+| `disclaimer-subject-is-trs` | Only the TRS has a `trov:disclaimer` | not assessed |
+| `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | not assessed |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | not assessed |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | not assessed |
 | `command-object-is-string` | The value of a `trov:command` is a string | not assessed |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | not assessed |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | not assessed |
 | **`Tier 6 - DEFINES-TRS`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | not assessed |
@@ -1180,7 +1184,7 @@ wrote tmp/instance-two-trs-beside__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2
 
 # Report on `instance-two-trs-beside.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
-This candidate is expected to satisfy `Tier 6 - DEFINES-TRS` at version `trace-main`. The candidate does not meet two of the expectations in `Tier 3 - TRACE-PERMISSIBLE-JSON-LD`. A further 30 expectations were not assessed, because a tier below them, or an expectation they require, was not met.
+This candidate is expected to satisfy `Tier 6 - DEFINES-TRS` at version `trace-main`. The candidate does not meet two of the expectations in `Tier 3 - TRACE-PERMISSIBLE-JSON-LD`. A further 34 expectations were not assessed, because a tier below them, or an expectation they require, was not met.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
@@ -1271,9 +1275,13 @@ The sections below give the status of each tier, then the status of each expecta
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | not assessed |
 | `procedure-subject-is-trp` | Only a TRP has a `trov:procedure` | not assessed |
 | `command-subject-is-trp` | Only a TRP has a `trov:command` | not assessed |
+| `disclaimer-subject-is-trs` | Only the TRS has a `trov:disclaimer` | not assessed |
+| `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | not assessed |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | not assessed |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | not assessed |
 | `command-object-is-string` | The value of a `trov:command` is a string | not assessed |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | not assessed |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | not assessed |
 | **`Tier 6 - DEFINES-TRS`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | not assessed |
@@ -1473,9 +1481,13 @@ The sections below give the status of each tier, then the status of each expecta
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | ✅ met |
 | `procedure-subject-is-trp` | Only a TRP has a `trov:procedure` | ✅ met |
 | `command-subject-is-trp` | Only a TRP has a `trov:command` | ✅ met |
+| `disclaimer-subject-is-trs` | Only the TRS has a `trov:disclaimer` | ✅ met |
+| `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | ✅ met |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | ✅ met |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | ✅ met |
 | `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
 | **`Tier 6 - DEFINES-TRS`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ❌ not met |
@@ -1663,9 +1675,13 @@ The sections below give the status of each tier, then the status of each expecta
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | ✅ met |
 | `procedure-subject-is-trp` | Only a TRP has a `trov:procedure` | ✅ met |
 | `command-subject-is-trp` | Only a TRP has a `trov:command` | ✅ met |
+| `disclaimer-subject-is-trs` | Only the TRS has a `trov:disclaimer` | ✅ met |
+| `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | ✅ met |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | ✅ met |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | ✅ met |
 | `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
 | **`Tier 6 - DEFINES-TRS`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ❌ not met |
@@ -1859,9 +1875,13 @@ The sections below give the status of each tier, then the status of each expecta
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | ✅ met |
 | `procedure-subject-is-trp` | Only a TRP has a `trov:procedure` | ✅ met |
 | `command-subject-is-trp` | Only a TRP has a `trov:command` | ✅ met |
+| `disclaimer-subject-is-trs` | Only the TRS has a `trov:disclaimer` | ✅ met |
+| `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | ✅ met |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | ✅ met |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | ✅ met |
 | `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
 | **`Tier 6 - DEFINES-TRS`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |

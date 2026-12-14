@@ -1208,9 +1208,13 @@ The sections below give the status of each tier, then the status of each expecta
 | *`has-operating-procedure-subject-is-trs`* | *Only the TRS has a `trov:hasOperatingProcedure`* | *not claimed* |
 | *`procedure-subject-is-trp`* | *Only a TRP has a `trov:procedure`* | *not claimed* |
 | *`command-subject-is-trp`* | *Only a TRP has a `trov:command`* | *not claimed* |
+| *`disclaimer-subject-is-trs`* | *Only the TRS has a `trov:disclaimer`* | *not claimed* |
+| *`limitation-subject-is-trs`* | *Only the TRS has a `trov:limitation`* | *not claimed* |
 | *`has-operating-procedure-object-is-operating-procedure`* | *The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure`* | *not claimed* |
 | *`procedure-object-is-operating-procedure`* | *The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure`* | *not claimed* |
 | *`command-object-is-string`* | *The value of a `trov:command` is a string* | *not claimed* |
+| *`disclaimer-object-is-string`* | *The value of a `trov:disclaimer` is a string* | *not claimed* |
+| *`limitation-object-is-string`* | *The value of a `trov:limitation` is an array of strings* | *not claimed* |
 | *`Tier 6 - DEFINES-TRS`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`trs-defined`* | *A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else* | *not claimed* |
@@ -1257,7 +1261,7 @@ Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
 | **Rule** | a term with the trov: prefix is one TROV defines |
-| **Problem** | `trov:name` is not one of the 86 allowed values |
+| **Problem** | `trov:name` is not one of the 88 allowed values |
 | **Where** | `/@graph/0/trov:wasAssembledBy/trov:name` |
 
 ----- [11] expectation unmet at version trace-2026-04-19: trov:hashKeyId on a keyed hash is not defined by TROV -----
@@ -1574,9 +1578,13 @@ The sections below give the status of each tier, then the status of each expecta
 | *`has-operating-procedure-subject-is-trs`* | *Only the TRS has a `trov:hasOperatingProcedure`* | *not claimed* |
 | *`procedure-subject-is-trp`* | *Only a TRP has a `trov:procedure`* | *not claimed* |
 | *`command-subject-is-trp`* | *Only a TRP has a `trov:command`* | *not claimed* |
+| *`disclaimer-subject-is-trs`* | *Only the TRS has a `trov:disclaimer`* | *not claimed* |
+| *`limitation-subject-is-trs`* | *Only the TRS has a `trov:limitation`* | *not claimed* |
 | *`has-operating-procedure-object-is-operating-procedure`* | *The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure`* | *not claimed* |
 | *`procedure-object-is-operating-procedure`* | *The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure`* | *not claimed* |
 | *`command-object-is-string`* | *The value of a `trov:command` is a string* | *not claimed* |
+| *`disclaimer-object-is-string`* | *The value of a `trov:disclaimer` is a string* | *not claimed* |
+| *`limitation-object-is-string`* | *The value of a `trov:limitation` is an array of strings* | *not claimed* |
 | *`Tier 6 - DEFINES-TRS`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`trs-defined`* | *A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else* | *not claimed* |

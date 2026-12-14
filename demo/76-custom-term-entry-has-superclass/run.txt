@@ -216,9 +216,13 @@ The sections below give the status of each tier, then the status of each expecta
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | ✅ met |
 | `procedure-subject-is-trp` | Only a TRP has a `trov:procedure` | ✅ met |
 | `command-subject-is-trp` | Only a TRP has a `trov:command` | ✅ met |
+| `disclaimer-subject-is-trs` | Only the TRS has a `trov:disclaimer` | ✅ met |
+| `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | ✅ met |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | ✅ met |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | ✅ met |
 | `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
 | **`Tier 6 - DEFINES-TRS`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |
@@ -467,9 +471,13 @@ The sections below give the status of each tier, then the status of each expecta
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | ✅ met |
 | `procedure-subject-is-trp` | Only a TRP has a `trov:procedure` | ✅ met |
 | `command-subject-is-trp` | Only a TRP has a `trov:command` | ✅ met |
+| `disclaimer-subject-is-trs` | Only the TRS has a `trov:disclaimer` | ✅ met |
+| `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | ✅ met |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | ✅ met |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | ✅ met |
 | `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
 | **`Tier 6 - DEFINES-TRS`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |
