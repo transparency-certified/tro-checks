@@ -220,6 +220,11 @@ The sections below give the status of each tier, then the status of each expecta
 | `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
 | `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
 | `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
+| `path-object-is-string` | The value of a `trov:path` is a string | ✅ met |
+| `public-key-object-is-string` | The value of a `trov:publicKey` is a string | ✅ met |
+| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
 | **`Tier 5 - TROV-RELATIONSHIPS-VALID`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | ✅ met |
@@ -229,9 +234,9 @@ The sections below give the status of each tier, then the status of each expecta
 | `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | ✅ met |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | ✅ met |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | ✅ met |
-| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
-| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
-| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
+| `artifact-object-is-research-artifact` | The value of a `trov:artifact` is a reference to a `trov:ResearchArtifact` | ✅ met |
+| `performance-attribute-warranted-by-capability` | The value of a performance attribute's `trov:warrantedBy` is a reference to a TRS capability | ✅ met |
+| `tro-attribute-warranted-by-capability-or-performance-attribute` | The value of a TRO attribute's `trov:warrantedBy` is a reference to a TRS capability or a performance attribute, or an array of such references | ✅ met |
 | **`Tier 6 - DEFINES-TRS`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |
@@ -486,6 +491,11 @@ The sections below give the status of each tier, then the status of each expecta
 | `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
 | `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
 | `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
+| `path-object-is-string` | The value of a `trov:path` is a string | ✅ met |
+| `public-key-object-is-string` | The value of a `trov:publicKey` is a string | ✅ met |
+| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
 | **`Tier 5 - TROV-RELATIONSHIPS-VALID`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | ✅ met |
@@ -495,9 +505,9 @@ The sections below give the status of each tier, then the status of each expecta
 | `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | ✅ met |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | ✅ met |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | ✅ met |
-| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
-| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
-| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
+| `artifact-object-is-research-artifact` | The value of a `trov:artifact` is a reference to a `trov:ResearchArtifact` | ✅ met |
+| `performance-attribute-warranted-by-capability` | The value of a performance attribute's `trov:warrantedBy` is a reference to a TRS capability | ✅ met |
+| `tro-attribute-warranted-by-capability-or-performance-attribute` | The value of a TRO attribute's `trov:warrantedBy` is a reference to a TRS capability or a performance attribute, or an array of such references | ✅ met |
 | **`Tier 6 - DEFINES-TRS`  ✅ met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |
@@ -664,7 +674,7 @@ wrote tmp/instance-limitation-string.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-J
 
 # Report on `instance-limitation-string.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
-This candidate is expected to satisfy `Tier 7 - STANDALONE-TRO` at version `trace-main`. The candidate does not meet two of the expectations: one in `Tier 4 - TROV-TERMS-AND-VALUES-VALID` and one in `Tier 5 - TROV-RELATIONSHIPS-VALID`.
+This candidate is expected to satisfy `Tier 7 - STANDALONE-TRO` at version `trace-main`. The candidate does not meet two of the expectations in `Tier 4 - TROV-TERMS-AND-VALUES-VALID`.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
@@ -750,6 +760,11 @@ The sections below give the status of each tier, then the status of each expecta
 | `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
 | `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
 | `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ❌ not met |
+| `path-object-is-string` | The value of a `trov:path` is a string | ✅ met |
+| `public-key-object-is-string` | The value of a `trov:publicKey` is a string | ✅ met |
+| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ❌ not met |
 | **`Tier 5 - TROV-RELATIONSHIPS-VALID`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | ✅ met |
@@ -759,9 +774,9 @@ The sections below give the status of each tier, then the status of each expecta
 | `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | ✅ met |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | ✅ met |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | ✅ met |
-| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
-| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
-| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ❌ not met |
+| `artifact-object-is-research-artifact` | The value of a `trov:artifact` is a reference to a `trov:ResearchArtifact` | ✅ met |
+| `performance-attribute-warranted-by-capability` | The value of a performance attribute's `trov:warrantedBy` is a reference to a TRS capability | ✅ met |
+| `tro-attribute-warranted-by-capability-or-performance-attribute` | The value of a TRO attribute's `trov:warrantedBy` is a reference to a TRS capability or a performance attribute, or an array of such references | ✅ met |
 | **`Tier 6 - DEFINES-TRS`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |
@@ -954,7 +969,7 @@ wrote tmp/instance-disclaimer-array.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JS
 
 # Report on `instance-disclaimer-array.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
-This candidate is expected to satisfy `Tier 7 - STANDALONE-TRO` at version `trace-main`. The candidate does not meet two of the expectations: one in `Tier 4 - TROV-TERMS-AND-VALUES-VALID` and one in `Tier 5 - TROV-RELATIONSHIPS-VALID`.
+This candidate is expected to satisfy `Tier 7 - STANDALONE-TRO` at version `trace-main`. The candidate does not meet two of the expectations in `Tier 4 - TROV-TERMS-AND-VALUES-VALID`.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
@@ -1040,6 +1055,11 @@ The sections below give the status of each tier, then the status of each expecta
 | `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
 | `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ❌ not met |
 | `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
+| `path-object-is-string` | The value of a `trov:path` is a string | ✅ met |
+| `public-key-object-is-string` | The value of a `trov:publicKey` is a string | ✅ met |
+| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ❌ not met |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
 | **`Tier 5 - TROV-RELATIONSHIPS-VALID`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | ✅ met |
@@ -1049,9 +1069,9 @@ The sections below give the status of each tier, then the status of each expecta
 | `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | ✅ met |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | ✅ met |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | ✅ met |
-| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
-| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ❌ not met |
-| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
+| `artifact-object-is-research-artifact` | The value of a `trov:artifact` is a reference to a `trov:ResearchArtifact` | ✅ met |
+| `performance-attribute-warranted-by-capability` | The value of a performance attribute's `trov:warrantedBy` is a reference to a TRS capability | ✅ met |
+| `tro-attribute-warranted-by-capability-or-performance-attribute` | The value of a TRO attribute's `trov:warrantedBy` is a reference to a TRS capability or a performance attribute, or an array of such references | ✅ met |
 | **`Tier 6 - DEFINES-TRS`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |
@@ -1329,6 +1349,11 @@ The sections below give the status of each tier, then the status of each expecta
 | `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
 | `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
 | `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
+| `path-object-is-string` | The value of a `trov:path` is a string | ✅ met |
+| `public-key-object-is-string` | The value of a `trov:publicKey` is a string | ✅ met |
+| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
 | **`Tier 5 - TROV-RELATIONSHIPS-VALID`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | ✅ met |
@@ -1338,9 +1363,9 @@ The sections below give the status of each tier, then the status of each expecta
 | `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | ✅ met |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | ✅ met |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | ✅ met |
-| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
-| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
-| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
+| `artifact-object-is-research-artifact` | The value of a `trov:artifact` is a reference to a `trov:ResearchArtifact` | ✅ met |
+| `performance-attribute-warranted-by-capability` | The value of a performance attribute's `trov:warrantedBy` is a reference to a TRS capability | ✅ met |
+| `tro-attribute-warranted-by-capability-or-performance-attribute` | The value of a TRO attribute's `trov:warrantedBy` is a reference to a TRS capability or a performance attribute, or an array of such references | ✅ met |
 | **`Tier 6 - DEFINES-TRS`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |
@@ -1610,6 +1635,11 @@ The sections below give the status of each tier, then the status of each expecta
 | `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
 | `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
 | `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
+| `path-object-is-string` | The value of a `trov:path` is a string | ✅ met |
+| `public-key-object-is-string` | The value of a `trov:publicKey` is a string | ✅ met |
+| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
 | **`Tier 5 - TROV-RELATIONSHIPS-VALID`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | ✅ met |
@@ -1619,9 +1649,9 @@ The sections below give the status of each tier, then the status of each expecta
 | `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | ❌ not met |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | ✅ met |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | ✅ met |
-| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
-| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
-| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
+| `artifact-object-is-research-artifact` | The value of a `trov:artifact` is a reference to a `trov:ResearchArtifact` | ✅ met |
+| `performance-attribute-warranted-by-capability` | The value of a performance attribute's `trov:warrantedBy` is a reference to a TRS capability | ✅ met |
+| `tro-attribute-warranted-by-capability-or-performance-attribute` | The value of a TRO attribute's `trov:warrantedBy` is a reference to a TRS capability or a performance attribute, or an array of such references | ✅ met |
 | **`Tier 6 - DEFINES-TRS`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |
@@ -1799,11 +1829,11 @@ $ report_on instance-limitation-number.jsonld
     ]
 }
 
-wrote tmp/instance-limitation-number.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met, Tier 5 - TROV-RELATIONSHIPS-VALID unmet, Tier 6 - DEFINES-TRS unmet, Tier 7 - STANDALONE-TRO unmet
+wrote tmp/instance-limitation-number.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID unmet, Tier 5 - TROV-RELATIONSHIPS-VALID unmet, Tier 6 - DEFINES-TRS unmet, Tier 7 - STANDALONE-TRO unmet
 
 # Report on `instance-limitation-number.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
-This candidate is expected to satisfy `Tier 7 - STANDALONE-TRO` at version `trace-main`. The candidate does not meet one of the expectations in `Tier 5 - TROV-RELATIONSHIPS-VALID`.
+This candidate is expected to satisfy `Tier 7 - STANDALONE-TRO` at version `trace-main`. The candidate does not meet one of the expectations in `Tier 4 - TROV-TERMS-AND-VALUES-VALID`.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
@@ -1818,7 +1848,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `Tier 1 - SAFE-JSON` | JSON that every supported parser reads the same way | ✅ met |
 | `Tier 2 - SAFE-JSON-LD` | JSON-LD that uses only those constructs our supported JSON-LD processors handle consistently, and whose interpretation depends on nothing outside the file | ✅ met |
 | `Tier 3 - TRACE-PERMISSIBLE-JSON-LD` | JSON-LD that avoids constructs and practices TRACE disallows | ✅ met |
-| `Tier 4 - TROV-TERMS-AND-VALUES-VALID` | JSON-LD whose TROV terms are ones TROV defines, under the prefix and version it declares, and whose literal values and references to TROV's own terms are written in the forms TRACE requires | ✅ met |
+| `Tier 4 - TROV-TERMS-AND-VALUES-VALID` | JSON-LD whose TROV terms are ones TROV defines, under the prefix and version it declares, and whose literal values and references to TROV's own terms are written in the forms TRACE requires | ❌ not met |
 | `Tier 5 - TROV-RELATIONSHIPS-VALID` | JSON-LD in which each TROV property links a subject and a value of the classes TROV gives it | ❌ not met |
 | `Tier 6 - DEFINES-TRS` | JSON-LD that defines a Trusted Research System, identified by an absolute IRI | ❌ not met |
 | `Tier 7 - STANDALONE-TRO` | A TRO declaration with the structure the TRACE Specification requires, whose references resolve within it | ❌ not met |
@@ -1866,7 +1896,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `array-value-not-repeated` | An array contains each value once | ✅ met |
 | `node-defined-once` | A node with an `@id` is defined in one place | ✅ met |
 | `triples-match-member-values` | No member value is lost or merged when the TRO is read as RDF | ✅ met |
-| **`Tier 4 - TROV-TERMS-AND-VALUES-VALID`  ✅ met** |  |  |
+| **`Tier 4 - TROV-TERMS-AND-VALUES-VALID`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `context-and-nonempty-graph-present` | The file has a non-null `@context` and an `@graph` holding at least one node | ✅ met |
 | `core-prefixes-pinned` | `trov` is declared and is the only prefix for a TROV namespace; `rdf`, `rdfs` and `schema` prefixes, if declared, are the standard ones | ✅ met |
@@ -1889,6 +1919,11 @@ The sections below give the status of each tier, then the status of each expecta
 | `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
 | `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
 | `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
+| `path-object-is-string` | The value of a `trov:path` is a string | ✅ met |
+| `public-key-object-is-string` | The value of a `trov:publicKey` is a string | ✅ met |
+| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ❌ not met |
 | **`Tier 5 - TROV-RELATIONSHIPS-VALID`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `has-operating-procedure-subject-is-trs` | Only the TRS has a `trov:hasOperatingProcedure` | ✅ met |
@@ -1898,9 +1933,9 @@ The sections below give the status of each tier, then the status of each expecta
 | `limitation-subject-is-trs` | Only the TRS has a `trov:limitation` | ✅ met |
 | `has-operating-procedure-object-is-operating-procedure` | The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure` | ✅ met |
 | `procedure-object-is-operating-procedure` | The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure` | ✅ met |
-| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
-| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
-| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ❌ not met |
+| `artifact-object-is-research-artifact` | The value of a `trov:artifact` is a reference to a `trov:ResearchArtifact` | ✅ met |
+| `performance-attribute-warranted-by-capability` | The value of a performance attribute's `trov:warrantedBy` is a reference to a TRS capability | ✅ met |
+| `tro-attribute-warranted-by-capability-or-performance-attribute` | The value of a TRO attribute's `trov:warrantedBy` is a reference to a TRS capability or a performance attribute, or an array of such references | ✅ met |
 | **`Tier 6 - DEFINES-TRS`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `trs-defined` | A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else | ✅ met |
