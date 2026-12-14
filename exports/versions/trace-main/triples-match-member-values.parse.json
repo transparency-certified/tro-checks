@@ -3,6 +3,7 @@
     "description": "No member value is lost or merged when the TRO is read as RDF.",
     "summary": "No member value is lost or merged when the TRO is read as RDF",
     "requires": [
-        "disallowed-node-keywords-absent"
+        "disallowed-node-keywords-absent",
+        "node-defined-once"
     ]
 }

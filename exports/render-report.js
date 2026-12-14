@@ -243,7 +243,11 @@ function stateConstraint(diagnostic) {
         case 'unexpandedName': return `${subject} is a member name that expands to no IRI`
         case 'undefinedPrefix': return `${subject} uses the prefix \`${particulars.prefix}\`, which the @context does not define`
         case 'repeatedValue': return `${subject} repeats an earlier value of the same array`
-        case 'secondDefinition': return `${subject} defines \`${particulars.id}\` a second time`
+        case 'repeatedDefinition':
+            return `${subject} defines \`${particulars.id}\`, which`
+                + ` ${particulars.elsewhere.map((/** @type {(string|number)[]} */ other) =>
+                    subjectOf(other) === subject ? codeSpan(pointerOf(other)) : subjectOf(other)).join(' and ')}`
+                + ` also ${particulars.elsewhere.length === 1 ? 'defines' : 'define'}`
         case 'noTrs': return `${subject} defines no TRS`
         case 'secondTrs': return `${subject} is a second TRS definition`
         case 'trsElsewhere': return `${subject} defines a TRS outside the two places allowed`

@@ -821,25 +821,29 @@ const PARSE_CHECKS = {
         return diagnostics
     },
     'node-defined-once': (candidate) => {
-        /** @type {Diagnostic[]} */ const diagnostics = []
-        /** @type {Set<string>} */ const defined = new Set()
+        /** @type {Map<string, (string|number)[][]>} */ const definitions = new Map()
         /** @param {*} value @param {(string|number)[]} site */
         const visit = (value, site) => {
             if (Array.isArray(value)) return value.forEach((each, index) => visit(each, [...site, index]))
             if (value === null || typeof value !== 'object') return
             const id = value['@id']
             if (typeof id === 'string' && Object.keys(value).some((name) => name !== '@id')) {
-                if (defined.has(id)) {
-                    diagnostics.push({
-                        site, keyword: 'secondDefinition', clause: [], particulars: { id },
-                        message: 'a node with an @id is defined in one place, and referred to by its @id elsewhere',
-                    })
-                }
-                defined.add(id)
+                definitions.set(id, [...(definitions.get(id) ?? []), site])
             }
             for (const [name, member] of Object.entries(value)) if (name !== '@context') visit(member, [...site, name])
         }
         visit(parsedCandidate(candidate), [])
+        /** @type {Diagnostic[]} */ const diagnostics = []
+        for (const [id, sites] of definitions) {
+            if (sites.length < 2) continue
+            for (const site of sites) {
+                diagnostics.push({
+                    site, keyword: 'repeatedDefinition', clause: [],
+                    particulars: { id, elsewhere: sites.filter((other) => other !== site) },
+                    message: 'a node with an @id is defined in one place, and referred to by its @id elsewhere',
+                })
+            }
+        }
         return diagnostics
     },
     'triples-match-member-values': (candidate) => {
