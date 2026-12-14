@@ -98,11 +98,15 @@ versions/trace-main/context-prefixes-and-base-only.schema.json versions/trace-ma
 versions/trace-main/creators-person-or-organization.schema.json versions/trace-main/creators-person-or-organization.schema.json versions/trace-main/creators-person-or-organization.schema.json
 versions/trace-main/custom-term-entry-has-superclass.schema.json versions/trace-main/custom-term-entry-has-superclass.schema.json versions/trace-main/custom-term-entry-has-superclass.schema.json
 versions/trace-main/custom-term-entry-identified.schema.json versions/trace-main/custom-term-entry-identified.schema.json versions/trace-main/custom-term-entry-identified.schema.json
+versions/trace-main/disclaimer-object-is-string.schema.json versions/trace-main/disclaimer-object-is-string.schema.json versions/trace-main/disclaimer-object-is-string.schema.json
+versions/trace-main/disclaimer-subject-is-trs.schema.json versions/trace-main/disclaimer-subject-is-trs.schema.json versions/trace-main/disclaimer-subject-is-trs.schema.json
 versions/trace-main/has-operating-procedure-object-is-operating-procedure.schema.json versions/trace-main/has-operating-procedure-object-is-operating-procedure.schema.json versions/trace-main/has-operating-procedure-object-is-operating-procedure.schema.json
 versions/trace-main/has-operating-procedure-subject-is-trs.schema.json versions/trace-main/has-operating-procedure-subject-is-trs.schema.json versions/trace-main/has-operating-procedure-subject-is-trs.schema.json
 versions/trace-main/hash-algorithms-permitted.schema.json versions/trace-main/hash-algorithms-permitted.schema.json versions/trace-main/hash-algorithms-permitted.schema.json
 versions/trace-main/hash-key-id-only-if-keyed.schema.json versions/trace-main/hash-key-id-only-if-keyed.schema.json versions/trace-main/hash-key-id-only-if-keyed.schema.json
 versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json versions/trace-main/hash-values-correct-form.schema.json
+versions/trace-main/limitation-object-is-string.schema.json versions/trace-main/limitation-object-is-string.schema.json versions/trace-main/limitation-object-is-string.schema.json
+versions/trace-main/limitation-subject-is-trs.schema.json versions/trace-main/limitation-subject-is-trs.schema.json versions/trace-main/limitation-subject-is-trs.schema.json
 versions/trace-main/member-name-expands-to-iri.parse.json versions/trace-main/member-name-expands-to-iri.parse.json versions/trace-main/member-name-expands-to-iri.parse.json
 versions/trace-main/member-prefix-defined.parse.json versions/trace-main/member-prefix-defined.parse.json versions/trace-main/member-prefix-defined.parse.json
 versions/trace-main/multivalued-property-in-array.schema.json versions/trace-main/multivalued-property-in-array.schema.json versions/trace-main/multivalued-property-in-array.schema.json

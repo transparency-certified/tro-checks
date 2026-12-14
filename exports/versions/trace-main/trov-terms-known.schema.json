@@ -9,7 +9,7 @@
     ],
     "$defs": {
         "knownTrovTerm": {
-            "$comment": "Most terms are transcribed from the published Vocabulary Reference. trov:TRSCapabilityType and trov:TRPAttributeType are prescribed by the published Extension Guide and used in the Declaration Format; trov:SigningMechanism, trov:GPGSigning and trov:X509CMSSigning were announced separately; trov:OperatingProcedure, trov:hasOperatingProcedure, trov:procedure and trov:command were agreed on trace-specification issue #36 (2026-12-13). The performance and TRO attributes other than trov:InternetIsolation, trov:InternetAccessRecording and trov:IdentifiesAllInputData have the names tro-utils gives them.",
+            "$comment": "Most terms are transcribed from the published Vocabulary Reference. trov:TRSCapabilityType and trov:TRPAttributeType are prescribed by the published Extension Guide and used in the Declaration Format; trov:SigningMechanism, trov:GPGSigning and trov:X509CMSSigning were announced separately; trov:OperatingProcedure, trov:hasOperatingProcedure, trov:procedure and trov:command were agreed on trace-specification issue #36 (2026-12-13); trov:disclaimer and trov:limitation come from issue #37. The performance and TRO attributes other than trov:InternetIsolation, trov:InternetAccessRecording and trov:IdentifiesAllInputData have the names tro-utils gives them.",
             "if": {
                 "type": "string",
                 "pattern": "^trov:"
@@ -75,6 +75,7 @@
                     "trov:contributedToArrangement",
                     "trov:createdWith",
                     "trov:customTerm",
+                    "trov:disclaimer",
                     "trov:endedAtTime",
                     "trov:hasArrangement",
                     "trov:hasArtifact",
@@ -91,6 +92,7 @@
                     "trov:hashAlgorithm",
                     "trov:hashKeyId",
                     "trov:hashValue",
+                    "trov:limitation",
                     "trov:mimeType",
                     "trov:path",
                     "trov:procedure",

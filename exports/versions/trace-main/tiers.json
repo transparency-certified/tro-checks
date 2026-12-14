@@ -88,9 +88,13 @@
             "has-operating-procedure-subject-is-trs",
             "procedure-subject-is-trp",
             "command-subject-is-trp",
+            "disclaimer-subject-is-trs",
+            "limitation-subject-is-trs",
             "has-operating-procedure-object-is-operating-procedure",
             "procedure-object-is-operating-procedure",
-            "command-object-is-string"
+            "command-object-is-string",
+            "disclaimer-object-is-string",
+            "limitation-object-is-string"
         ]
     },
     {

@@ -150,9 +150,13 @@ rather than the rows below.
 <tr><td nowrap><samp>has-operating-procedure-subject-is-trs</samp></td><td>Only the TRS has a <code>trov:hasOperatingProcedure</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>procedure-subject-is-trp</samp></td><td>Only a TRP has a <code>trov:procedure</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>command-subject-is-trp</samp></td><td>Only a TRP has a <code>trov:command</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>disclaimer-subject-is-trs</samp></td><td>Only the TRS has a <code>trov:disclaimer</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>limitation-subject-is-trs</samp></td><td>Only the TRS has a <code>trov:limitation</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>has-operating-procedure-object-is-operating-procedure</samp></td><td>The value of a <code>trov:hasOperatingProcedure</code> is an array of <code>trov:OperatingProcedure</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>procedure-object-is-operating-procedure</samp></td><td>The value of a <code>trov:procedure</code> is a reference to a <code>trov:OperatingProcedure</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>command-object-is-string</samp></td><td>The value of a <code>trov:command</code> is a string</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>disclaimer-object-is-string</samp></td><td>The value of a <code>trov:disclaimer</code> is a string</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>limitation-object-is-string</samp></td><td>The value of a <code>trov:limitation</code> is an array of strings</td><td>from <code>trace-main</code></td></tr>
 </tbody>
 <tbody>
 <tr><th colspan="3" align="left"><br><samp>Tier&nbsp;6&nbsp;&#8209;&nbsp;DEFINES&#8209;TRS</samp></th></tr>

@@ -32,6 +32,7 @@
                 "trov:boundTo": { "allOf": [{ "$ref": "#/$defs/single" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:procedure": { "allOf": [{ "$ref": "#/$defs/single" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:command": { "allOf": [{ "$ref": "#/$defs/single" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:disclaimer": { "allOf": [{ "$ref": "#/$defs/single" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:wasAssembledBy": {
                     "allOf": [{ "$ref": "#/$defs/single" }, { "$ref": "#/$defs/trs" }, { "$ref": "#/$defs/sweep" }]
                 },
