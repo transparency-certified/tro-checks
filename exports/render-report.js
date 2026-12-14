@@ -666,6 +666,35 @@ function tierFindingsLines(tiers, findings, assessments, dialect, placement) {
     return dialect.table(['Expectation', 'Summary', 'Status'], rows)
 }
 
+/** The longest JSON a Found row shows in full. */
+const FOUND_LIMIT = 120
+
+/**
+ * A value as JSON, in full when short; otherwise its own members or items with each object or array inside them
+ * written as {…} or […], and cut short with … when even that is too long.
+ * @param {*} value
+ * @returns {string}
+ */
+function abbreviatedJson(value) {
+    const full = JSON.stringify(value)
+    if (full === undefined || full.length <= FOUND_LIMIT || value === null || typeof value !== 'object') return full
+    const collapsed = (/** @type {*} */ inner) =>
+        inner !== null && typeof inner === 'object' ? (Array.isArray(inner) ? '[…]' : '{…}') : JSON.stringify(inner)
+    const parts = Array.isArray(value)
+        ? value.map(collapsed)
+        : Object.entries(value).map(([name, inner]) => `${JSON.stringify(name)}:${collapsed(inner)}`)
+    const [open, close] = Array.isArray(value) ? ['[', ']'] : ['{', '}']
+    /** @type {string[]} */ const shown = []
+    for (const part of parts) {
+        if ([...shown, part].join(',').length > FOUND_LIMIT) {
+            shown.push('…')
+            break
+        }
+        shown.push(part)
+    }
+    return `${open}${shown.join(',')}${close}`
+}
+
 /**
  * An unmet expectation's details: what it checks, then one row per error -- what was found, where, and why. Where
  * linked, the heading is preceded by an anchor of its own: a heading's anchor is the renderer's to give, and not every
@@ -679,7 +708,7 @@ function tierFindingsLines(tiers, findings, assessments, dialect, placement) {
 function unmetExpectationLines(finding, dialect, placement, linked) {
     /** @type {Diagnosis[]} */
     const diagnoses = finding.errors.map((error) => ({
-        found: 'found' in error ? { code: JSON.stringify(error.found) } : '',
+        found: 'found' in error ? { code: abbreviatedJson(error.found) } : '',
         where: error.site && error.site.length > 0 ? { pointer: pointerOf(error.site) } : 'the document',
         why: error.message ?? stateConstraint(error),
         problem: stateConstraint(error),
