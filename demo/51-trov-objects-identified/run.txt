@@ -297,5 +297,5 @@ Expectation unmet in 1 place:
 | --- | --- |
 | **Rule** | an object typed with a TROV class has an @id |
 | **Problem** | `trov:hasArtifact` 0 is missing the required member `@id` |
-| **Found** | `{"@type":"trov:ResearchArtifact","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"208fadf260c2cb9b1c747f03326626e66ddbb3cc6eee10b6e111ff0b803686fe"}}` |
+| **Found** | `{"@type":"trov:ResearchArtifact","trov:hash":{…}}` |
 | **Where** | `/@graph/0/trov:hasComposition/trov:hasArtifact/0` |

@@ -290,7 +290,7 @@ Expectation unmet in 1 place:
 | --- | --- |
 | **Rule** | a composition has a trov:hasFingerprint |
 | **Problem** | `trov:hasComposition` is missing the required member `trov:hasFingerprint` |
-| **Found** | `{"@id":"composition","@type":"trov:ArtifactComposition","trov:hasArtifact":[{"@id":"composition/artifact/0","@type":"trov:ResearchArtifact","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"208fadf260c2cb9b1c747f03326626e66ddbb3cc6eee10b6e111ff0b803686fe"}}]}` |
+| **Found** | `{"@id":"composition","@type":"trov:ArtifactComposition","trov:hasArtifact":[…]}` |
 | **Where** | `/@graph/0/trov:hasComposition` |
 
 ----- [3] expectation unmet: trov:hasFingerprint is an array -----------------
@@ -446,7 +446,7 @@ Expectation unmet in 1 place:
 | --- | --- |
 | **Rule** | a composition's trov:hasFingerprint is written as a single object |
 | **Problem** | `trov:hasFingerprint` was expected to be of type object |
-| **Found** | `[{"@id":"fingerprint","@type":"trov:CompositionFingerprint","trov:hash":{"trov:hashAlgorithm":"sha256","trov:hashValue":"44863b03e9909b7100e05b02526909a346fd7455183f6619e0fe6198c89981e0"}}]` |
+| **Found** | `[{…}]` |
 | **Where** | `/@graph/0/trov:hasComposition/trov:hasFingerprint` |
 
 ----- [4] expectation unmet: the fingerprint's trov:hash is an array ---------

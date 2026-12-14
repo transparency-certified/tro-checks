@@ -524,7 +524,7 @@ Expectation unmet in 1 place:
 | --- | --- |
 | **Rule** | the @context declares the trov prefix |
 | **Problem** | the `@context` is missing the required member `trov` |
-| **Found** | `{"rdf":"http://www.w3.org/1999/02/22-rdf-syntax-ns#","rdfs":"http://www.w3.org/2000/01/rdf-schema#","schema":"https://schema.org/"}` |
+| **Found** | `{"rdf":"http://www.w3.org/1999/02/22-rdf-syntax-ns#","rdfs":"http://www.w3.org/2000/01/rdf-schema#",…}` |
 | **Where** | `/@context` |
 
 ----- [5] expectation unmet: a second prefix maps to the TROV namespace, hiding TROV terms from every trov: check -----

@@ -243,6 +243,6 @@ Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
 | **Rule** | a context has no @vocab |
-| **Problem** | the `@context` has a form the rule rules out |
+| **Problem** | the `@context` has a member `@vocab`, which is not allowed here |
 | **Found** | `{"@vocab":"https://example.org/terms#"}` |
 | **Where** | `/@context` |

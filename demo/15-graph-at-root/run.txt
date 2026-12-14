@@ -252,6 +252,6 @@ Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
 | **Rule** | the only @graph is the document root's |
-| **Problem** | `ex:describes` has a form the rule rules out |
+| **Problem** | `ex:describes` has a member `@graph`, which is not allowed here |
 | **Found** | `{"@graph":[{"@id":"https://example.org/thing/2","ex:part":"x"}]}` |
 | **Where** | `/@graph/0/ex:describes` |

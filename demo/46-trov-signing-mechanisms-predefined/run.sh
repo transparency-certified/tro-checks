@@ -15,7 +15,7 @@ report_on() {
 report_on_main() {
     cat "$1"
     echo
-    check-tro --target-tier USES-TROV-CORRECTLY --target-version trace-main --compact --candidate "$1" --report "tmp/${1%.jsonld}__trace-main.md"
+    check-tro --target-tier TROV-TERMS-AND-VALUES-VALID --target-version trace-main --compact --candidate "$1" --report "tmp/${1%.jsonld}__trace-main.md"
     echo
     cat "tmp/${1%.jsonld}__trace-main.md"
 }

@@ -140,10 +140,11 @@ The sections below give the status of each tier, then the status of each expecta
 | `Tier 1 - SAFE-JSON` | JSON that every supported parser reads the same way | ✅ met |
 | `Tier 2 - SAFE-JSON-LD` | JSON-LD that uses only those constructs our supported JSON-LD processors handle consistently, and whose interpretation depends on nothing outside the file | ✅ met |
 | `Tier 3 - TRACE-PERMISSIBLE-JSON-LD` | JSON-LD that avoids constructs and practices TRACE disallows | ✅ met |
-| *`Tier 4 - USES-TROV-CORRECTLY`* | *JSON-LD that uses TROV terms only in ways TRACE allows* | *not claimed* |
-| *`Tier 5 - DEFINES-TRS`* | *JSON-LD that defines a Trusted Research System, identified by an absolute IRI* | *not claimed* |
-| *`Tier 6 - STANDALONE-TRO`* | *A TRO declaration with the structure the TRACE Specification requires, whose references resolve within it* | *not claimed* |
-| *`Tier 7 - LINKABLE-TRO`* | *A TRO declaration whose element identifiers cannot collide with those in another TRO* | *not claimed* |
+| *`Tier 4 - TROV-TERMS-AND-VALUES-VALID`* | *JSON-LD whose TROV terms are ones TROV defines, under the prefix and version it declares, and whose literal values and references to TROV's own terms are written in the forms TRACE requires* | *not claimed* |
+| *`Tier 5 - TROV-RELATIONSHIPS-VALID`* | *JSON-LD in which each TROV property links a subject and a value of the classes TROV gives it* | *not claimed* |
+| *`Tier 6 - DEFINES-TRS`* | *JSON-LD that defines a Trusted Research System, identified by an absolute IRI* | *not claimed* |
+| *`Tier 7 - STANDALONE-TRO`* | *A TRO declaration with the structure the TRACE Specification requires, whose references resolve within it* | *not claimed* |
+| *`Tier 8 - LINKABLE-TRO`* | *A TRO declaration whose element identifiers cannot collide with those in another TRO* | *not claimed* |
 ## Expectation Findings by Tier
 |  |  |  |
 | --- | --- | --- |
@@ -187,13 +188,19 @@ The sections below give the status of each tier, then the status of each expecta
 | `array-value-not-repeated` | An array contains each value once | ✅ met |
 | `node-defined-once` | A node with an `@id` is defined in one place | ✅ met |
 | `triples-match-member-values` | No member value is lost or merged when the TRO is read as RDF | ✅ met |
-| *`Tier 4 - USES-TROV-CORRECTLY`  not claimed* |  |  |
+| *`Tier 4 - TROV-TERMS-AND-VALUES-VALID`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`context-and-nonempty-graph-present`* | *The file has a non-null `@context` and an `@graph` holding at least one node* | *not claimed* |
 | *`core-prefixes-pinned`* | *`trov` is declared and is the only prefix for a TROV namespace; `rdf`, `rdfs` and `schema` prefixes, if declared, are the standard ones* | *not claimed* |
 | *`trov-terms-known`* | *Every term with the `trov:` prefix is one TROV defines* | *not claimed* |
 | *`trov-version-known`* | *The TRO declares, in `trov:vocabularyVersion`, a known version of TROV* | *not claimed* |
 | *`trov-version-matches-prefix`* | *The TRO's `trov:vocabularyVersion` names the TROV version whose namespace the `trov` prefix maps to* | *not claimed* |
+| *`trov-capabilities-predefined`* | *A capability's `trov:` type is one TROV predefines* | *not claimed* |
+| *`trov-performance-attributes-predefined`* | *A performance attribute's `trov:` type is one TROV predefines* | *not claimed* |
+| *`trov-tro-attributes-predefined`* | *A TRO attribute's `trov:` type is one TROV predefines* | *not claimed* |
+| *`custom-terms-not-trov`* | *Every `trov:customTerm` entry declares a term outside the TROV namespace* | *not claimed* |
+| *`custom-term-superclasses-extensible`* | *Every custom term extends `trov:TRSCapabilityType` or `trov:TRPAttributeType`* | *not claimed* |
+| *`trov-signing-mechanisms-predefined`* | *A signing mechanism is identified by reference, and a `trov:` one is one TROV predefines* | *not claimed* |
 | *`hash-algorithms-permitted`* | *Every hash names an algorithm TRACE permits* | *not claimed* |
 | *`hash-values-correct-form`* | *Every hash value is lowercase hexadecimal of the length its algorithm produces* | *not claimed* |
 | *`hash-key-id-only-if-keyed`* | *A hash has a `trov:hashKeyId` only if its algorithm is keyed* | *not claimed* |
@@ -202,26 +209,29 @@ The sections below give the status of each tier, then the status of each expecta
 | *`times-zoned`* | *Every `trov:startedAtTime` and `trov:endedAtTime` has a time zone* | *not claimed* |
 | *`tro-name-description-text`* | *The TRO's `schema:name` and `schema:description`, if present, are Text: a string or an array of strings* | *not claimed* |
 | *`creators-person-or-organization`* | *The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string* | *not claimed* |
-| *`trov-capabilities-predefined`* | *A capability's `trov:` type is one TROV predefines* | *not claimed* |
-| *`trov-performance-attributes-predefined`* | *A performance attribute's `trov:` type is one TROV predefines* | *not claimed* |
-| *`trov-tro-attributes-predefined`* | *A TRO attribute's `trov:` type is one TROV predefines* | *not claimed* |
-| *`custom-terms-not-trov`* | *Every `trov:customTerm` entry declares a term outside the TROV namespace* | *not claimed* |
-| *`custom-term-superclasses-extensible`* | *Every custom term extends `trov:TRSCapabilityType` or `trov:TRPAttributeType`* | *not claimed* |
-| *`trov-signing-mechanisms-predefined`* | *A signing mechanism is identified by reference, and a `trov:` one is one TROV predefines* | *not claimed* |
 | *`singleton-property-not-in-array`* | *A property that can hold only one value is not written as an array* | *not claimed* |
 | *`multivalued-property-in-array`* | *A property that can hold several values is written as an array, even when it holds one* | *not claimed* |
-| *`Tier 5 - DEFINES-TRS`  not claimed* |  |  |
+| *`Tier 5 - TROV-RELATIONSHIPS-VALID`  not claimed* |  |  |
+| Expectation | Summary | Status |
+| *`has-operating-procedure-subject-is-trs`* | *Only the TRS has a `trov:hasOperatingProcedure`* | *not claimed* |
+| *`procedure-subject-is-trp`* | *Only a TRP has a `trov:procedure`* | *not claimed* |
+| *`command-subject-is-trp`* | *Only a TRP has a `trov:command`* | *not claimed* |
+| *`has-operating-procedure-object-is-operating-procedure`* | *The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure`* | *not claimed* |
+| *`procedure-object-is-operating-procedure`* | *The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure`* | *not claimed* |
+| *`command-object-is-string`* | *The value of a `trov:command` is a string* | *not claimed* |
+| *`Tier 6 - DEFINES-TRS`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`trs-defined`* | *A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else* | *not claimed* |
 | *`trs-id-web-url`* | *The TRS is identified by an `https` or `http` URL* | *not claimed* |
 | *`capability-ids-absolute`* | *Every capability is identified by an absolute or compact IRI* | *not claimed* |
-| *`Tier 6 - STANDALONE-TRO`  not claimed* |  |  |
+| *`Tier 7 - STANDALONE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
 | *`trov-element-identified`* | *A TROV element has an `@id`* | *not claimed* |
 | *`trov-element-typed`* | *A TROV element has an `@type` that references its TROV class* | *not claimed* |
 | *`tro-assembled-by-trs`* | *The value of the TRO's `trov:wasAssembledBy` is the TRS* | *not claimed* |
 | *`trs-reference-resolves-to-definition`* | *A reference to the TRS by `@id` identifies the TRS the document defines* | *not claimed* |
+| *`procedure-reference-resolves-to-definition`* | *A `trov:procedure` references an operating procedure the TRS declares* | *not claimed* |
 | *`performance-attribute-warrants-absolute`* | *Every performance attribute refers to the capability warranting it by a compact or absolute IRI* | *not claimed* |
 | *`tro-composition-present`* | *The TRO has a composition* | *not claimed* |
 | *`tro-composition-single`* | *A `trov:hasComposition` is one object, not an array* | *not claimed* |
@@ -239,7 +249,7 @@ The sections below give the status of each tier, then the status of each expecta
 | *`created-with-single-tool`* | *The value of a `trov:createdWith` is one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`tro-signing-mechanism-present`* | *The TRO names its signing mechanism* | *not claimed* |
-| *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
+| *`Tier 8 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
 | *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
@@ -391,10 +401,11 @@ The sections below give the status of each tier, then the status of each expecta
 | `Tier 1 - SAFE-JSON` | JSON that every supported parser reads the same way | ✅ met |
 | `Tier 2 - SAFE-JSON-LD` | JSON-LD that uses only those constructs our supported JSON-LD processors handle consistently, and whose interpretation depends on nothing outside the file | ✅ met |
 | `Tier 3 - TRACE-PERMISSIBLE-JSON-LD` | JSON-LD that avoids constructs and practices TRACE disallows | ❌ not met |
-| *`Tier 4 - USES-TROV-CORRECTLY`* | *JSON-LD that uses TROV terms only in ways TRACE allows* | *not claimed* |
-| *`Tier 5 - DEFINES-TRS`* | *JSON-LD that defines a Trusted Research System, identified by an absolute IRI* | *not claimed* |
-| *`Tier 6 - STANDALONE-TRO`* | *A TRO declaration with the structure the TRACE Specification requires, whose references resolve within it* | *not claimed* |
-| *`Tier 7 - LINKABLE-TRO`* | *A TRO declaration whose element identifiers cannot collide with those in another TRO* | *not claimed* |
+| *`Tier 4 - TROV-TERMS-AND-VALUES-VALID`* | *JSON-LD whose TROV terms are ones TROV defines, under the prefix and version it declares, and whose literal values and references to TROV's own terms are written in the forms TRACE requires* | *not claimed* |
+| *`Tier 5 - TROV-RELATIONSHIPS-VALID`* | *JSON-LD in which each TROV property links a subject and a value of the classes TROV gives it* | *not claimed* |
+| *`Tier 6 - DEFINES-TRS`* | *JSON-LD that defines a Trusted Research System, identified by an absolute IRI* | *not claimed* |
+| *`Tier 7 - STANDALONE-TRO`* | *A TRO declaration with the structure the TRACE Specification requires, whose references resolve within it* | *not claimed* |
+| *`Tier 8 - LINKABLE-TRO`* | *A TRO declaration whose element identifiers cannot collide with those in another TRO* | *not claimed* |
 ## Expectation Findings by Tier
 |  |  |  |
 | --- | --- | --- |
@@ -438,13 +449,19 @@ The sections below give the status of each tier, then the status of each expecta
 | `array-value-not-repeated` | An array contains each value once | ❌ not met |
 | `node-defined-once` | A node with an `@id` is defined in one place | ❌ not met |
 | `triples-match-member-values` | No member value is lost or merged when the TRO is read as RDF | ❌ not met |
-| *`Tier 4 - USES-TROV-CORRECTLY`  not claimed* |  |  |
+| *`Tier 4 - TROV-TERMS-AND-VALUES-VALID`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`context-and-nonempty-graph-present`* | *The file has a non-null `@context` and an `@graph` holding at least one node* | *not claimed* |
 | *`core-prefixes-pinned`* | *`trov` is declared and is the only prefix for a TROV namespace; `rdf`, `rdfs` and `schema` prefixes, if declared, are the standard ones* | *not claimed* |
 | *`trov-terms-known`* | *Every term with the `trov:` prefix is one TROV defines* | *not claimed* |
 | *`trov-version-known`* | *The TRO declares, in `trov:vocabularyVersion`, a known version of TROV* | *not claimed* |
 | *`trov-version-matches-prefix`* | *The TRO's `trov:vocabularyVersion` names the TROV version whose namespace the `trov` prefix maps to* | *not claimed* |
+| *`trov-capabilities-predefined`* | *A capability's `trov:` type is one TROV predefines* | *not claimed* |
+| *`trov-performance-attributes-predefined`* | *A performance attribute's `trov:` type is one TROV predefines* | *not claimed* |
+| *`trov-tro-attributes-predefined`* | *A TRO attribute's `trov:` type is one TROV predefines* | *not claimed* |
+| *`custom-terms-not-trov`* | *Every `trov:customTerm` entry declares a term outside the TROV namespace* | *not claimed* |
+| *`custom-term-superclasses-extensible`* | *Every custom term extends `trov:TRSCapabilityType` or `trov:TRPAttributeType`* | *not claimed* |
+| *`trov-signing-mechanisms-predefined`* | *A signing mechanism is identified by reference, and a `trov:` one is one TROV predefines* | *not claimed* |
 | *`hash-algorithms-permitted`* | *Every hash names an algorithm TRACE permits* | *not claimed* |
 | *`hash-values-correct-form`* | *Every hash value is lowercase hexadecimal of the length its algorithm produces* | *not claimed* |
 | *`hash-key-id-only-if-keyed`* | *A hash has a `trov:hashKeyId` only if its algorithm is keyed* | *not claimed* |
@@ -453,26 +470,29 @@ The sections below give the status of each tier, then the status of each expecta
 | *`times-zoned`* | *Every `trov:startedAtTime` and `trov:endedAtTime` has a time zone* | *not claimed* |
 | *`tro-name-description-text`* | *The TRO's `schema:name` and `schema:description`, if present, are Text: a string or an array of strings* | *not claimed* |
 | *`creators-person-or-organization`* | *The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string* | *not claimed* |
-| *`trov-capabilities-predefined`* | *A capability's `trov:` type is one TROV predefines* | *not claimed* |
-| *`trov-performance-attributes-predefined`* | *A performance attribute's `trov:` type is one TROV predefines* | *not claimed* |
-| *`trov-tro-attributes-predefined`* | *A TRO attribute's `trov:` type is one TROV predefines* | *not claimed* |
-| *`custom-terms-not-trov`* | *Every `trov:customTerm` entry declares a term outside the TROV namespace* | *not claimed* |
-| *`custom-term-superclasses-extensible`* | *Every custom term extends `trov:TRSCapabilityType` or `trov:TRPAttributeType`* | *not claimed* |
-| *`trov-signing-mechanisms-predefined`* | *A signing mechanism is identified by reference, and a `trov:` one is one TROV predefines* | *not claimed* |
 | *`singleton-property-not-in-array`* | *A property that can hold only one value is not written as an array* | *not claimed* |
 | *`multivalued-property-in-array`* | *A property that can hold several values is written as an array, even when it holds one* | *not claimed* |
-| *`Tier 5 - DEFINES-TRS`  not claimed* |  |  |
+| *`Tier 5 - TROV-RELATIONSHIPS-VALID`  not claimed* |  |  |
+| Expectation | Summary | Status |
+| *`has-operating-procedure-subject-is-trs`* | *Only the TRS has a `trov:hasOperatingProcedure`* | *not claimed* |
+| *`procedure-subject-is-trp`* | *Only a TRP has a `trov:procedure`* | *not claimed* |
+| *`command-subject-is-trp`* | *Only a TRP has a `trov:command`* | *not claimed* |
+| *`has-operating-procedure-object-is-operating-procedure`* | *The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure`* | *not claimed* |
+| *`procedure-object-is-operating-procedure`* | *The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure`* | *not claimed* |
+| *`command-object-is-string`* | *The value of a `trov:command` is a string* | *not claimed* |
+| *`Tier 6 - DEFINES-TRS`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`trs-defined`* | *A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else* | *not claimed* |
 | *`trs-id-web-url`* | *The TRS is identified by an `https` or `http` URL* | *not claimed* |
 | *`capability-ids-absolute`* | *Every capability is identified by an absolute or compact IRI* | *not claimed* |
-| *`Tier 6 - STANDALONE-TRO`  not claimed* |  |  |
+| *`Tier 7 - STANDALONE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
 | *`trov-element-identified`* | *A TROV element has an `@id`* | *not claimed* |
 | *`trov-element-typed`* | *A TROV element has an `@type` that references its TROV class* | *not claimed* |
 | *`tro-assembled-by-trs`* | *The value of the TRO's `trov:wasAssembledBy` is the TRS* | *not claimed* |
 | *`trs-reference-resolves-to-definition`* | *A reference to the TRS by `@id` identifies the TRS the document defines* | *not claimed* |
+| *`procedure-reference-resolves-to-definition`* | *A `trov:procedure` references an operating procedure the TRS declares* | *not claimed* |
 | *`performance-attribute-warrants-absolute`* | *Every performance attribute refers to the capability warranting it by a compact or absolute IRI* | *not claimed* |
 | *`tro-composition-present`* | *The TRO has a composition* | *not claimed* |
 | *`tro-composition-single`* | *A `trov:hasComposition` is one object, not an array* | *not claimed* |
@@ -490,7 +510,7 @@ The sections below give the status of each tier, then the status of each expecta
 | *`created-with-single-tool`* | *The value of a `trov:createdWith` is one software tool, given as a node* | *not claimed* |
 | *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
 | *`tro-signing-mechanism-present`* | *The TRO names its signing mechanism* | *not claimed* |
-| *`Tier 7 - LINKABLE-TRO`  not claimed* |  |  |
+| *`Tier 8 - LINKABLE-TRO`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
 | *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |

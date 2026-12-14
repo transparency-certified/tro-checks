@@ -251,6 +251,6 @@ Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
 | **Rule** | the @context defines no alias for a property name |
-| **Problem** | `created` has a form the rule rules out |
+| **Problem** | `created` has a member `@id`, which is not allowed here |
 | **Found** | `{"@id":"https://example.org/terms#createdAt"}` |
 | **Where** | `/@context/created` |

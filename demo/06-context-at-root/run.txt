@@ -248,7 +248,7 @@ Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
 | **Rule** | the only @context is the document root's |
-| **Problem** | `@graph` 0 has a form the rule rules out |
+| **Problem** | `@graph` 0 has a member `@context`, which is not allowed here |
 | **Found** | `{"@id":"https://example.org/thing/1","@context":{"part":"https://example.org/terms#part"},"part":"x"}` |
 | **Where** | `/@graph/0` |
 
@@ -379,6 +379,6 @@ Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
 | **Rule** | the only @context is the document root's |
-| **Problem** | `ex:Thing` has a form the rule rules out |
+| **Problem** | `ex:Thing` has a member `@context`, which is not allowed here |
 | **Found** | `{"@context":{"part":"https://example.org/terms#part"}}` |
 | **Where** | `/@context/ex:Thing` |

@@ -7,12 +7,12 @@ mkdir -p tmp
 report_on() {
     cat "$1"
     echo
-    check-tro --target-tier USES-TROV-CORRECTLY --target-version trace-main --compact --candidate "$1" --report "tmp/${1%.jsonld}.md"
+    check-tro --target-tier TROV-TERMS-AND-VALUES-VALID --target-version trace-main --compact --candidate "$1" --report "tmp/${1%.jsonld}.md"
     echo
     cat "tmp/${1%.jsonld}.md"
 }
 
-title "tro-checks  ·  demo 68: singleton-property-not-in-array (Tier 4 - USES-TROV-CORRECTLY)"
+title "tro-checks  ·  demo 68: singleton-property-not-in-array (Tier 4 - TROV-TERMS-AND-VALUES-VALID)"
 
 show "expectation met: every property that can hold only one value is written as that value" \
     report_on instance-singletons-single.jsonld

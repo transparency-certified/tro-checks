@@ -251,7 +251,7 @@ Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
 | **Rule** | a term definition has no @container |
-| **Problem** | `ex:part` has a form the rule rules out |
+| **Problem** | `ex:part` has a member `@container`, which is not allowed here |
 | **Found** | `{"@container":"@set"}` |
 | **Where** | `/@context/ex:part` |
 
@@ -383,6 +383,6 @@ Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
 | **Rule** | a term definition has no @container |
-| **Problem** | `ex:part` has a form the rule rules out |
+| **Problem** | `ex:part` has a member `@container`, which is not allowed here |
 | **Found** | `{"@container":"@graph"}` |
 | **Where** | `/@context/ex:part` |

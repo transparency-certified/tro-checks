@@ -242,6 +242,6 @@ Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
 | **Rule** | a context has no @import |
-| **Problem** | the `@context` has a form the rule rules out |
+| **Problem** | the `@context` has a member `@import`, which is not allowed here |
 | **Found** | `{"@import":"https://example.org/base-context.jsonld","ex":"https://example.org/terms#"}` |
 | **Where** | `/@context` |

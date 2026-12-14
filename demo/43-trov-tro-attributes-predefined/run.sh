@@ -8,7 +8,9 @@ report_on() {
     local version="${2:-trace-2026-04-19}"
     cat "$1"
     echo
-    check-tro --target-tier USES-TROV-CORRECTLY --target-version "$version" --compact --candidate "$1" --report "tmp/${1%.jsonld}__to__tier-4__of__${version}.md"
+    local tier=USES-TROV-CORRECTLY
+    [ "$version" = trace-main ] && tier=TROV-TERMS-AND-VALUES-VALID
+    check-tro --target-tier "$tier" --target-version "$version" --compact --candidate "$1" --report "tmp/${1%.jsonld}__to__tier-4__of__${version}.md"
     echo
     cat "tmp/${1%.jsonld}__to__tier-4__of__${version}.md"
 }
