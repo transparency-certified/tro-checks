@@ -153,7 +153,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `hash-key-id-only-if-keyed` | A hash has a `trov:hashKeyId` only if its algorithm is keyed | ✅ met |
 | `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | ✅ met |
 | `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | ✅ met |
-| `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime` has a time zone | ✅ met |
+| `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime`, and the TRO's `schema:dateCreated` if it gives a time, has a time zone | ✅ met |
 | `tro-name-description-text` | The TRO's `schema:name` and `schema:description`, if present, are Text: a string or an array of strings | ✅ met |
 | `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
 | `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
@@ -363,7 +363,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `hash-key-id-only-if-keyed` | A hash has a `trov:hashKeyId` only if its algorithm is keyed | ✅ met |
 | `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | ✅ met |
 | `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | ✅ met |
-| `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime` has a time zone | ✅ met |
+| `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime`, and the TRO's `schema:dateCreated` if it gives a time, has a time zone | ✅ met |
 | `tro-name-description-text` | The TRO's `schema:name` and `schema:description`, if present, are Text: a string or an array of strings | ✅ met |
 | `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
 | `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
@@ -424,9 +424,9 @@ The sections below give the status of each tier, then the status of each expecta
 | *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 
------ [3] expectation met: schema:dateCreated has no zone, which this expectation does not judge -----
+----- [3] expectation met: schema:dateCreated is a date alone, with no time to zone -----
 
-$ report_on instance-date-created-unzoned.jsonld
+$ report_on instance-date-created-date-only.jsonld
 {
     "@context": {
         "trov": "https://w3id.org/trace/trov/0.1#",
@@ -439,7 +439,7 @@ $ report_on instance-date-created-unzoned.jsonld
             "trov:vocabularyVersion": "0.1",
             "schema:name": "Example TRO",
             "schema:description": "A declaration for the demos",
-            "schema:dateCreated": "2026-09-17T18:00:00",
+            "schema:dateCreated": "2026-09-17",
             "trov:wasAssembledBy": {
                 "@id": "https://trs.example.org/demo/",
                 "@type": "trov:TrustedResearchSystem"
@@ -488,16 +488,16 @@ $ report_on instance-date-created-unzoned.jsonld
     ]
 }
 
-wrote tmp/instance-date-created-unzoned.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met
+wrote tmp/instance-date-created-date-only.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met
 
-# Report on `instance-date-created-unzoned.jsonld` at version `trace-main`
+# Report on `instance-date-created-date-only.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
 This candidate is expected to satisfy `Tier 4 - TROV-TERMS-AND-VALUES-VALID` at version `trace-main`. The candidate meets every expectation in that tier and in the three tiers below it.
 The sections below give the status of each tier, then the status of each expectation.
 ## Candidate Information
 |  |  | Declared by |
 | --- | --- | --- |
-| Candidate | `instance-date-created-unzoned.jsonld` |  |
+| Candidate | `instance-date-created-date-only.jsonld` |  |
 | Created with | not stated | the candidate |
 | Target version | `trace-main` | the `--target-version` option |
 | Target tier | `Tier 4 - TROV-TERMS-AND-VALUES-VALID` | the `--target-tier` option |
@@ -573,7 +573,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `hash-key-id-only-if-keyed` | A hash has a `trov:hashKeyId` only if its algorithm is keyed | ✅ met |
 | `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | ✅ met |
 | `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | ✅ met |
-| `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime` has a time zone | ✅ met |
+| `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime`, and the TRO's `schema:dateCreated` if it gives a time, has a time zone | ✅ met |
 | `tro-name-description-text` | The TRO's `schema:name` and `schema:description`, if present, are Text: a string or an array of strings | ✅ met |
 | `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
 | `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
@@ -634,7 +634,228 @@ The sections below give the status of each tier, then the status of each expecta
 | *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 
------ [4] expectation unmet: trov:startedAtTime has no zone ------------------
+----- [4] expectation unmet: schema:dateCreated is a date-time with no zone -----
+
+$ report_on instance-date-created-unzoned.jsonld
+{
+    "@context": {
+        "trov": "https://w3id.org/trace/trov/0.1#",
+        "schema": "https://schema.org/"
+    },
+    "@graph": [
+        {
+            "@id": "tro",
+            "@type": "trov:TransparentResearchObject",
+            "trov:vocabularyVersion": "0.1",
+            "schema:name": "Example TRO",
+            "schema:description": "A declaration for the demos",
+            "schema:dateCreated": "2026-09-17T18:00:00",
+            "trov:wasAssembledBy": {
+                "@id": "https://trs.example.org/demo/",
+                "@type": "trov:TrustedResearchSystem"
+            },
+            "trov:hasComposition": {
+                "@id": "composition",
+                "@type": "trov:ArtifactComposition",
+                "trov:hasFingerprint": {
+                    "@id": "fingerprint",
+                    "@type": "trov:CompositionFingerprint",
+                    "trov:hash": {
+                        "trov:hashAlgorithm": "sha256",
+                        "trov:hashValue": "44863b03e9909b7100e05b02526909a346fd7455183f6619e0fe6198c89981e0"
+                    }
+                },
+                "trov:hasArtifact": [
+                    {
+                        "@id": "composition/artifact/0",
+                        "@type": "trov:ResearchArtifact",
+                        "trov:mimeType": "text/plain",
+                        "trov:hash": {
+                            "trov:hashAlgorithm": "sha256",
+                            "trov:hashValue": "208fadf260c2cb9b1c747f03326626e66ddbb3cc6eee10b6e111ff0b803686fe"
+                        }
+                    },
+                    {
+                        "@id": "composition/artifact/1",
+                        "@type": "trov:ResearchArtifact",
+                        "trov:mimeType": "application/x-python",
+                        "trov:hash": {
+                            "trov:hashAlgorithm": "sha256",
+                            "trov:hashValue": "7409dfd1bf7d574571821f33c99d1ea8ac5a3e59a645a6c7d91e248745457ef3"
+                        }
+                    }
+                ]
+            },
+            "trov:hasPerformance": [
+                {
+                    "@id": "trp/0",
+                    "@type": "trov:TrustedResearchPerformance",
+                    "trov:startedAtTime": "2026-09-17T17:00:00Z",
+                    "trov:endedAtTime": "2026-09-17T17:25:00.250Z"
+                }
+            ]
+        }
+    ]
+}
+
+wrote tmp/instance-date-created-unzoned.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID unmet
+
+# Report on `instance-date-created-unzoned.jsonld` at version `trace-main`
+This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
+This candidate is expected to satisfy `Tier 4 - TROV-TERMS-AND-VALUES-VALID` at version `trace-main`. The candidate does not meet one of the expectations in `Tier 4 - TROV-TERMS-AND-VALUES-VALID`.
+The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
+## Candidate Information
+|  |  | Declared by |
+| --- | --- | --- |
+| Candidate | `instance-date-created-unzoned.jsonld` |  |
+| Created with | not stated | the candidate |
+| Target version | `trace-main` | the `--target-version` option |
+| Target tier | `Tier 4 - TROV-TERMS-AND-VALUES-VALID` | the `--target-tier` option |
+## Tier Assessments
+| Tier | Description | Status |
+| --- | --- | --- |
+| `Tier 1 - SAFE-JSON` | JSON that every supported parser reads the same way | ✅ met |
+| `Tier 2 - SAFE-JSON-LD` | JSON-LD that uses only those constructs our supported JSON-LD processors handle consistently, and whose interpretation depends on nothing outside the file | ✅ met |
+| `Tier 3 - TRACE-PERMISSIBLE-JSON-LD` | JSON-LD that avoids constructs and practices TRACE disallows | ✅ met |
+| `Tier 4 - TROV-TERMS-AND-VALUES-VALID` | JSON-LD whose TROV terms are ones TROV defines, under the prefix and version it declares, and whose literal values and references to TROV's own terms are written in the forms TRACE requires | ❌ not met |
+| *`Tier 5 - TROV-RELATIONSHIPS-VALID`* | *JSON-LD in which each TROV property links a subject and a value of the classes TROV gives it* | *not claimed* |
+| *`Tier 6 - DEFINES-TRS`* | *JSON-LD that defines a Trusted Research System, identified by an absolute IRI* | *not claimed* |
+| *`Tier 7 - STANDALONE-TRO`* | *A TRO declaration with the structure the TRACE Specification requires, whose references resolve within it* | *not claimed* |
+| *`Tier 8 - LINKABLE-TRO`* | *A TRO declaration whose element identifiers cannot collide with those in another TRO* | *not claimed* |
+## Expectation Findings by Tier
+|  |  |  |
+| --- | --- | --- |
+| **`Tier 1 - SAFE-JSON`  ✅ met** |  |  |
+| Expectation | Summary | Status |
+| `utf8-encoded` | The candidate is UTF-8 | ✅ met |
+| `json-parses` | The candidate parses as JSON without errors | ✅ met |
+| `unicode-escapes-spell-whole-characters` | Every `\u` escape spells a whole Unicode character | ✅ met |
+| `duplicate-member-names-absent` | No object repeats a member name | ✅ met |
+| `numbers-within-range` | Every number fits a double; every integer is exact | ✅ met |
+| **`Tier 2 - SAFE-JSON-LD`  ✅ met** |  |  |
+| Expectation | Summary | Status |
+| `context-at-root-only` | The file's only `@context` is at its top | ✅ met |
+| `remote-contexts-absent` | The `@context` never refers by web address to a context kept elsewhere | ✅ met |
+| `context-object-array-or-null` | The `@context`, if present, is an object, an array of objects, or `null` | ✅ met |
+| `context-containers-absent` | The `@context` never uses `@container` to tell a reader to interpret a property's array values as something other than individual values | ✅ met |
+| `context-vocab-absent` | The `@context` never uses `@vocab` to tell a reader to interpret a name written without a prefix as a term of some vocabulary | ✅ met |
+| `context-protected-absent` | The `@context` never uses `@protected` to lock its entries against redefinition by a later context | ✅ met |
+| `context-propagate-absent` | The `@context` never uses `@propagate` to limit which objects it applies to | ✅ met |
+| `context-import-absent` | The `@context` never uses `@import` to pull in entries from another context at a web address | ✅ met |
+| `context-id-coercion-absent` | The `@context` never uses `"@type": "@id"` to tell a reader to interpret a property's bare-string `<value>` as `{ "@id": <value> }` | ✅ met |
+| `graph-at-root-only` | `@graph` appears only at the root | ✅ met |
+| `graph-object-or-array` | The `@graph`, if present, is an object or an array of objects | ✅ met |
+| `ids-and-types-strings` | Every `@id` is a string; every `@type` a string or an array of strings | ✅ met |
+| `id-segments-portable` | Every segment of a relative `@id` is a portable name: letters, digits, dots, hyphens and underscores, beginning and ending with a letter or digit | ✅ met |
+| **`Tier 3 - TRACE-PERMISSIBLE-JSON-LD`  ✅ met** |  |  |
+| Expectation | Summary | Status |
+| `root-context-and-graph-only` | The file is a JSON object whose top level holds no member other than `@context` and `@graph` | ✅ met |
+| `composite-contexts-absent` | The `@context` is never composed from several parts | ✅ met |
+| `disallowed-node-keywords-absent` | Apart from the `@context` and its contents, the only keywords in the file are `@graph`, `@id` and `@type` | ✅ met |
+| `disallowed-context-keywords-absent` | `@base` is the only keyword at the top level of the `@context` | ✅ met |
+| `base-web-scheme` | The `@base`, if any, uses the `https` or `http` scheme | ✅ met |
+| `base-simple-url` | The `@base`, if any, is a simple URL. It names a host, has a path of portable names, uses only URL characters, and ends in `/`. It has no user info, dot segments, query or fragment | ✅ met |
+| `prefix-namespaces-terminated` | Every prefix maps to an absolute IRI ending in `#` or `/` | ✅ met |
+| `context-aliases-absent` | The `@context` never defines aliases for property names | ✅ met |
+| `context-prefixes-and-base-only` | Every member of the `@context` other than `@base` maps a prefix to a namespace IRI | ✅ met |
+| `types-prefixed-or-absolute` | Every `@type` value is a prefixed or absolute IRI | ✅ met |
+| `member-name-expands-to-iri` | A member name is a keyword or expands to an IRI | ✅ met |
+| `member-prefix-defined` | A compact member name uses a prefix the `@context` defines | ✅ met |
+| `value-not-null` | A member value is not `null` | ✅ met |
+| `array-value-not-repeated` | An array contains each value once | ✅ met |
+| `node-defined-once` | A node with an `@id` is defined in one place | ✅ met |
+| `triples-match-member-values` | No member value is lost or merged when the TRO is read as RDF | ✅ met |
+| **`Tier 4 - TROV-TERMS-AND-VALUES-VALID`  ❌ not met** |  |  |
+| Expectation | Summary | Status |
+| `context-and-nonempty-graph-present` | The file has a non-null `@context` and an `@graph` holding at least one node | ✅ met |
+| `core-prefixes-pinned` | `trov` is declared and is the only prefix for a TROV namespace; `rdf`, `rdfs` and `schema` prefixes, if declared, are the standard ones | ✅ met |
+| `trov-terms-known` | Every term with the `trov:` prefix is one TROV defines | ✅ met |
+| `trov-version-known` | The TRO declares, in `trov:vocabularyVersion`, a known version of TROV | ✅ met |
+| `trov-version-matches-prefix` | The TRO's `trov:vocabularyVersion` names the TROV version whose namespace the `trov` prefix maps to | ✅ met |
+| `trov-capabilities-predefined` | A capability's `trov:` type is one TROV predefines | ✅ met |
+| `trov-performance-attributes-predefined` | A performance attribute's `trov:` type is one TROV predefines | ✅ met |
+| `trov-tro-attributes-predefined` | A TRO attribute's `trov:` type is one TROV predefines | ✅ met |
+| `custom-terms-not-trov` | Every `trov:customTerm` entry declares a term outside the TROV namespace | ✅ met |
+| `custom-term-superclasses-extensible` | Every custom term extends `trov:TRSCapabilityType` or `trov:TRPAttributeType` | ✅ met |
+| `trov-signing-mechanisms-predefined` | A signing mechanism is identified by reference, and a `trov:` one is one TROV predefines | ✅ met |
+| `hash-algorithms-permitted` | Every hash names an algorithm TRACE permits | ✅ met |
+| `hash-values-correct-form` | Every hash value is lowercase hexadecimal of the length its algorithm produces | ✅ met |
+| `hash-key-id-only-if-keyed` | A hash has a `trov:hashKeyId` only if its algorithm is keyed | ✅ met |
+| `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | ✅ met |
+| `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | ✅ met |
+| `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime`, and the TRO's `schema:dateCreated` if it gives a time, has a time zone | ❌ not met |
+| `tro-name-description-text` | The TRO's `schema:name` and `schema:description`, if present, are Text: a string or an array of strings | ✅ met |
+| `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
+| `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
+| `multivalued-property-in-array` | A property that can hold several values is written as an array, even when it holds one | ✅ met |
+| `path-object-is-string` | The value of a `trov:path` is a string | ✅ met |
+| `public-key-object-is-string` | The value of a `trov:publicKey` is a string | ✅ met |
+| `command-object-is-string` | The value of a `trov:command` is a string | ✅ met |
+| `disclaimer-object-is-string` | The value of a `trov:disclaimer` is a string | ✅ met |
+| `limitation-object-is-string` | The value of a `trov:limitation` is an array of strings | ✅ met |
+| *`Tier 5 - TROV-RELATIONSHIPS-VALID`  not claimed* |  |  |
+| Expectation | Summary | Status |
+| *`has-operating-procedure-subject-is-trs`* | *Only the TRS has a `trov:hasOperatingProcedure`* | *not claimed* |
+| *`procedure-subject-is-trp`* | *Only a TRP has a `trov:procedure`* | *not claimed* |
+| *`command-subject-is-trp`* | *Only a TRP has a `trov:command`* | *not claimed* |
+| *`disclaimer-subject-is-trs`* | *Only the TRS has a `trov:disclaimer`* | *not claimed* |
+| *`limitation-subject-is-trs`* | *Only the TRS has a `trov:limitation`* | *not claimed* |
+| *`has-operating-procedure-object-is-operating-procedure`* | *The value of a `trov:hasOperatingProcedure` is an array of `trov:OperatingProcedure`* | *not claimed* |
+| *`procedure-object-is-operating-procedure`* | *The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure`* | *not claimed* |
+| *`artifact-object-is-research-artifact`* | *The value of a `trov:artifact` is a reference to a `trov:ResearchArtifact`* | *not claimed* |
+| *`performance-attribute-warranted-by-capability`* | *The value of a performance attribute's `trov:warrantedBy` is a reference to a TRS capability* | *not claimed* |
+| *`tro-attribute-warranted-by-capability-or-performance-attribute`* | *The value of a TRO attribute's `trov:warrantedBy` is a reference to a TRS capability or a performance attribute, or an array of such references* | *not claimed* |
+| *`Tier 6 - DEFINES-TRS`  not claimed* |  |  |
+| Expectation | Summary | Status |
+| *`trs-defined`* | *A TRS is defined, with an `@id`, at the top of the `@graph` or as the object of `trov:wasAssembledBy`, and nowhere else* | *not claimed* |
+| *`trs-id-web-url`* | *The TRS is identified by an `https` or `http` URL* | *not claimed* |
+| *`capability-ids-absolute`* | *Every capability is identified by an absolute or compact IRI* | *not claimed* |
+| *`Tier 7 - STANDALONE-TRO`  not claimed* |  |  |
+| Expectation | Summary | Status |
+| *`tro-top-level-in-graph`* | *The TRO is a top-level member of the `@graph`* | *not claimed* |
+| *`trov-element-identified`* | *A TROV element has an `@id`* | *not claimed* |
+| *`trov-element-typed`* | *A TROV element has an `@type` that references its TROV class* | *not claimed* |
+| *`tro-assembled-by-trs`* | *The value of the TRO's `trov:wasAssembledBy` is the TRS* | *not claimed* |
+| *`trs-reference-resolves-to-definition`* | *A reference to the TRS by `@id` identifies the TRS the document defines* | *not claimed* |
+| *`procedure-reference-resolves-to-definition`* | *A `trov:procedure` references an operating procedure the TRS declares* | *not claimed* |
+| *`performance-attribute-warrants-absolute`* | *Every performance attribute refers to the capability warranting it by a compact or absolute IRI* | *not claimed* |
+| *`tro-composition-present`* | *The TRO has a composition* | *not claimed* |
+| *`tro-composition-single`* | *A `trov:hasComposition` is one object, not an array* | *not claimed* |
+| *`composition-has-fingerprint`* | *The TRO's composition, if any, has one fingerprint, which has one hash* | *not claimed* |
+| *`composition-identifies-artifacts`* | *The TRO's composition, if any, has a `trov:hasArtifact` array that contains at least one artifact* | *not claimed* |
+| *`artifact-hashes-present`* | *Every artifact in the composition has a `trov:hash`: one hash, or an array that contains at least one* | *not claimed* |
+| *`tro-arrangements-present`* | *The TRO has at least one arrangement, in a `trov:hasArrangement` array* | *not claimed* |
+| *`artifact-location-has-path-and-artifact`* | *An artifact location has a `trov:path` and a `trov:artifact`* | *not claimed* |
+| *`performance-conducted-by-trs`* | *The value of a performance's `trov:wasConductedBy` is the TRS* | *not claimed* |
+| *`binding-references-arrangement`* | *An arrangement binding has a `trov:arrangement` that references an arrangement* | *not claimed* |
+| *`performance-attribute-warranted`* | *A performance attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`tro-attribute-warranted`* | *A TRO attribute has a `trov:warrantedBy`* | *not claimed* |
+| *`custom-term-entry-identified`* | *A `trov:customTerm` entry has an `@id`* | *not claimed* |
+| *`custom-term-entry-has-superclass`* | *A `trov:customTerm` entry has an `rdfs:subClassOf` that references a superclass* | *not claimed* |
+| *`created-with-single-tool`* | *The value of a `trov:createdWith` is one software tool, given as a node* | *not claimed* |
+| *`trs-key-present-if-gpg-signed`* | *A TRO signed with `trov:GPGSigning` gives its TRS a `trov:publicKey`* | *not claimed* |
+| *`tro-signing-mechanism-present`* | *The TRO names its signing mechanism* | *not claimed* |
+| *`Tier 8 - LINKABLE-TRO`  not claimed* |  |  |
+| Expectation | Summary | Status |
+| *`base-declared`* | *The `@context` includes an `@base`* | *not claimed* |
+| *`base-has-path`* | *The `@base` has a path with at least one path segment* | *not claimed* |
+| *`base-host-lowercase`* | *The `@base` host is lowercase* | *not claimed* |
+| *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
+| *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
+| *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
+## Diagnostics for the Unmet Expectation
+### Unmet expectation: times-zoned
+Detailed expectation: Every trov:startedAtTime and trov:endedAtTime, and the TRO's schema:dateCreated where it gives a time, has a time zone: Z, or an offset of the form +hh:mm or -hh:mm.
+Defined in version: `trace-main`
+Expectation unmet in 1 place:
+|  |  |
+| --- | --- |
+| **Rule** | a time has a time zone: Z, or an offset +hh:mm or -hh:mm |
+| **Problem** | `schema:dateCreated` was expected to match pattern `(Z\|[+-][0-9]{2}:[0-9]{2})$` |
+| **Found** | `"2026-09-17T18:00:00"` |
+| **Where** | `/@graph/0/schema:dateCreated` |
+
+----- [5] expectation unmet: trov:startedAtTime has no zone ------------------
 
 $ report_on instance-time-unzoned.jsonld
 {
@@ -783,7 +1004,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `hash-key-id-only-if-keyed` | A hash has a `trov:hashKeyId` only if its algorithm is keyed | ✅ met |
 | `mime-types-two-part` | Every artifact's `trov:mimeType` is a string of the form `type/subtype` | ✅ met |
 | `times-iso-8601` | Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time | ✅ met |
-| `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime` has a time zone | ❌ not met |
+| `times-zoned` | Every `trov:startedAtTime` and `trov:endedAtTime`, and the TRO's `schema:dateCreated` if it gives a time, has a time zone | ❌ not met |
 | `tro-name-description-text` | The TRO's `schema:name` and `schema:description`, if present, are Text: a string or an array of strings | ✅ met |
 | `creators-person-or-organization` | The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string | ✅ met |
 | `singleton-property-not-in-array` | A property that can hold only one value is not written as an array | ✅ met |
@@ -845,7 +1066,7 @@ The sections below give the status of each tier, then the status of each expecta
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: times-zoned
-Detailed expectation: Every trov:startedAtTime and trov:endedAtTime has a time zone: Z, or an offset of the form +hh:mm or -hh:mm.
+Detailed expectation: Every trov:startedAtTime and trov:endedAtTime, and the TRO's schema:dateCreated where it gives a time, has a time zone: Z, or an offset of the form +hh:mm or -hh:mm.
 Defined in version: `trace-main`
 Expectation unmet in 1 place:
 |  |  |

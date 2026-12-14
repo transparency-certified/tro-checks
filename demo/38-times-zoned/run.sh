@@ -20,7 +20,10 @@ show "expectation met: both times carry Z" \
 show "expectation met: a time carries an offset, -07:00" \
     report_on instance-time-with-offset.jsonld
 
-show "expectation met: schema:dateCreated has no zone, which this expectation does not judge" \
+show "expectation met: schema:dateCreated is a date alone, with no time to zone" \
+    report_on instance-date-created-date-only.jsonld
+
+show "expectation unmet: schema:dateCreated is a date-time with no zone" \
     report_on instance-date-created-unzoned.jsonld
 
 show "expectation unmet: trov:startedAtTime has no zone" \

@@ -206,7 +206,7 @@ The sections below give the status of each tier, then the status of each expecta
 | *`hash-key-id-only-if-keyed`* | *A hash has a `trov:hashKeyId` only if its algorithm is keyed* | *not claimed* |
 | *`mime-types-two-part`* | *Every artifact's `trov:mimeType` is a string of the form `type/subtype`* | *not claimed* |
 | *`times-iso-8601`* | *Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time* | *not claimed* |
-| *`times-zoned`* | *Every `trov:startedAtTime` and `trov:endedAtTime` has a time zone* | *not claimed* |
+| *`times-zoned`* | *Every `trov:startedAtTime` and `trov:endedAtTime`, and the TRO's `schema:dateCreated` if it gives a time, has a time zone* | *not claimed* |
 | *`tro-name-description-text`* | *The TRO's `schema:name` and `schema:description`, if present, are Text: a string or an array of strings* | *not claimed* |
 | *`creators-person-or-organization`* | *The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string* | *not claimed* |
 | *`singleton-property-not-in-array`* | *A property that can hold only one value is not written as an array* | *not claimed* |
@@ -477,7 +477,7 @@ The sections below give the status of each tier, then the status of each expecta
 | *`hash-key-id-only-if-keyed`* | *A hash has a `trov:hashKeyId` only if its algorithm is keyed* | *not claimed* |
 | *`mime-types-two-part`* | *Every artifact's `trov:mimeType` is a string of the form `type/subtype`* | *not claimed* |
 | *`times-iso-8601`* | *Every `trov:startedAtTime` and `trov:endedAtTime` is an ISO 8601 date-time; the TRO's `schema:dateCreated`, if present, an ISO 8601 date or date-time* | *not claimed* |
-| *`times-zoned`* | *Every `trov:startedAtTime` and `trov:endedAtTime` has a time zone* | *not claimed* |
+| *`times-zoned`* | *Every `trov:startedAtTime` and `trov:endedAtTime`, and the TRO's `schema:dateCreated` if it gives a time, has a time zone* | *not claimed* |
 | *`tro-name-description-text`* | *The TRO's `schema:name` and `schema:description`, if present, are Text: a string or an array of strings* | *not claimed* |
 | *`creators-person-or-organization`* | *The TRO's `schema:creator`, if present, is a node typed `schema:Person` or `schema:Organization`, never a string* | *not claimed* |
 | *`singleton-property-not-in-array`* | *A property that can hold only one value is not written as an array* | *not claimed* |
