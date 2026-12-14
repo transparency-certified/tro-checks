@@ -143,6 +143,8 @@ rather than the rows below.
 <tr><td nowrap><samp>creators-person-or-organization</samp></td><td>The TRO's <code>schema:creator</code>, if present, is a node typed <code>schema:Person</code> or <code>schema:Organization</code>, never a string</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>singleton-property-not-in-array</samp></td><td>A property that can hold only one value is not written as an array</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>multivalued-property-in-array</samp></td><td>A property that can hold several values is written as an array, even when it holds one</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>path-object-is-string</samp></td><td>The value of a <code>trov:path</code> is a string</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>public-key-object-is-string</samp></td><td>The value of a <code>trov:publicKey</code> is a string</td><td>from <code>trace-main</code></td></tr>
 </tbody>
 <tbody>
 <tr><th colspan="3" align="left"><br><samp>Tier&nbsp;5&nbsp;&#8209;&nbsp;TROV&#8209;RELATIONSHIPS&#8209;VALID</samp></th></tr>
@@ -157,6 +159,9 @@ rather than the rows below.
 <tr><td nowrap><samp>command-object-is-string</samp></td><td>The value of a <code>trov:command</code> is a string</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>disclaimer-object-is-string</samp></td><td>The value of a <code>trov:disclaimer</code> is a string</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>limitation-object-is-string</samp></td><td>The value of a <code>trov:limitation</code> is an array of strings</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>artifact-object-is-research-artifact</samp></td><td>The value of a <code>trov:artifact</code> is a reference to a <code>trov:ResearchArtifact</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>performance-attribute-warranted-by-capability</samp></td><td>The value of a performance attribute's <code>trov:warrantedBy</code> is a reference to a TRS capability</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>tro-attribute-warranted-by-capability-or-performance-attribute</samp></td><td>The value of a TRO attribute's <code>trov:warrantedBy</code> is a reference to a TRS capability or a performance attribute, or an array of such references</td><td>from <code>trace-main</code></td></tr>
 </tbody>
 <tbody>
 <tr><th colspan="3" align="left"><br><samp>Tier&nbsp;6&nbsp;&#8209;&nbsp;DEFINES&#8209;TRS</samp></th></tr>

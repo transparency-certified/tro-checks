@@ -78,7 +78,9 @@
             "tro-name-description-text",
             "creators-person-or-organization",
             "singleton-property-not-in-array",
-            "multivalued-property-in-array"
+            "multivalued-property-in-array",
+            "path-object-is-string",
+            "public-key-object-is-string"
         ]
     },
     {
@@ -94,7 +96,10 @@
             "procedure-object-is-operating-procedure",
             "command-object-is-string",
             "disclaimer-object-is-string",
-            "limitation-object-is-string"
+            "limitation-object-is-string",
+            "artifact-object-is-research-artifact",
+            "performance-attribute-warranted-by-capability",
+            "tro-attribute-warranted-by-capability-or-performance-attribute"
         ]
     },
     {
