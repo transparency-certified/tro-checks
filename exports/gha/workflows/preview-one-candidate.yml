@@ -26,6 +26,8 @@ on:
           - SAFE-JSON-LD
           - TRACE-PERMISSIBLE-JSON-LD
           - USES-TROV-CORRECTLY
+          - TROV-TERMS-AND-VALUES-VALID
+          - TROV-RELATIONSHIPS-VALID
           - DEFINES-TRS
           - STANDALONE-TRO
           - LINKABLE-TRO

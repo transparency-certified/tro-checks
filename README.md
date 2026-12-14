@@ -27,10 +27,11 @@ above the target tier are reported as *not claimed*.
 <tr><td><samp>Tier&nbsp;1&nbsp;&#8209;&nbsp;SAFE&#8209;JSON</samp></td><td>JSON that every supported parser reads the same way</td></tr>
 <tr><td><samp>Tier&nbsp;2&nbsp;&#8209;&nbsp;SAFE&#8209;JSON&#8209;LD</samp></td><td>JSON-LD that uses only those constructs our supported JSON-LD processors handle consistently, and whose interpretation depends on nothing outside the file</td></tr>
 <tr><td><samp>Tier&nbsp;3&nbsp;&#8209;&nbsp;TRACE&#8209;PERMISSIBLE&#8209;JSON&#8209;LD</samp></td><td>JSON-LD that avoids constructs and practices TRACE disallows</td></tr>
-<tr><td><samp>Tier&nbsp;4&nbsp;&#8209;&nbsp;USES&#8209;TROV&#8209;CORRECTLY</samp></td><td>JSON-LD that uses TROV terms only in ways TRACE allows</td></tr>
-<tr><td><samp>Tier&nbsp;5&nbsp;&#8209;&nbsp;DEFINES&#8209;TRS</samp></td><td>JSON-LD that defines a Trusted Research System, identified by an absolute IRI</td></tr>
-<tr><td><samp>Tier&nbsp;6&nbsp;&#8209;&nbsp;STANDALONE&#8209;TRO</samp></td><td>A TRO declaration with the structure the TRACE Specification requires, whose references resolve within it</td></tr>
-<tr><td><samp>Tier&nbsp;7&nbsp;&#8209;&nbsp;LINKABLE&#8209;TRO</samp></td><td>A TRO declaration whose element identifiers cannot collide with those in another TRO</td></tr>
+<tr><td><samp>Tier&nbsp;4&nbsp;&#8209;&nbsp;TROV&#8209;TERMS&#8209;AND&#8209;VALUES&#8209;VALID</samp></td><td>JSON-LD whose TROV terms are ones TROV defines, under the prefix and version it declares, and whose literal values and references to TROV's own terms are written in the forms TRACE requires</td></tr>
+<tr><td><samp>Tier&nbsp;5&nbsp;&#8209;&nbsp;TROV&#8209;RELATIONSHIPS&#8209;VALID</samp></td><td>JSON-LD in which each TROV property links a subject and a value of the classes TROV gives it</td></tr>
+<tr><td><samp>Tier&nbsp;6&nbsp;&#8209;&nbsp;DEFINES&#8209;TRS</samp></td><td>JSON-LD that defines a Trusted Research System, identified by an absolute IRI</td></tr>
+<tr><td><samp>Tier&nbsp;7&nbsp;&#8209;&nbsp;STANDALONE&#8209;TRO</samp></td><td>A TRO declaration with the structure the TRACE Specification requires, whose references resolve within it</td></tr>
+<tr><td><samp>Tier&nbsp;8&nbsp;&#8209;&nbsp;LINKABLE&#8209;TRO</samp></td><td>A TRO declaration whose element identifiers cannot collide with those in another TRO</td></tr>
 </tbody>
 </table>
 
@@ -119,13 +120,19 @@ rather than the rows below.
 <tr><td nowrap><samp>triples-match-member-values</samp></td><td>No member value is lost or merged when the TRO is read as RDF</td><td>from <code>trace-main</code></td></tr>
 </tbody>
 <tbody>
-<tr><th colspan="3" align="left"><br><samp>Tier&nbsp;4&nbsp;&#8209;&nbsp;USES&#8209;TROV&#8209;CORRECTLY</samp></th></tr>
+<tr><th colspan="3" align="left"><br><samp>Tier&nbsp;4&nbsp;&#8209;&nbsp;TROV&#8209;TERMS&#8209;AND&#8209;VALUES&#8209;VALID</samp></th></tr>
 <tr><th align="left">Expectation</th><th align="left">What it requires</th><th align="left">Versions</th></tr>
 <tr><td nowrap><samp>context-and-nonempty-graph-present</samp></td><td>The file has a non-null <code>@context</code> and an <code>@graph</code> holding at least one node</td><td>all</td></tr>
 <tr><td nowrap><samp>core-prefixes-pinned</samp></td><td><code>trov</code> is declared and is the only prefix for a TROV namespace; <code>rdf</code>, <code>rdfs</code> and <code>schema</code> prefixes, if declared, are the standard ones</td><td>all</td></tr>
 <tr><td nowrap><samp>trov-terms-known</samp></td><td>Every term with the <code>trov:</code> prefix is one TROV defines</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>trov-version-known</samp></td><td>The TRO declares, in <code>trov:vocabularyVersion</code>, a known version of TROV</td><td>all</td></tr>
 <tr><td nowrap><samp>trov-version-matches-prefix</samp></td><td>The TRO's <code>trov:vocabularyVersion</code> names the TROV version whose namespace the <code>trov</code> prefix maps to</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>trov-capabilities-predefined</samp></td><td>A capability's <code>trov:</code> type is one TROV predefines</td><td>redefined in <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>trov-performance-attributes-predefined</samp></td><td>A performance attribute's <code>trov:</code> type is one TROV predefines</td><td>redefined in <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>trov-tro-attributes-predefined</samp></td><td>A TRO attribute's <code>trov:</code> type is one TROV predefines</td><td>redefined in <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>custom-terms-not-trov</samp></td><td>Every <code>trov:customTerm</code> entry declares a term outside the TROV namespace</td><td>all</td></tr>
+<tr><td nowrap><samp>custom-term-superclasses-extensible</samp></td><td>Every custom term extends <code>trov:TRSCapabilityType</code> or <code>trov:TRPAttributeType</code></td><td>all</td></tr>
+<tr><td nowrap><samp>trov-signing-mechanisms-predefined</samp></td><td>A signing mechanism is identified by reference, and a <code>trov:</code> one is one TROV predefines</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>hash-algorithms-permitted</samp></td><td>Every hash names an algorithm TRACE permits</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>hash-values-correct-form</samp></td><td>Every hash value is lowercase hexadecimal of the length its algorithm produces</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>hash-key-id-only-if-keyed</samp></td><td>A hash has a <code>trov:hashKeyId</code> only if its algorithm is keyed</td><td>from <code>trace-main</code></td></tr>
@@ -134,14 +141,12 @@ rather than the rows below.
 <tr><td nowrap><samp>times-zoned</samp></td><td>Every <code>trov:startedAtTime</code> and <code>trov:endedAtTime</code> has a time zone</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-name-description-text</samp></td><td>The TRO's <code>schema:name</code> and <code>schema:description</code>, if present, are Text: a string or an array of strings</td><td>all</td></tr>
 <tr><td nowrap><samp>creators-person-or-organization</samp></td><td>The TRO's <code>schema:creator</code>, if present, is a node typed <code>schema:Person</code> or <code>schema:Organization</code>, never a string</td><td>from <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>trov-capabilities-predefined</samp></td><td>A capability's <code>trov:</code> type is one TROV predefines</td><td>redefined in <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>trov-performance-attributes-predefined</samp></td><td>A performance attribute's <code>trov:</code> type is one TROV predefines</td><td>redefined in <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>trov-tro-attributes-predefined</samp></td><td>A TRO attribute's <code>trov:</code> type is one TROV predefines</td><td>redefined in <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>custom-terms-not-trov</samp></td><td>Every <code>trov:customTerm</code> entry declares a term outside the TROV namespace</td><td>all</td></tr>
-<tr><td nowrap><samp>custom-term-superclasses-extensible</samp></td><td>Every custom term extends <code>trov:TRSCapabilityType</code> or <code>trov:TRPAttributeType</code></td><td>all</td></tr>
-<tr><td nowrap><samp>trov-signing-mechanisms-predefined</samp></td><td>A signing mechanism is identified by reference, and a <code>trov:</code> one is one TROV predefines</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>singleton-property-not-in-array</samp></td><td>A property that can hold only one value is not written as an array</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>multivalued-property-in-array</samp></td><td>A property that can hold several values is written as an array, even when it holds one</td><td>from <code>trace-main</code></td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" align="left"><br><samp>Tier&nbsp;5&nbsp;&#8209;&nbsp;TROV&#8209;RELATIONSHIPS&#8209;VALID</samp></th></tr>
+<tr><th align="left">Expectation</th><th align="left">What it requires</th><th align="left">Versions</th></tr>
 <tr><td nowrap><samp>has-operating-procedure-subject-is-trs</samp></td><td>Only the TRS has a <code>trov:hasOperatingProcedure</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>procedure-subject-is-trp</samp></td><td>Only a TRP has a <code>trov:procedure</code></td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>command-subject-is-trp</samp></td><td>Only a TRP has a <code>trov:command</code></td><td>from <code>trace-main</code></td></tr>
@@ -150,14 +155,14 @@ rather than the rows below.
 <tr><td nowrap><samp>command-object-is-string</samp></td><td>The value of a <code>trov:command</code> is a string</td><td>from <code>trace-main</code></td></tr>
 </tbody>
 <tbody>
-<tr><th colspan="3" align="left"><br><samp>Tier&nbsp;5&nbsp;&#8209;&nbsp;DEFINES&#8209;TRS</samp></th></tr>
+<tr><th colspan="3" align="left"><br><samp>Tier&nbsp;6&nbsp;&#8209;&nbsp;DEFINES&#8209;TRS</samp></th></tr>
 <tr><th align="left">Expectation</th><th align="left">What it requires</th><th align="left">Versions</th></tr>
 <tr><td nowrap><samp>trs-defined</samp></td><td>A TRS is defined, with an <code>@id</code>, at the top of the <code>@graph</code> or as the object of <code>trov:wasAssembledBy</code>, and nowhere else</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>trs-id-web-url</samp></td><td>The TRS is identified by an <code>https</code> or <code>http</code> URL</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>capability-ids-absolute</samp></td><td>Every capability is identified by an absolute or compact IRI</td><td>from <code>trace-main</code></td></tr>
 </tbody>
 <tbody>
-<tr><th colspan="3" align="left"><br><samp>Tier&nbsp;6&nbsp;&#8209;&nbsp;STANDALONE&#8209;TRO</samp></th></tr>
+<tr><th colspan="3" align="left"><br><samp>Tier&nbsp;7&nbsp;&#8209;&nbsp;STANDALONE&#8209;TRO</samp></th></tr>
 <tr><th align="left">Expectation</th><th align="left">What it requires</th><th align="left">Versions</th></tr>
 <tr><td nowrap><samp>tro-top-level-in-graph</samp></td><td>The TRO is a top-level member of the <code>@graph</code></td><td>all</td></tr>
 <tr><td nowrap><samp>trov-element-identified</samp></td><td>A TROV element has an <code>@id</code></td><td>from <code>trace-main</code></td></tr>
@@ -184,7 +189,7 @@ rather than the rows below.
 <tr><td nowrap><samp>tro-signing-mechanism-present</samp></td><td>The TRO names its signing mechanism</td><td>from <code>trace-main</code></td></tr>
 </tbody>
 <tbody>
-<tr><th colspan="3" align="left"><br><samp>Tier&nbsp;7&nbsp;&#8209;&nbsp;LINKABLE&#8209;TRO</samp></th></tr>
+<tr><th colspan="3" align="left"><br><samp>Tier&nbsp;8&nbsp;&#8209;&nbsp;LINKABLE&#8209;TRO</samp></th></tr>
 <tr><th align="left">Expectation</th><th align="left">What it requires</th><th align="left">Versions</th></tr>
 <tr><td nowrap><samp>base-declared</samp></td><td>The <code>@context</code> includes an <code>@base</code></td><td>all</td></tr>
 <tr><td nowrap><samp>base-has-path</samp></td><td>The <code>@base</code> has a path with at least one path segment</td><td>all</td></tr>
@@ -296,7 +301,7 @@ checked against each:
         "target": [
             { "tier": "USES-TROV-CORRECTLY", "version": "trace-2026-04-19" },
             { "tier": "STANDALONE-TRO", "version": "trace-2026-04-19" },
-            { "tier": "USES-TROV-CORRECTLY", "version": "trace-main" }
+            { "tier": "TROV-TERMS-AND-VALUES-VALID", "version": "trace-main" }
         ],
 ```
 

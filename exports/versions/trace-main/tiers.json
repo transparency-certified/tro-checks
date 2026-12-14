@@ -55,14 +55,20 @@
         ]
     },
     {
-        "id": "USES-TROV-CORRECTLY",
-        "description": "JSON-LD that uses TROV terms only in ways TRACE allows",
+        "id": "TROV-TERMS-AND-VALUES-VALID",
+        "description": "JSON-LD whose TROV terms are ones TROV defines, under the prefix and version it declares, and whose literal values and references to TROV's own terms are written in the forms TRACE requires",
         "expectations": [
             "context-and-nonempty-graph-present",
             "core-prefixes-pinned",
             "trov-terms-known",
             "trov-version-known",
             "trov-version-matches-prefix",
+            "trov-capabilities-predefined",
+            "trov-performance-attributes-predefined",
+            "trov-tro-attributes-predefined",
+            "custom-terms-not-trov",
+            "custom-term-superclasses-extensible",
+            "trov-signing-mechanisms-predefined",
             "hash-algorithms-permitted",
             "hash-values-correct-form",
             "hash-key-id-only-if-keyed",
@@ -71,14 +77,14 @@
             "times-zoned",
             "tro-name-description-text",
             "creators-person-or-organization",
-            "trov-capabilities-predefined",
-            "trov-performance-attributes-predefined",
-            "trov-tro-attributes-predefined",
-            "custom-terms-not-trov",
-            "custom-term-superclasses-extensible",
-            "trov-signing-mechanisms-predefined",
             "singleton-property-not-in-array",
-            "multivalued-property-in-array",
+            "multivalued-property-in-array"
+        ]
+    },
+    {
+        "id": "TROV-RELATIONSHIPS-VALID",
+        "description": "JSON-LD in which each TROV property links a subject and a value of the classes TROV gives it",
+        "expectations": [
             "has-operating-procedure-subject-is-trs",
             "procedure-subject-is-trp",
             "command-subject-is-trp",
