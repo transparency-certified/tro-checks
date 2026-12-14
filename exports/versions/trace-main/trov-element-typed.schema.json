@@ -20,6 +20,9 @@
                 "trov:accessedArrangement": { "allOf": [{ "$ref": "#/$defs/arrangement-binding" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:contributedToArrangement": { "allOf": [{ "$ref": "#/$defs/arrangement-binding" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:hasCapability": { "allOf": [{ "$ref": "#/$defs/open-element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasOperatingProcedure": {
+                    "allOf": [{ "$ref": "#/$defs/operating-procedure" }, { "$ref": "#/$defs/sweep" }]
+                },
                 "trov:hasPerformanceAttribute": { "allOf": [{ "$ref": "#/$defs/open-element" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:hasAttribute": { "allOf": [{ "$ref": "#/$defs/open-element" }, { "$ref": "#/$defs/sweep" }] }
             },
@@ -113,6 +116,17 @@
             },
             "errorMessage": { "required": "an arrangement binding has an @type that references trov:ArrangementBinding" },
             "items": { "$ref": "#/$defs/arrangement-binding" }
+        },
+        "operating-procedure": {
+            "required": ["@type"],
+            "properties": {
+                "@type": {
+                    "anyOf": [{ "const": "trov:OperatingProcedure" }, { "type": "array", "contains": { "const": "trov:OperatingProcedure" } }],
+                    "errorMessage": { "anyOf": "an operating procedure has an @type that references trov:OperatingProcedure" }
+                }
+            },
+            "errorMessage": { "required": "an operating procedure has an @type that references trov:OperatingProcedure" },
+            "items": { "$ref": "#/$defs/operating-procedure" }
         },
         "open-element": {
             "required": ["@type"],

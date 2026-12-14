@@ -21,6 +21,7 @@
                 "trov:accessedArrangement": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:contributedToArrangement": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:hasCapability": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasOperatingProcedure": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:hasPerformanceAttribute": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:hasAttribute": { "allOf": [{ "$ref": "#/$defs/element" }, { "$ref": "#/$defs/sweep" }] }
             },

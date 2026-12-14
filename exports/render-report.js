@@ -215,7 +215,13 @@ function stateConstraint(diagnostic) {
         }
         case 'const': return `${subject} was expected to be ${JSON.stringify(constraint.allowedValue)}`
         case 'pattern': return `${subject} was expected to match pattern \`${constraint.pattern}\``
-        case 'not': return `${subject} has a form the rule rules out`
+        case 'not':
+            if (particulars.memberHome !== undefined) {
+                return `\`${particulars.forbiddenMember}\` is permissible only as a property of ${particulars.memberHome}`
+            }
+            return particulars.forbiddenMember !== undefined
+                ? `${subject} has a member \`${particulars.forbiddenMember}\`, which is not allowed here`
+                : `${subject} has a form the rule rules out`
         case 'anyOf': return `${subject} matches none of the allowed forms`
         case 'contains': return `${subject} has no member of the required form`
         case 'minItems': case 'maxItems': {
@@ -230,6 +236,7 @@ function stateConstraint(diagnostic) {
         case 'numberRange': return `${subject} is a number outside the range a double holds exactly`
         case 'duplicateMember': return `${subject} repeats the member name \`${particulars.memberName}\``
         case 'unresolvedReference': return `${subject} identifies no TRS the document defines`
+        case 'unresolvedProcedure': return `${subject} identifies no operating procedure the TRS declares`
         case 'tripleCount':
             return `${subject} has ${particulars.statements} member values, which correspond to only`
                 + ` ${particulars.triples} distinct triples`

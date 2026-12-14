@@ -1,0 +1,58 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/main/procedure-object-is-operating-procedure.schema.json",
+    "title": "Procedure object is operating procedure",
+    "description": "The value of a trov:procedure is a reference to a trov:OperatingProcedure, { \"@id\": … }.",
+    "summary": "The value of a `trov:procedure` is a reference to a `trov:OperatingProcedure`",
+    "requires": [
+        "core-prefixes-pinned"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "$ref": "#/$defs/sweep"
+        }
+    },
+    "$defs": {
+        "sweep": {
+            "properties": {
+                "trov:procedure": {
+                    "allOf": [
+                        {
+                            "$ref": "#/$defs/value"
+                        },
+                        {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    ]
+                }
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/sweep"
+            },
+            "items": {
+                "$ref": "#/$defs/sweep"
+            }
+        },
+        "value": {
+            "type": "object",
+            "required": [
+                "@id"
+            ],
+            "properties": {
+                "@id": {
+                    "type": "string",
+                    "errorMessage": {
+                        "type": "the value of a trov:procedure is a reference to a trov:OperatingProcedure"
+                    }
+                }
+            },
+            "additionalProperties": false,
+            "errorMessage": {
+                "type": "the value of a trov:procedure is a reference to a trov:OperatingProcedure",
+                "required": "the value of a trov:procedure is a reference to a trov:OperatingProcedure",
+                "additionalProperties": "the value of a trov:procedure is a reference to a trov:OperatingProcedure"
+            }
+        }
+    }
+}

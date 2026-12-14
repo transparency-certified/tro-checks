@@ -1,0 +1,6 @@
+{
+    "title": "Procedure reference resolves to definition",
+    "description": "The @id in a TRP's trov:procedure is the @id of an operating procedure the TRS declares in trov:hasOperatingProcedure.",
+    "summary": "A `trov:procedure` references an operating procedure the TRS declares",
+    "requires": ["trov-element-identified"]
+}

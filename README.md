@@ -142,6 +142,12 @@ rather than the rows below.
 <tr><td nowrap><samp>trov-signing-mechanisms-predefined</samp></td><td>A signing mechanism is identified by reference, and a <code>trov:</code> one is one TROV predefines</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>singleton-property-not-in-array</samp></td><td>A property that can hold only one value is not written as an array</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>multivalued-property-in-array</samp></td><td>A property that can hold several values is written as an array, even when it holds one</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>has-operating-procedure-subject-is-trs</samp></td><td>Only the TRS has a <code>trov:hasOperatingProcedure</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>procedure-subject-is-trp</samp></td><td>Only a TRP has a <code>trov:procedure</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>command-subject-is-trp</samp></td><td>Only a TRP has a <code>trov:command</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>has-operating-procedure-object-is-operating-procedure</samp></td><td>The value of a <code>trov:hasOperatingProcedure</code> is an array of <code>trov:OperatingProcedure</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>procedure-object-is-operating-procedure</samp></td><td>The value of a <code>trov:procedure</code> is a reference to a <code>trov:OperatingProcedure</code></td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>command-object-is-string</samp></td><td>The value of a <code>trov:command</code> is a string</td><td>from <code>trace-main</code></td></tr>
 </tbody>
 <tbody>
 <tr><th colspan="3" align="left"><br><samp>Tier&nbsp;5&nbsp;&#8209;&nbsp;DEFINES&#8209;TRS</samp></th></tr>
@@ -158,6 +164,7 @@ rather than the rows below.
 <tr><td nowrap><samp>trov-element-typed</samp></td><td>A TROV element has an <code>@type</code> that references its TROV class</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-assembled-by-trs</samp></td><td>The value of the TRO's <code>trov:wasAssembledBy</code> is the TRS</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>trs-reference-resolves-to-definition</samp></td><td>A reference to the TRS by <code>@id</code> identifies the TRS the document defines</td><td>from <code>trace-main</code></td></tr>
+<tr><td nowrap><samp>procedure-reference-resolves-to-definition</samp></td><td>A <code>trov:procedure</code> references an operating procedure the TRS declares</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>performance-attribute-warrants-absolute</samp></td><td>Every performance attribute refers to the capability warranting it by a compact or absolute IRI</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-composition-present</samp></td><td>The TRO has a composition</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>tro-composition-single</samp></td><td>A <code>trov:hasComposition</code> is one object, not an array</td><td>all</td></tr>

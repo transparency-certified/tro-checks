@@ -1,0 +1,89 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/main/has-operating-procedure-subject-is-trs.schema.json",
+    "title": "Has operating procedure subject is TRS",
+    "description": "Only the TRS has a trov:hasOperatingProcedure.",
+    "summary": "Only the TRS has a `trov:hasOperatingProcedure`",
+    "requires": [
+        "core-prefixes-pinned"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "items": {
+                "$ref": "#/$defs/top"
+            }
+        }
+    },
+    "$defs": {
+        "top": {
+            "if": {
+                "type": "object",
+                "required": [
+                    "@type"
+                ],
+                "properties": {
+                    "@type": {
+                        "anyOf": [
+                            {
+                                "const": "trov:TrustedResearchSystem"
+                            },
+                            {
+                                "type": "array",
+                                "contains": {
+                                    "const": "trov:TrustedResearchSystem"
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            "then": {
+                "$ref": "#/$defs/home"
+            },
+            "else": {
+                "$ref": "#/$defs/sweep"
+            }
+        },
+        "sweep": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "not": {
+                    "required": [
+                        "trov:hasOperatingProcedure"
+                    ],
+                    "$comment": "the TRS"
+                },
+                "errorMessage": {
+                    "not": "only the TRS has a trov:hasOperatingProcedure"
+                }
+            },
+            "properties": {
+                "trov:wasAssembledBy": {
+                    "$ref": "#/$defs/home"
+                }
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/sweep"
+            },
+            "items": {
+                "$ref": "#/$defs/sweep"
+            }
+        },
+        "home": {
+            "properties": {
+                "trov:wasAssembledBy": {
+                    "$ref": "#/$defs/home"
+                }
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/sweep"
+            },
+            "items": {
+                "$ref": "#/$defs/home"
+            }
+        }
+    }
+}

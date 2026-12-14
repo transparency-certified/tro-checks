@@ -13,6 +13,7 @@
                 "trov:hasPerformance": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:hasAttribute": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:hasCapability": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasOperatingProcedure": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:customTerm": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:hasArtifactLocation": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:hasPerformanceAttribute": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] }

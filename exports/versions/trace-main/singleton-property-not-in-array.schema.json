@@ -30,6 +30,8 @@
                 "trov:endedAtTime": { "allOf": [{ "$ref": "#/$defs/single" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:arrangement": { "allOf": [{ "$ref": "#/$defs/single" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:boundTo": { "allOf": [{ "$ref": "#/$defs/single" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:procedure": { "allOf": [{ "$ref": "#/$defs/single" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:command": { "allOf": [{ "$ref": "#/$defs/single" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:wasAssembledBy": {
                     "allOf": [{ "$ref": "#/$defs/single" }, { "$ref": "#/$defs/trs" }, { "$ref": "#/$defs/sweep" }]
                 },
@@ -39,6 +41,9 @@
                 "trov:accessedArrangement": { "allOf": [{ "$ref": "#/$defs/typed-once" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:contributedToArrangement": { "allOf": [{ "$ref": "#/$defs/typed-once" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:hasCapability": { "allOf": [{ "$ref": "#/$defs/typed-once" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasOperatingProcedure": {
+                    "allOf": [{ "$ref": "#/$defs/operating-procedure" }, { "$ref": "#/$defs/sweep" }]
+                },
                 "trov:hasAttribute": { "allOf": [{ "$ref": "#/$defs/typed-once" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:hasArrangement": { "allOf": [{ "$ref": "#/$defs/typed-once-with-comment" }, { "$ref": "#/$defs/sweep" }] },
                 "trov:hasPerformance": { "allOf": [{ "$ref": "#/$defs/typed-once-with-comment" }, { "$ref": "#/$defs/sweep" }] },
@@ -67,6 +72,14 @@
         "performance-attribute": {
             "properties": { "@type": { "$ref": "#/$defs/single" }, "trov:warrantedBy": { "$ref": "#/$defs/single" } },
             "items": { "$ref": "#/$defs/performance-attribute" }
+        },
+        "operating-procedure": {
+            "properties": {
+                "@type": { "$ref": "#/$defs/single" },
+                "rdfs:label": { "$ref": "#/$defs/single" },
+                "rdfs:comment": { "$ref": "#/$defs/single" }
+            },
+            "items": { "$ref": "#/$defs/operating-procedure" }
         },
         "custom-term": {
             "properties": { "rdfs:subClassOf": { "$ref": "#/$defs/single" } },

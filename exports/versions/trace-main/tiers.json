@@ -78,7 +78,13 @@
             "custom-term-superclasses-extensible",
             "trov-signing-mechanisms-predefined",
             "singleton-property-not-in-array",
-            "multivalued-property-in-array"
+            "multivalued-property-in-array",
+            "has-operating-procedure-subject-is-trs",
+            "procedure-subject-is-trp",
+            "command-subject-is-trp",
+            "has-operating-procedure-object-is-operating-procedure",
+            "procedure-object-is-operating-procedure",
+            "command-object-is-string"
         ]
     },
     {
@@ -99,6 +105,7 @@
             "trov-element-typed",
             "tro-assembled-by-trs",
             "trs-reference-resolves-to-definition",
+            "procedure-reference-resolves-to-definition",
             "performance-attribute-warrants-absolute",
             "tro-composition-present",
             "tro-composition-single",

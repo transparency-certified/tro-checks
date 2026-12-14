@@ -478,7 +478,33 @@ function reconcileDiagnostics(determinedInvalid) {
         process.stderr.write(`check-tro: ${expectationName}: the validators' reports differ (${counts.join(', ')})\n`)
     }
 
-    return errors
+    const schemaPath = determinedInvalid[0].expectation.definitionPath
+    return errors.map((error) => {
+        if (error.keyword !== 'not' || error.document !== undefined) return error
+        const forbidden = forbiddenMemberOf(schemaPath, error.clause)
+        return forbidden === undefined ? error : { ...error, particulars: { ...error.particulars, ...forbidden } }
+    })
+}
+
+/**
+ * The one member a `not` rules out, where its schema is `{ "required": [<member>] }`, and the element it belongs to
+ * instead, where the schema's `$comment` gives one.
+ * @param {string}              schemaPath
+ * @param {(string|number)[]}   clause      where the `not` keyword lives in the schema
+ * @returns {{ forbiddenMember: string, memberHome?: string }|undefined}
+ */
+function forbiddenMemberOf(schemaPath, clause) {
+    /** @type {*} */ let node = JSON.parse(fs.readFileSync(schemaPath, 'utf8'))
+    for (const step of clause) node = node?.[step]
+    if (node !== null && typeof node === 'object' && 'not' in node && clause[clause.length - 1] !== 'not') node = node.not
+    if (node === null || typeof node !== 'object') return undefined
+    const names = Object.keys(node).filter((name) => name !== 'errorMessage' && name !== '$comment')
+    if (!(names.length === 1 && names[0] === 'required' && Array.isArray(node.required) && node.required.length === 1)) {
+        return undefined
+    }
+    return typeof node.$comment === 'string'
+        ? { forbiddenMember: node.required[0], memberHome: node.$comment }
+        : { forbiddenMember: node.required[0] }
 }
 
 /** @type {Map<string, string>} */ const candidateTexts = new Map()
@@ -840,6 +866,28 @@ const PARSE_CHECKS = {
                     site: ['@graph', index, 'trov:wasAssembledBy', '@id'], keyword: 'unresolvedReference', clause: [],
                     found: reference['@id'],
                     message: 'a reference to the TRS by @id identifies the TRS the document defines',
+                })
+            }
+        })
+        return diagnostics
+    },
+
+    'procedure-reference-resolves-to-definition': (candidate) => {
+        const document = parsedCandidate(candidate)
+        /** @type {Set<*>} */ const declared = new Set()
+        visitMembers(document, [], (name, member) => {
+            if (name !== 'trov:hasOperatingProcedure') return
+            for (const procedure of Array.isArray(member) ? member : [member]) {
+                if (procedure !== null && typeof procedure === 'object' && '@id' in procedure) declared.add(procedure['@id'])
+            }
+        })
+        /** @type {Diagnostic[]} */ const diagnostics = []
+        visitMembers(document, [], (name, member, site) => {
+            if (name !== 'trov:procedure' || member === null || typeof member !== 'object' || Array.isArray(member)) return
+            if (!declared.has(member['@id'])) {
+                diagnostics.push({
+                    site: [...site, '@id'], keyword: 'unresolvedProcedure', clause: [], found: member['@id'],
+                    message: 'a trov:procedure references an operating procedure the TRS declares',
                 })
             }
         })

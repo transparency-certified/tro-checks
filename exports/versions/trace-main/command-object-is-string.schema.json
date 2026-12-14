@@ -1,0 +1,44 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/main/command-object-is-string.schema.json",
+    "title": "Command object is string",
+    "description": "The value of a trov:command is a string.",
+    "summary": "The value of a `trov:command` is a string",
+    "requires": [
+        "core-prefixes-pinned"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "$ref": "#/$defs/sweep"
+        }
+    },
+    "$defs": {
+        "sweep": {
+            "properties": {
+                "trov:command": {
+                    "allOf": [
+                        {
+                            "$ref": "#/$defs/value"
+                        },
+                        {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    ]
+                }
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/sweep"
+            },
+            "items": {
+                "$ref": "#/$defs/sweep"
+            }
+        },
+        "value": {
+            "type": "string",
+            "errorMessage": {
+                "type": "the value of a trov:command is a string"
+            }
+        }
+    }
+}
