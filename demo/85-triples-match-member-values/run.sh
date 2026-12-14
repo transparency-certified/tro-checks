@@ -17,7 +17,10 @@ title "tro-checks  ·  demo 85: triples-match-member-values (Tier 3 - TRACE-PERM
 show "expectation met: 43 member values become 43 triples" \
     report_on instance-triples-match.jsonld
 
-show "expectation unmet: 46 member values become 43 triples, the repeat array-value-not-repeated reports" \
+show "expectation unmet: rdfs:comment is written twice, under two names for the same property, so 45 member values become 44 triples" \
+    report_on instance-comment-twice.jsonld
+
+show "expectation not assessed: an attribute is defined twice, which node-defined-once reports" \
     report_on instance-attribute-twice.jsonld
 
 exit 0

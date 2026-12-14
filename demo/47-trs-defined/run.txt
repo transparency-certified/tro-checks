@@ -878,7 +878,7 @@ wrote tmp/instance-trs-in-both-places__trace-main.md; Tier 1 - SAFE-JSON met, Ti
 
 # Report on `instance-trs-in-both-places.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
-This candidate is expected to satisfy `Tier 6 - DEFINES-TRS` at version `trace-main`. The candidate does not meet two of the expectations in `Tier 3 - TRACE-PERMISSIBLE-JSON-LD`. A further 39 expectations were not assessed, because a tier below them, or an expectation they require, was not met.
+This candidate is expected to satisfy `Tier 6 - DEFINES-TRS` at version `trace-main`. The candidate does not meet one of the expectations in `Tier 3 - TRACE-PERMISSIBLE-JSON-LD`. A further 40 expectations were not assessed, because a tier below them, or an expectation they require, was not met.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
@@ -940,7 +940,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `value-not-null` | A member value is not `null` | ✅ met |
 | `array-value-not-repeated` | An array contains each value once | ✅ met |
 | `node-defined-once` | A node with an `@id` is defined in one place | ❌ not met |
-| `triples-match-member-values` | No member value is lost or merged when the TRO is read as RDF | ❌ not met |
+| `triples-match-member-values` | No member value is lost or merged when the TRO is read as RDF | not assessed |
 | **`Tier 4 - TROV-TERMS-AND-VALUES-VALID`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `context-and-nonempty-graph-present` | The file has a non-null `@context` and an `@graph` holding at least one node | not assessed |
@@ -1019,33 +1019,36 @@ The sections below give the status of each tier, then the status of each expecta
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
 | *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
-## Diagnostics for the 2 Unmet Expectations
+## Diagnostics for the Unmet Expectation
 ### Unmet expectation: node-defined-once
 Detailed expectation: A node with an @id is defined in one place and referred to elsewhere by its @id alone.
 Defined in version: `trace-main`
-Expectation unmet in 3 places:
+Expectation unmet in 6 places:
 |  |  |
 | --- | --- |
 | **Rule** | a node with an @id is defined in one place, and referred to by its @id elsewhere |
-| **Problem** | `@graph` 1 defines `https://trs.example.org/demo/` a second time |
+| **Problem** | `trov:wasAssembledBy` defines `https://trs.example.org/demo/`, which `@graph` 1 also defines |
+| **Where** | `/@graph/0/trov:wasAssembledBy` |
+|  |  |
+| **Rule** | a node with an @id is defined in one place, and referred to by its @id elsewhere |
+| **Problem** | `@graph` 1 defines `https://trs.example.org/demo/`, which `trov:wasAssembledBy` also defines |
 | **Where** | `/@graph/1` |
 |  |  |
 | **Rule** | a node with an @id is defined in one place, and referred to by its @id elsewhere |
-| **Problem** | `trov:hasCapability` 0 defines `https://trs.example.org/demo/capability/0` a second time |
+| **Problem** | `trov:hasCapability` 0 defines `https://trs.example.org/demo/capability/0`, which `/@graph/1/trov:hasCapability/0` also defines |
+| **Where** | `/@graph/0/trov:wasAssembledBy/trov:hasCapability/0` |
+|  |  |
+| **Rule** | a node with an @id is defined in one place, and referred to by its @id elsewhere |
+| **Problem** | `trov:hasCapability` 0 defines `https://trs.example.org/demo/capability/0`, which `/@graph/0/trov:wasAssembledBy/trov:hasCapability/0` also defines |
 | **Where** | `/@graph/1/trov:hasCapability/0` |
 |  |  |
 | **Rule** | a node with an @id is defined in one place, and referred to by its @id elsewhere |
-| **Problem** | `trov:customTerm` 0 defines `ex:CanLogAudits` a second time |
-| **Where** | `/@graph/1/trov:customTerm/0` |
-### Unmet expectation: triples-match-member-values
-Detailed expectation: No member value is lost or merged when the TRO is read as RDF.
-Defined in version: `trace-main`
-Expectation unmet in 1 place:
+| **Problem** | `trov:customTerm` 0 defines `ex:CanLogAudits`, which `/@graph/1/trov:customTerm/0` also defines |
+| **Where** | `/@graph/0/trov:wasAssembledBy/trov:customTerm/0` |
 |  |  |
-| --- | --- |
-| **Rule** | no member value is lost or merged when the TRO is read as RDF |
-| **Problem** | the document has 48 member values, which correspond to only 43 distinct triples |
-| **Where** | the document |
+| **Rule** | a node with an @id is defined in one place, and referred to by its @id elsewhere |
+| **Problem** | `trov:customTerm` 0 defines `ex:CanLogAudits`, which `/@graph/0/trov:wasAssembledBy/trov:customTerm/0` also defines |
+| **Where** | `/@graph/1/trov:customTerm/0` |
 
 ----- [7] expectation unmet at version trace-main: two TRSs are defined at the top of the @graph -----
 
@@ -1189,7 +1192,7 @@ wrote tmp/instance-two-trs-beside__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2
 
 # Report on `instance-two-trs-beside.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
-This candidate is expected to satisfy `Tier 6 - DEFINES-TRS` at version `trace-main`. The candidate does not meet two of the expectations in `Tier 3 - TRACE-PERMISSIBLE-JSON-LD`. A further 39 expectations were not assessed, because a tier below them, or an expectation they require, was not met.
+This candidate is expected to satisfy `Tier 6 - DEFINES-TRS` at version `trace-main`. The candidate does not meet one of the expectations in `Tier 3 - TRACE-PERMISSIBLE-JSON-LD`. A further 40 expectations were not assessed, because a tier below them, or an expectation they require, was not met.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
@@ -1251,7 +1254,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `value-not-null` | A member value is not `null` | ✅ met |
 | `array-value-not-repeated` | An array contains each value once | ✅ met |
 | `node-defined-once` | A node with an `@id` is defined in one place | ❌ not met |
-| `triples-match-member-values` | No member value is lost or merged when the TRO is read as RDF | ❌ not met |
+| `triples-match-member-values` | No member value is lost or merged when the TRO is read as RDF | not assessed |
 | **`Tier 4 - TROV-TERMS-AND-VALUES-VALID`  ❌ not met** |  |  |
 | Expectation | Summary | Status |
 | `context-and-nonempty-graph-present` | The file has a non-null `@context` and an `@graph` holding at least one node | not assessed |
@@ -1330,25 +1333,20 @@ The sections below give the status of each tier, then the status of each expecta
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
 | *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
-## Diagnostics for the 2 Unmet Expectations
+## Diagnostics for the Unmet Expectation
 ### Unmet expectation: node-defined-once
 Detailed expectation: A node with an @id is defined in one place and referred to elsewhere by its @id alone.
 Defined in version: `trace-main`
-Expectation unmet in 1 place:
+Expectation unmet in 2 places:
 |  |  |
 | --- | --- |
 | **Rule** | a node with an @id is defined in one place, and referred to by its @id elsewhere |
-| **Problem** | `trov:customTerm` 0 defines `ex:CanLogAudits` a second time |
-| **Where** | `/@graph/2/trov:customTerm/0` |
-### Unmet expectation: triples-match-member-values
-Detailed expectation: No member value is lost or merged when the TRO is read as RDF.
-Defined in version: `trace-main`
-Expectation unmet in 1 place:
+| **Problem** | `trov:customTerm` 0 defines `ex:CanLogAudits`, which `/@graph/2/trov:customTerm/0` also defines |
+| **Where** | `/@graph/1/trov:customTerm/0` |
 |  |  |
-| --- | --- |
-| **Rule** | no member value is lost or merged when the TRO is read as RDF |
-| **Problem** | the document has 48 member values, which correspond to only 47 distinct triples |
-| **Where** | the document |
+| **Rule** | a node with an @id is defined in one place, and referred to by its @id elsewhere |
+| **Problem** | `trov:customTerm` 0 defines `ex:CanLogAudits`, which `/@graph/1/trov:customTerm/0` also defines |
+| **Where** | `/@graph/2/trov:customTerm/0` |
 
 ----- [8] expectation unmet at version trace-main: the TRS is defined as the object of trov:wasConductedBy -----
 

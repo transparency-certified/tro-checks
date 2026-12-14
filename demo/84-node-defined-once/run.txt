@@ -396,7 +396,7 @@ wrote tmp/instance-artifact-twice.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON
 
 # Report on `instance-artifact-twice.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
-This candidate is expected to satisfy `Tier 3 - TRACE-PERMISSIBLE-JSON-LD` at version `trace-main`. The candidate does not meet two of the expectations in `Tier 3 - TRACE-PERMISSIBLE-JSON-LD`.
+This candidate is expected to satisfy `Tier 3 - TRACE-PERMISSIBLE-JSON-LD` at version `trace-main`. The candidate does not meet one of the expectations in `Tier 3 - TRACE-PERMISSIBLE-JSON-LD`. One other expectation was not assessed, because a tier below it, or an expectation it requires, was not met.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
@@ -458,7 +458,7 @@ The sections below give the status of each tier, then the status of each expecta
 | `value-not-null` | A member value is not `null` | ✅ met |
 | `array-value-not-repeated` | An array contains each value once | ✅ met |
 | `node-defined-once` | A node with an `@id` is defined in one place | ❌ not met |
-| `triples-match-member-values` | No member value is lost or merged when the TRO is read as RDF | ❌ not met |
+| `triples-match-member-values` | No member value is lost or merged when the TRO is read as RDF | not assessed |
 | *`Tier 4 - TROV-TERMS-AND-VALUES-VALID`  not claimed* |  |  |
 | Expectation | Summary | Status |
 | *`context-and-nonempty-graph-present`* | *The file has a non-null `@context` and an `@graph` holding at least one node* | *not claimed* |
@@ -537,22 +537,17 @@ The sections below give the status of each tier, then the status of each expecta
 | *`base-host-ownable`* | *The `@base` host is a domain name the minter could hold, not a reserved or documentation name* | *not claimed* |
 | *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
-## Diagnostics for the 2 Unmet Expectations
+## Diagnostics for the Unmet Expectation
 ### Unmet expectation: node-defined-once
 Detailed expectation: A node with an @id is defined in one place and referred to elsewhere by its @id alone.
 Defined in version: `trace-main`
-Expectation unmet in 1 place:
+Expectation unmet in 2 places:
 |  |  |
 | --- | --- |
 | **Rule** | a node with an @id is defined in one place, and referred to by its @id elsewhere |
-| **Problem** | `@graph` 1 defines `composition/artifact/0` a second time |
-| **Where** | `/@graph/1` |
-### Unmet expectation: triples-match-member-values
-Detailed expectation: No member value is lost or merged when the TRO is read as RDF.
-Defined in version: `trace-main`
-Expectation unmet in 1 place:
+| **Problem** | `trov:hasArtifact` 0 defines `composition/artifact/0`, which `@graph` 1 also defines |
+| **Where** | `/@graph/0/trov:hasComposition/trov:hasArtifact/0` |
 |  |  |
-| --- | --- |
-| **Rule** | no member value is lost or merged when the TRO is read as RDF |
-| **Problem** | the document has 47 member values, which correspond to only 46 distinct triples |
-| **Where** | the document |
+| **Rule** | a node with an @id is defined in one place, and referred to by its @id elsewhere |
+| **Problem** | `@graph` 1 defines `composition/artifact/0`, which `trov:hasArtifact` 0 also defines |
+| **Where** | `/@graph/1` |
