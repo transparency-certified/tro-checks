@@ -56,7 +56,7 @@ differ. A candidate can be checked under a version that has not yet been release
 </thead>
 <tbody>
 <tr><td><samp>trace&#8209;2026&#8209;04&#8209;19</samp></td><td>The first release of the TRACE Specification, tagged trace-spec-2026-04-19</td></tr>
-<tr><td><samp>trace&#8209;main</samp></td><td>The Specification as it is being developed ahead of the 0.1 release; changes frequently.</td></tr>
+<tr><td><samp>trace&#8209;main</samp></td><td>The Specification as it is being developed ahead of the 0.2 release; changes frequently.</td></tr>
 </tbody>
 </table>
 
@@ -123,9 +123,9 @@ rather than the rows below.
 <tr><th colspan="3" align="left"><br><samp>Tier&nbsp;4&nbsp;&#8209;&nbsp;TROV&#8209;TERMS&#8209;AND&#8209;VALUES&#8209;VALID</samp></th></tr>
 <tr><th align="left">Expectation</th><th align="left">What it requires</th><th align="left">Versions</th></tr>
 <tr><td nowrap><samp>context-and-nonempty-graph-present</samp></td><td>The file has a non-null <code>@context</code> and an <code>@graph</code> holding at least one node</td><td>all</td></tr>
-<tr><td nowrap><samp>core-prefixes-pinned</samp></td><td><code>trov</code> is declared and is the only prefix for a TROV namespace; <code>rdf</code>, <code>rdfs</code> and <code>schema</code> prefixes, if declared, are the standard ones</td><td>all</td></tr>
+<tr><td nowrap><samp>core-prefixes-pinned</samp></td><td><code>trov</code> is declared and is the only prefix for a TROV namespace; <code>rdf</code>, <code>rdfs</code> and <code>schema</code> prefixes, if declared, are the standard ones</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>trov-terms-known</samp></td><td>Every term with the <code>trov:</code> prefix is one TROV defines</td><td>redefined in <code>trace-main</code></td></tr>
-<tr><td nowrap><samp>trov-version-known</samp></td><td>The TRO declares, in <code>trov:vocabularyVersion</code>, a known version of TROV</td><td>all</td></tr>
+<tr><td nowrap><samp>trov-version-known</samp></td><td>The TRO declares, in <code>trov:vocabularyVersion</code>, a known version of TROV</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>trov-version-matches-prefix</samp></td><td>The TRO's <code>trov:vocabularyVersion</code> names the TROV version whose namespace the <code>trov</code> prefix maps to</td><td>from <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>trov-capabilities-predefined</samp></td><td>A capability's <code>trov:</code> type is one TROV predefines</td><td>redefined in <code>trace-main</code></td></tr>
 <tr><td nowrap><samp>trov-performance-attributes-predefined</samp></td><td>A performance attribute's <code>trov:</code> type is one TROV predefines</td><td>redefined in <code>trace-main</code></td></tr>
