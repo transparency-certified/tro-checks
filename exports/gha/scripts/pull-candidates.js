@@ -23,6 +23,8 @@ const PULL_LIST_FILE = 'pull-list.json'
 const CANDIDATES_DIRECTORY = 'candidates'
 const MANIFEST_FILE = path.join(CANDIDATES_DIRECTORY, 'manifest.json')
 const GIT_TIMEOUT_MILLISECONDS = 30000
+/** The most git may write; only ls-remote's few lines are read, but Node's 1 MB default is never relied on. */
+const GIT_OUTPUT_LIMIT = 1024 * 1024 * 1024
 
 /**
  * @typedef {object} PullListLine
@@ -82,14 +84,17 @@ function urlOf(source) {
 /**
  * @param {string[]} gitArguments
  * @param {string} [directory]
- * @returns {string|null}  what git printed, or null if it failed
+ * @returns {string|null}  what git printed, or null if git failed
+ * @throws {Error} if git could not be run, ran past its time, or wrote past its output limit
  */
 function runGit(gitArguments, directory) {
     const result = childProcess.spawnSync('git', gitArguments, {
         cwd: directory,
         encoding: 'utf8',
         timeout: GIT_TIMEOUT_MILLISECONDS,
+        maxBuffer: GIT_OUTPUT_LIMIT,
     })
+    if (result.error) throw new Error(`git ${gitArguments[0]}: ${result.error.message}`)
     if (result.status !== 0) {
         return null
     }

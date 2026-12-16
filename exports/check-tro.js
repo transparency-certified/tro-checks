@@ -31,6 +31,8 @@ const { renderReportAsMarkdown, tierLabel } = require('./render-report.js')
 
 const ASSUMED_TIER = 'STANDALONE-TRO'
 const ASSUMED_VERSION = 'trace-2026-04-19'
+/** The most a validator or count-triples may write: their reports on a large TRO pass Node's 1 MB default. */
+const CHILD_OUTPUT_LIMIT = 1024 * 1024 * 1024
 
 module.exports = {
     ASSUMED_TIER,
@@ -367,9 +369,12 @@ function makeDetermination(validator, expectation, candidatePath) {
     const childResult = childProcess.spawnSync(
         validator,
         ['--schema', expectation.definitionPath, '--instance', candidatePath, ...expectation.validatorFlags, '--json', '-'],
-        { encoding: 'utf8' }
+        { encoding: 'utf8', maxBuffer: CHILD_OUTPUT_LIMIT }
     )
 
+    if (/** @type {NodeJS.ErrnoException | undefined} */ (childResult.error)?.code === 'ENOBUFS') {
+        throw new Error(`${validator} wrote more than ${CHILD_OUTPUT_LIMIT} bytes checking ${expectation.name}`)
+    }
     if (childResult.error) throw new Error(`${validator}: ${childResult.error.message}`)
 
     let diagnostics = ''
@@ -654,7 +659,10 @@ function readByProcessor(candidate) {
     const known = processorReadings.get(candidate.path)
     if (known) return known
     const result = childProcess.spawnSync('node', [path.join(__dirname, 'count-triples.js'), candidate.path],
-        { encoding: 'utf8' })
+        { encoding: 'utf8', maxBuffer: CHILD_OUTPUT_LIMIT })
+    if (/** @type {NodeJS.ErrnoException | undefined} */ (result.error)?.code === 'ENOBUFS') {
+        throw new Error(`count-triples wrote more than ${CHILD_OUTPUT_LIMIT} bytes reading ${candidate.path}`)
+    }
     if (result.error || result.status !== 0) {
         throw new Error(`count-triples: ${result.error?.message ?? `exit status ${result.status}`}\n${result.stderr}`)
     }
