@@ -1,0 +1,18 @@
+##############################################################################
+#
+#   tro-checks  ·  demo 93: a large TRO (Tier 7 - LINKABLE-TRO)
+#
+##############################################################################
+
+----- [1] a TRO of 4000 artifacts, each with a hash that has no @id, written by make-large-tro.js -----
+
+$ node make-large-tro.js 4000 tmp/instance-large.jsonld
+wrote tmp/instance-large.jsonld: 4000 artifacts, 1612037 bytes
+
+----- [2] expectation unmet: node-ids-present, in 4000 places, reported in full -----
+
+$ report_on tmp/instance-large.jsonld
+wrote tmp/instance-large.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - USES-TROV-CORRECTLY met, Tier 5 - DEFINES-TRS met, Tier 6 - STANDALONE-TRO met, Tier 7 - LINKABLE-TRO unmet
+
+This candidate is expected to satisfy `Tier 7 - LINKABLE-TRO` at version `trace-2026-04-19`. The candidate does not meet one of the expectations in `Tier 7 - LINKABLE-TRO`.
+Expectation unmet in 4000 places:
