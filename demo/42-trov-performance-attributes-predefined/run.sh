@@ -27,7 +27,7 @@ show "expectation unmet at version trace-2026-04-19: that version predefines onl
     report_on instance-attributes-matching-capabilities.jsonld trace-2026-04-19
 
 show "expectation met at version trace-main: all seven performance attributes are predefined" \
-    report_on instance-attributes-matching-capabilities.jsonld trace-main
+    report_on instance-attributes-matching-capabilities__trace-main.jsonld trace-main
 
 show "expectation unmet at version trace-main: trov:OutputsExcluded is an attribute of a TRO, not of a performance" \
     report_on instance-tro-attribute-as-performance-attribute.jsonld trace-main

@@ -18,7 +18,7 @@ show "expectation met at version trace-main: the TRO has one arrangement, in an 
     report_on instance-arrangement-present.jsonld trace-main
 
 show "expectation unmet at version trace-main: the TRO has no trov:hasArrangement" \
-    report_on instance-arrangements-absent.jsonld trace-main
+    report_on instance-arrangements-absent__trace-main.jsonld trace-main
 
 show "expectation unmet at version trace-main: the TRO's trov:hasArrangement is an empty array" \
     report_on instance-arrangements-empty.jsonld trace-main

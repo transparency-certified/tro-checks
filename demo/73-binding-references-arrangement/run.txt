@@ -9,7 +9,7 @@
 $ report_on instance-binding-named.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -17,7 +17,7 @@ $ report_on instance-binding-named.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -272,7 +272,7 @@ The sections below give the status of each tier, then the status of each expecta
 $ report_on instance-binding-unnamed.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -280,7 +280,7 @@ $ report_on instance-binding-unnamed.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },

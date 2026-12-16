@@ -744,7 +744,7 @@ Expectation unmet in 1 place:
 $ report_on_main instance-trs-in-both-places.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -752,7 +752,7 @@ $ report_on_main instance-trs-in-both-places.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -1055,7 +1055,7 @@ Expectation unmet in 6 places:
 $ report_on_main instance-two-trs-beside.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -1063,7 +1063,7 @@ $ report_on_main instance-two-trs-beside.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -1350,10 +1350,10 @@ Expectation unmet in 2 places:
 
 ----- [8] expectation unmet at version trace-main: the TRS is defined as the object of trov:wasConductedBy -----
 
-$ report_on_main instance-trs-nested.jsonld
+$ report_on_main instance-trs-nested__trace-main.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -1361,7 +1361,7 @@ $ report_on_main instance-trs-nested.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:wasAssembledBy": {
                 "@id": "https://trs.example.org/demo/"
             },
@@ -1394,16 +1394,16 @@ $ report_on_main instance-trs-nested.jsonld
     ]
 }
 
-wrote tmp/instance-trs-nested__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met, Tier 5 - TROV-RELATIONSHIPS-VALID met, Tier 6 - DEFINES-TRS unmet
+wrote tmp/instance-trs-nested__trace-main__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met, Tier 5 - TROV-RELATIONSHIPS-VALID met, Tier 6 - DEFINES-TRS unmet
 
-# Report on `instance-trs-nested.jsonld` at version `trace-main`
+# Report on `instance-trs-nested__trace-main.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
 This candidate is expected to satisfy `Tier 6 - DEFINES-TRS` at version `trace-main`. The candidate does not meet one of the expectations in `Tier 6 - DEFINES-TRS`. A further two expectations were not assessed, because a tier below them, or an expectation they require, was not met.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
 | --- | --- | --- |
-| Candidate | `instance-trs-nested.jsonld` |  |
+| Candidate | `instance-trs-nested__trace-main.jsonld` |  |
 | Created with | not stated | the candidate |
 | Target version | `trace-main` | the `--target-version` option |
 | Target tier | `Tier 6 - DEFINES-TRS` | the `--target-tier` option |
@@ -1556,10 +1556,10 @@ Expectation unmet in 2 places:
 
 ----- [9] expectation unmet at version trace-main: the TRO refers to its TRS and nothing defines it -----
 
-$ report_on_main instance-trs-absent.jsonld
+$ report_on_main instance-trs-absent__trace-main.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -1567,7 +1567,7 @@ $ report_on_main instance-trs-absent.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:wasAssembledBy": {
                 "@id": "https://trs.example.org/demo/"
             },
@@ -1593,16 +1593,16 @@ $ report_on_main instance-trs-absent.jsonld
     ]
 }
 
-wrote tmp/instance-trs-absent__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met, Tier 5 - TROV-RELATIONSHIPS-VALID met, Tier 6 - DEFINES-TRS unmet
+wrote tmp/instance-trs-absent__trace-main__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met, Tier 5 - TROV-RELATIONSHIPS-VALID met, Tier 6 - DEFINES-TRS unmet
 
-# Report on `instance-trs-absent.jsonld` at version `trace-main`
+# Report on `instance-trs-absent__trace-main.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
 This candidate is expected to satisfy `Tier 6 - DEFINES-TRS` at version `trace-main`. The candidate does not meet one of the expectations in `Tier 6 - DEFINES-TRS`. A further two expectations were not assessed, because a tier below them, or an expectation they require, was not met.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
 | --- | --- | --- |
-| Candidate | `instance-trs-absent.jsonld` |  |
+| Candidate | `instance-trs-absent__trace-main.jsonld` |  |
 | Created with | not stated | the candidate |
 | Target version | `trace-main` | the `--target-version` option |
 | Target tier | `Tier 6 - DEFINES-TRS` | the `--target-tier` option |
@@ -1751,10 +1751,10 @@ Expectation unmet in 1 place:
 
 ----- [10] expectation met at version trace-main: the TRS is defined once, at the top of the @graph -----
 
-$ report_on_main instance-trs-top-level.jsonld
+$ report_on_main instance-trs-top-level__trace-main.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -1762,7 +1762,7 @@ $ report_on_main instance-trs-top-level.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:wasAssembledBy": {
                 "@id": "https://trs.example.org/demo/"
             },
@@ -1798,16 +1798,16 @@ $ report_on_main instance-trs-top-level.jsonld
     ]
 }
 
-wrote tmp/instance-trs-top-level__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met, Tier 5 - TROV-RELATIONSHIPS-VALID met, Tier 6 - DEFINES-TRS met
+wrote tmp/instance-trs-top-level__trace-main__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met, Tier 5 - TROV-RELATIONSHIPS-VALID met, Tier 6 - DEFINES-TRS met
 
-# Report on `instance-trs-top-level.jsonld` at version `trace-main`
+# Report on `instance-trs-top-level__trace-main.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
 This candidate is expected to satisfy `Tier 6 - DEFINES-TRS` at version `trace-main`. The candidate meets every expectation in that tier and in the five tiers below it.
 The sections below give the status of each tier, then the status of each expectation.
 ## Candidate Information
 |  |  | Declared by |
 | --- | --- | --- |
-| Candidate | `instance-trs-top-level.jsonld` |  |
+| Candidate | `instance-trs-top-level__trace-main.jsonld` |  |
 | Created with | not stated | the candidate |
 | Target version | `trace-main` | the `--target-version` option |
 | Target tier | `Tier 6 - DEFINES-TRS` | the `--target-tier` option |

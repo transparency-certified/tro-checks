@@ -385,10 +385,10 @@ Expectation unmet in 1 place:
 
 ----- [3] expectation unmet at version trace-main: trov:IncludesAllInputData is named trov:IdentifiesAllInputData there -----
 
-$ report_on instance-predefined.jsonld trace-main
+$ report_on instance-predefined__trace-main.jsonld trace-main
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -396,7 +396,7 @@ $ report_on instance-predefined.jsonld trace-main
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -466,16 +466,16 @@ $ report_on instance-predefined.jsonld trace-main
     ]
 }
 
-wrote tmp/instance-predefined__to__tier-4__of__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID unmet
+wrote tmp/instance-predefined__trace-main__to__tier-4__of__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID unmet
 
-# Report on `instance-predefined.jsonld` at version `trace-main`
+# Report on `instance-predefined__trace-main.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
 This candidate is expected to satisfy `Tier 4 - TROV-TERMS-AND-VALUES-VALID` at version `trace-main`. The candidate does not meet two of the expectations in `Tier 4 - TROV-TERMS-AND-VALUES-VALID`.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
 | --- | --- | --- |
-| Candidate | `instance-predefined.jsonld` |  |
+| Candidate | `instance-predefined__trace-main.jsonld` |  |
 | Created with | not stated | the candidate |
 | Target version | `trace-main` | the `--target-version` option |
 | Target tier | `Tier 4 - TROV-TERMS-AND-VALUES-VALID` | the `--target-tier` option |
@@ -638,7 +638,7 @@ Expectation unmet in 1 place:
 $ report_on instance-identifies-all-input-data.jsonld trace-main
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -646,7 +646,7 @@ $ report_on instance-identifies-all-input-data.jsonld trace-main
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -1126,16 +1126,16 @@ Expectation unmet in 6 places:
 
 ----- [6] expectation met at version trace-main: all six TRO attributes are predefined -----
 
-$ report_on instance-attributes-matching-capabilities.jsonld trace-main
+$ report_on instance-attributes-matching-capabilities__trace-main.jsonld trace-main
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#"
+        "trov": "https://w3id.org/trace/trov/0.2#"
     },
     "@graph": [
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:wasAssembledBy": {
                 "@id": "https://trs.example.org/demo/",
                 "@type": "trov:TrustedResearchSystem",
@@ -1214,16 +1214,16 @@ $ report_on instance-attributes-matching-capabilities.jsonld trace-main
     ]
 }
 
-wrote tmp/instance-attributes-matching-capabilities__to__tier-4__of__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met
+wrote tmp/instance-attributes-matching-capabilities__trace-main__to__tier-4__of__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met
 
-# Report on `instance-attributes-matching-capabilities.jsonld` at version `trace-main`
+# Report on `instance-attributes-matching-capabilities__trace-main.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
 This candidate is expected to satisfy `Tier 4 - TROV-TERMS-AND-VALUES-VALID` at version `trace-main`. The candidate meets every expectation in that tier and in the three tiers below it.
 The sections below give the status of each tier, then the status of each expectation.
 ## Candidate Information
 |  |  | Declared by |
 | --- | --- | --- |
-| Candidate | `instance-attributes-matching-capabilities.jsonld` |  |
+| Candidate | `instance-attributes-matching-capabilities__trace-main.jsonld` |  |
 | Created with | not stated | the candidate |
 | Target version | `trace-main` | the `--target-version` option |
 | Target tier | `Tier 4 - TROV-TERMS-AND-VALUES-VALID` | the `--target-tier` option |

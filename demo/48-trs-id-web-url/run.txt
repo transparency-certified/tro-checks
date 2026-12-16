@@ -9,7 +9,7 @@
 $ report_on instance-trs-absolute-iri.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -17,7 +17,7 @@ $ report_on instance-trs-absolute-iri.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:wasAssembledBy": {
                 "@id": "https://trs.example.org/demo/",
                 "@type": "trov:TrustedResearchSystem",
@@ -201,7 +201,7 @@ The sections below give the status of each tier, then the status of each expecta
 $ report_on instance-trs-compact-iri.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -209,7 +209,7 @@ $ report_on instance-trs-compact-iri.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:wasAssembledBy": {
                 "@id": "ex:trs",
                 "@type": "trov:TrustedResearchSystem",
@@ -404,7 +404,7 @@ Expectation unmet in 1 place:
 $ report_on instance-trs-urn.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -412,7 +412,7 @@ $ report_on instance-trs-urn.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:wasAssembledBy": {
                 "@id": "urn:example:trs/",
                 "@type": "trov:TrustedResearchSystem",
@@ -607,7 +607,7 @@ Expectation unmet in 1 place:
 $ report_on instance-trs-relative.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -615,7 +615,7 @@ $ report_on instance-trs-relative.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:wasAssembledBy": {
                 "@id": "trs",
                 "@type": "trov:TrustedResearchSystem",
@@ -810,7 +810,7 @@ Expectation unmet in 1 place:
 $ report_on instance-trs-trov.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -818,7 +818,7 @@ $ report_on instance-trs-trov.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:wasAssembledBy": {
                 "@id": "trov:TrustedResearchSystem",
                 "@type": "trov:TrustedResearchSystem",

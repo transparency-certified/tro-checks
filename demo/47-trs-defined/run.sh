@@ -44,12 +44,12 @@ show "expectation unmet at version trace-main: two TRSs are defined at the top o
     report_on_main instance-two-trs-beside.jsonld
 
 show "expectation unmet at version trace-main: the TRS is defined as the object of trov:wasConductedBy" \
-    report_on_main instance-trs-nested.jsonld
+    report_on_main instance-trs-nested__trace-main.jsonld
 
 show "expectation unmet at version trace-main: the TRO refers to its TRS and nothing defines it" \
-    report_on_main instance-trs-absent.jsonld
+    report_on_main instance-trs-absent__trace-main.jsonld
 
 show "expectation met at version trace-main: the TRS is defined once, at the top of the @graph" \
-    report_on_main instance-trs-top-level.jsonld
+    report_on_main instance-trs-top-level__trace-main.jsonld
 
 exit 0

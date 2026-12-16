@@ -33,6 +33,6 @@ show "expectation unmet at version trace-2026-04-19: hmac-sha256 is not an algor
     report_on instance-keyed-hash.jsonld trace-2026-04-19
 
 show "expectation met at version trace-main: hmac-sha256 is permitted" \
-    report_on instance-keyed-hash.jsonld trace-main
+    report_on instance-keyed-hash__trace-main.jsonld trace-main
 
 exit 0

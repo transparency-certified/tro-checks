@@ -1,6 +1,6 @@
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },

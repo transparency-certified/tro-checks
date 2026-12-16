@@ -14,10 +14,10 @@ report_on() {
 
 title "tro-checks  ·  demo 78: trov-version-matches-prefix (Tier 4 - TROV-TERMS-AND-VALUES-VALID)"
 
-show "expectation met: the TRO declares version 0.1 and the trov prefix maps to the 0.1 namespace" \
-    report_on instance-version-0.1.jsonld
-
-show "not assessed: version 0.2 is not a known version of TROV, so trov-version-known fails first" \
+show "expectation met: the TRO declares version 0.2 and the trov prefix maps to the 0.2 namespace" \
     report_on instance-version-0.2.jsonld
+
+show "not assessed: version 0.1 is not a known version of TROV under trace-main, so trov-version-known fails first" \
+    report_on instance-version-0.1.jsonld
 
 exit 0

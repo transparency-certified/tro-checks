@@ -9,7 +9,7 @@
 $ report_on instance-triples-match.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -17,7 +17,7 @@ $ report_on instance-triples-match.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -272,7 +272,7 @@ The sections below give the status of each tier, then the status of each expecta
 $ report_on instance-comment-twice.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -282,7 +282,7 @@ $ report_on instance-comment-twice.jsonld
             "@type": "trov:TransparentResearchObject",
             "rdfs:comment": "A TRO with one comment, written twice.",
             "http://www.w3.org/2000/01/rdf-schema#comment": "A TRO with one comment, written twice.",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -547,7 +547,7 @@ Expectation unmet in 1 place:
 $ report_on instance-attribute-twice.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -555,7 +555,7 @@ $ report_on instance-attribute-twice.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },

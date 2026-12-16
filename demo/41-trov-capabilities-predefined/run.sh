@@ -27,6 +27,6 @@ show "expectation met at version trace-2026-04-19: that version predefines all f
     report_on instance-overlapping-capabilities.jsonld trace-2026-04-19
 
 show "expectation unmet at version trace-main: none of the four is predefined, each overlapping one that is" \
-    report_on instance-overlapping-capabilities.jsonld trace-main
+    report_on instance-overlapping-capabilities__trace-main.jsonld trace-main
 
 exit 0

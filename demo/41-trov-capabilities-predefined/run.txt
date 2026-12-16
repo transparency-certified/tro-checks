@@ -524,16 +524,16 @@ The sections below give the status of each tier, then the status of each expecta
 
 ----- [4] expectation unmet at version trace-main: none of the four is predefined, each overlapping one that is -----
 
-$ report_on instance-overlapping-capabilities.jsonld trace-main
+$ report_on instance-overlapping-capabilities__trace-main.jsonld trace-main
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#"
+        "trov": "https://w3id.org/trace/trov/0.2#"
     },
     "@graph": [
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:wasAssembledBy": {
                 "@id": "https://trs.example.org/demo/",
                 "@type": "trov:TrustedResearchSystem",
@@ -560,16 +560,16 @@ $ report_on instance-overlapping-capabilities.jsonld trace-main
     ]
 }
 
-wrote tmp/instance-overlapping-capabilities__to__tier-4__of__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID unmet
+wrote tmp/instance-overlapping-capabilities__trace-main__to__tier-4__of__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID unmet
 
-# Report on `instance-overlapping-capabilities.jsonld` at version `trace-main`
+# Report on `instance-overlapping-capabilities__trace-main.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
 This candidate is expected to satisfy `Tier 4 - TROV-TERMS-AND-VALUES-VALID` at version `trace-main`. The candidate does not meet two of the expectations in `Tier 4 - TROV-TERMS-AND-VALUES-VALID`.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
 | --- | --- | --- |
-| Candidate | `instance-overlapping-capabilities.jsonld` |  |
+| Candidate | `instance-overlapping-capabilities__trace-main.jsonld` |  |
 | Created with | not stated | the candidate |
 | Target version | `trace-main` | the `--target-version` option |
 | Target tier | `Tier 4 - TROV-TERMS-AND-VALUES-VALID` | the `--target-tier` option |

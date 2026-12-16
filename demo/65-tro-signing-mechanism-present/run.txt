@@ -9,7 +9,7 @@
 $ report_on instance-mechanism-named.jsonld trace-main
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -17,7 +17,7 @@ $ report_on instance-mechanism-named.jsonld trace-main
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -239,10 +239,10 @@ The sections below give the status of each tier, then the status of each expecta
 
 ----- [2] expectation unmet at version trace-main: the TRO names no signing mechanism -----
 
-$ report_on instance-mechanism-absent.jsonld trace-main
+$ report_on instance-mechanism-absent__trace-main.jsonld trace-main
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -250,7 +250,7 @@ $ report_on instance-mechanism-absent.jsonld trace-main
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:wasAssembledBy": {
                 "@id": "https://trs.example.org/demo/",
                 "@type": "trov:TrustedResearchSystem",
@@ -321,16 +321,16 @@ $ report_on instance-mechanism-absent.jsonld trace-main
     ]
 }
 
-wrote tmp/instance-mechanism-absent__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met, Tier 5 - TROV-RELATIONSHIPS-VALID met, Tier 6 - DEFINES-TRS met, Tier 7 - STANDALONE-TRO unmet
+wrote tmp/instance-mechanism-absent__trace-main__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met, Tier 5 - TROV-RELATIONSHIPS-VALID met, Tier 6 - DEFINES-TRS met, Tier 7 - STANDALONE-TRO unmet
 
-# Report on `instance-mechanism-absent.jsonld` at version `trace-main`
+# Report on `instance-mechanism-absent__trace-main.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
 This candidate is expected to satisfy `Tier 7 - STANDALONE-TRO` at version `trace-main`. The candidate does not meet one of the expectations in `Tier 7 - STANDALONE-TRO`.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
 | --- | --- | --- |
-| Candidate | `instance-mechanism-absent.jsonld` |  |
+| Candidate | `instance-mechanism-absent__trace-main.jsonld` |  |
 | Created with | not stated | the candidate |
 | Target version | `trace-main` | the `--target-version` option |
 | Target tier | `Tier 7 - STANDALONE-TRO` | the `--target-tier` option |
@@ -475,7 +475,7 @@ Expectation unmet in 1 place:
 | --- | --- |
 | **Rule** | a TRO names the mechanism it is signed with, in trov:signingMechanism |
 | **Problem** | `@graph` 0 is missing the required member `trov:signingMechanism` |
-| **Found** | `{"@id":"tro","@type":"trov:TransparentResearchObject","trov:vocabularyVersion":"0.1","trov:wasAssembledBy":{…},…}` |
+| **Found** | `{"@id":"tro","@type":"trov:TransparentResearchObject","trov:vocabularyVersion":"0.2","trov:wasAssembledBy":{…},…}` |
 | **Where** | `/@graph/0` |
 
 ----- [3] no such expectation at version trace-2026-04-19: the same TRO meets the tier -----

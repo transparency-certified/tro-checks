@@ -9,14 +9,14 @@
 $ report_on instance-times-zoned.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "schema": "https://schema.org/"
     },
     "@graph": [
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "schema:name": "Example TRO",
             "schema:description": "A declaration for the demos",
             "schema:dateCreated": "2026-09-17T18:00:00Z",
@@ -219,14 +219,14 @@ The sections below give the status of each tier, then the status of each expecta
 $ report_on instance-time-with-offset.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "schema": "https://schema.org/"
     },
     "@graph": [
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "schema:name": "Example TRO",
             "schema:description": "A declaration for the demos",
             "schema:dateCreated": "2026-09-17T18:00:00Z",
@@ -429,14 +429,14 @@ The sections below give the status of each tier, then the status of each expecta
 $ report_on instance-date-created-date-only.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "schema": "https://schema.org/"
     },
     "@graph": [
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "schema:name": "Example TRO",
             "schema:description": "A declaration for the demos",
             "schema:dateCreated": "2026-09-17",
@@ -639,14 +639,14 @@ The sections below give the status of each tier, then the status of each expecta
 $ report_on instance-date-created-unzoned.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "schema": "https://schema.org/"
     },
     "@graph": [
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "schema:name": "Example TRO",
             "schema:description": "A declaration for the demos",
             "schema:dateCreated": "2026-09-17T18:00:00",
@@ -860,14 +860,14 @@ Expectation unmet in 1 place:
 $ report_on instance-time-unzoned.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "schema": "https://schema.org/"
     },
     "@graph": [
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "schema:name": "Example TRO",
             "schema:description": "A declaration for the demos",
             "schema:dateCreated": "2026-09-17T18:00:00Z",

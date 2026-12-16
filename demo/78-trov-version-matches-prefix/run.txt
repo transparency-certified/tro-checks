@@ -4,12 +4,12 @@
 #
 ##############################################################################
 
------ [1] expectation met: the TRO declares version 0.1 and the trov prefix maps to the 0.1 namespace -----
+----- [1] expectation met: the TRO declares version 0.2 and the trov prefix maps to the 0.2 namespace -----
 
-$ report_on instance-version-0.1.jsonld
+$ report_on instance-version-0.2.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -17,7 +17,7 @@ $ report_on instance-version-0.1.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -121,16 +121,16 @@ $ report_on instance-version-0.1.jsonld
     ]
 }
 
-wrote tmp/instance-version-0.1.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met
+wrote tmp/instance-version-0.2.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met
 
-# Report on `instance-version-0.1.jsonld` at version `trace-main`
+# Report on `instance-version-0.2.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
 This candidate is expected to satisfy `Tier 4 - TROV-TERMS-AND-VALUES-VALID` at version `trace-main`. The candidate meets every expectation in that tier and in the three tiers below it.
 The sections below give the status of each tier, then the status of each expectation.
 ## Candidate Information
 |  |  | Declared by |
 | --- | --- | --- |
-| Candidate | `instance-version-0.1.jsonld` |  |
+| Candidate | `instance-version-0.2.jsonld` |  |
 | Created with | not stated | the candidate |
 | Target version | `trace-main` | the `--target-version` option |
 | Target tier | `Tier 4 - TROV-TERMS-AND-VALUES-VALID` | the `--target-tier` option |
@@ -267,12 +267,12 @@ The sections below give the status of each tier, then the status of each expecta
 | *`node-ids-present`* | *Every node has an explicit `@id`* | *not claimed* |
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 
------ [2] not assessed: version 0.2 is not a known version of TROV, so trov-version-known fails first -----
+----- [2] not assessed: version 0.1 is not a known version of TROV under trace-main, so trov-version-known fails first -----
 
-$ report_on instance-version-0.2.jsonld
+$ report_on instance-version-0.1.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -280,7 +280,7 @@ $ report_on instance-version-0.2.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.2",
+            "trov:vocabularyVersion": "0.1",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -384,16 +384,16 @@ $ report_on instance-version-0.2.jsonld
     ]
 }
 
-wrote tmp/instance-version-0.2.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID unmet
+wrote tmp/instance-version-0.1.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID unmet
 
-# Report on `instance-version-0.2.jsonld` at version `trace-main`
+# Report on `instance-version-0.1.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
 This candidate is expected to satisfy `Tier 4 - TROV-TERMS-AND-VALUES-VALID` at version `trace-main`. The candidate does not meet one of the expectations in `Tier 4 - TROV-TERMS-AND-VALUES-VALID`. One other expectation was not assessed, because a tier below it, or an expectation it requires, was not met.
 The sections below give the status of each tier, then the status of each expectation, then, for each expectation not met, what was found, where in the candidate, and why it does not meet the expectation.
 ## Candidate Information
 |  |  | Declared by |
 | --- | --- | --- |
-| Candidate | `instance-version-0.2.jsonld` |  |
+| Candidate | `instance-version-0.1.jsonld` |  |
 | Created with | not stated | the candidate |
 | Target version | `trace-main` | the `--target-version` option |
 | Target tier | `Tier 4 - TROV-TERMS-AND-VALUES-VALID` | the `--target-tier` option |
@@ -531,12 +531,12 @@ The sections below give the status of each tier, then the status of each expecta
 | *`blank-node-ids-absent`* | *No `@id` is a blank node identifier* | *not claimed* |
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: trov-version-known
-Detailed expectation: The TRO has a trov:vocabularyVersion, a string naming a known version of TROV: 0.1.
-Defined in version: `trace-2026-04-19`
+Detailed expectation: The TRO has a trov:vocabularyVersion, a string naming a known version of TROV: 0.2.
+Defined in version: `trace-main`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
 | **Rule** | a TRO declares a known version of TROV |
-| **Problem** | `0.2` is not the allowed value |
-| **Found** | `"0.2"` |
+| **Problem** | `0.1` is not the allowed value |
+| **Found** | `"0.1"` |
 | **Where** | `/@graph/0/trov:vocabularyVersion` |

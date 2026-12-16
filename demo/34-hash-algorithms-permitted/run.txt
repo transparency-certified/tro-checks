@@ -790,16 +790,16 @@ Expectation unmet in 1 place:
 
 ----- [6] expectation met at version trace-main: hmac-sha256 is permitted -----
 
-$ report_on instance-keyed-hash.jsonld trace-main
+$ report_on instance-keyed-hash__trace-main.jsonld trace-main
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#"
+        "trov": "https://w3id.org/trace/trov/0.2#"
     },
     "@graph": [
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:wasAssembledBy": {
                 "@id": "https://trs.example.org/demo/",
                 "@type": "trov:TrustedResearchSystem"
@@ -836,16 +836,16 @@ $ report_on instance-keyed-hash.jsonld trace-main
     ]
 }
 
-wrote tmp/instance-keyed-hash__to__tier-4__of__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met
+wrote tmp/instance-keyed-hash__trace-main__to__tier-4__of__trace-main.md; Tier 1 - SAFE-JSON met, Tier 2 - SAFE-JSON-LD met, Tier 3 - TRACE-PERMISSIBLE-JSON-LD met, Tier 4 - TROV-TERMS-AND-VALUES-VALID met
 
-# Report on `instance-keyed-hash.jsonld` at version `trace-main`
+# Report on `instance-keyed-hash__trace-main.jsonld` at version `trace-main`
 This report was written by `tro-checks`, which checks a TRO declaration against the requirements of the TRACE Specification.
 This candidate is expected to satisfy `Tier 4 - TROV-TERMS-AND-VALUES-VALID` at version `trace-main`. The candidate meets every expectation in that tier and in the three tiers below it.
 The sections below give the status of each tier, then the status of each expectation.
 ## Candidate Information
 |  |  | Declared by |
 | --- | --- | --- |
-| Candidate | `instance-keyed-hash.jsonld` |  |
+| Candidate | `instance-keyed-hash__trace-main.jsonld` |  |
 | Created with | not stated | the candidate |
 | Target version | `trace-main` | the `--target-version` option |
 | Target tier | `Tier 4 - TROV-TERMS-AND-VALUES-VALID` | the `--target-tier` option |

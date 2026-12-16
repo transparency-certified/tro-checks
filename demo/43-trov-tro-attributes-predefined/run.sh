@@ -24,7 +24,7 @@ show "expectation unmet: a TRO attribute is typed trov:InternetIsolation, a perf
     report_on instance-performance-attribute-as-tro-attribute.jsonld
 
 show "expectation unmet at version trace-main: trov:IncludesAllInputData is named trov:IdentifiesAllInputData there" \
-    report_on instance-predefined.jsonld trace-main
+    report_on instance-predefined__trace-main.jsonld trace-main
 
 show "expectation met at version trace-main: the TRO attribute is trov:IdentifiesAllInputData" \
     report_on instance-identifies-all-input-data.jsonld trace-main
@@ -33,6 +33,6 @@ show "expectation unmet at version trace-2026-04-19: that version predefines non
     report_on instance-attributes-matching-capabilities.jsonld trace-2026-04-19
 
 show "expectation met at version trace-main: all six TRO attributes are predefined" \
-    report_on instance-attributes-matching-capabilities.jsonld trace-main
+    report_on instance-attributes-matching-capabilities__trace-main.jsonld trace-main
 
 exit 0

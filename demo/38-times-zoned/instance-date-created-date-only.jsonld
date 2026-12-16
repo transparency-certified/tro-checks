@@ -1,13 +1,13 @@
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "schema": "https://schema.org/"
     },
     "@graph": [
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "schema:name": "Example TRO",
             "schema:description": "A declaration for the demos",
             "schema:dateCreated": "2026-09-17",

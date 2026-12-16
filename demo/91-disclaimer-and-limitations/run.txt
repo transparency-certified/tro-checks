@@ -9,7 +9,7 @@
 $ report_on instance-disclaimer-and-limitations.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#",
         "schema": "https://schema.org/"
@@ -18,7 +18,7 @@ $ report_on instance-disclaimer-and-limitations.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -281,7 +281,7 @@ The sections below give the status of each tier, then the status of each expecta
 $ report_on instance-one-limitation.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#",
         "schema": "https://schema.org/"
@@ -290,7 +290,7 @@ $ report_on instance-one-limitation.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -552,7 +552,7 @@ The sections below give the status of each tier, then the status of each expecta
 $ report_on instance-limitation-string.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#",
         "schema": "https://schema.org/"
@@ -561,7 +561,7 @@ $ report_on instance-limitation-string.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -842,7 +842,7 @@ Expectation unmet in 1 place:
 $ report_on instance-disclaimer-array.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#",
         "schema": "https://schema.org/"
@@ -851,7 +851,7 @@ $ report_on instance-disclaimer-array.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -1137,7 +1137,7 @@ Expectation unmet in 1 place:
 $ report_on instance-disclaimer-on-trp.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#",
         "schema": "https://schema.org/"
@@ -1146,7 +1146,7 @@ $ report_on instance-disclaimer-on-trp.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -1421,7 +1421,7 @@ Expectation unmet in 1 place:
 $ report_on instance-limitation-on-tro.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#",
         "schema": "https://schema.org/"
@@ -1430,7 +1430,7 @@ $ report_on instance-limitation-on-tro.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -1699,7 +1699,7 @@ Expectation unmet in 1 place:
 | --- | --- |
 | **Rule** | only the TRS has a trov:limitation |
 | **Problem** | `trov:limitation` is permissible only as a property of the TRS |
-| **Found** | `{"@id":"tro","@type":"trov:TransparentResearchObject","trov:vocabularyVersion":"0.1","trov:signingMechanism":{…},…}` |
+| **Found** | `{"@id":"tro","@type":"trov:TransparentResearchObject","trov:vocabularyVersion":"0.2","trov:signingMechanism":{…},…}` |
 | **Where** | `/@graph/0` |
 
 ----- [7] expectation unmet: one limitation is a number, not a string --------
@@ -1707,7 +1707,7 @@ Expectation unmet in 1 place:
 $ report_on instance-limitation-number.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#",
         "schema": "https://schema.org/"
@@ -1716,7 +1716,7 @@ $ report_on instance-limitation-number.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },

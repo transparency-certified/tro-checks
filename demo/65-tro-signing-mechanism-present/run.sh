@@ -18,7 +18,7 @@ show "expectation met at version trace-main: the TRO names trov:X509CMSSigning a
     report_on instance-mechanism-named.jsonld trace-main
 
 show "expectation unmet at version trace-main: the TRO names no signing mechanism" \
-    report_on instance-mechanism-absent.jsonld trace-main
+    report_on instance-mechanism-absent__trace-main.jsonld trace-main
 
 show "no such expectation at version trace-2026-04-19: the same TRO meets the tier" \
     report_on instance-mechanism-absent.jsonld trace-2026-04-19

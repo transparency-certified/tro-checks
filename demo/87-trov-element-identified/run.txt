@@ -9,7 +9,7 @@
 $ report_on instance-elements-identified.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -17,7 +17,7 @@ $ report_on instance-elements-identified.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -272,7 +272,7 @@ The sections below give the status of each tier, then the status of each expecta
 $ report_on instance-artifact-without-id.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -280,7 +280,7 @@ $ report_on instance-artifact-without-id.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -546,7 +546,7 @@ Expectation unmet in 1 place:
 $ report_on instance-artifact-location-bare.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
@@ -554,7 +554,7 @@ $ report_on instance-artifact-location-bare.jsonld
         {
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -828,14 +828,14 @@ Expectation unmet in 1 place:
 $ report_on instance-tro-without-id.jsonld
 {
     "@context": {
-        "trov": "https://w3id.org/trace/trov/0.1#",
+        "trov": "https://w3id.org/trace/trov/0.2#",
         "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
         "ex": "https://example.org/terms#"
     },
     "@graph": [
         {
             "@type": "trov:TransparentResearchObject",
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": {
                 "@id": "trov:X509CMSSigning"
             },
@@ -1093,5 +1093,5 @@ Expectation unmet in 1 place:
 | --- | --- |
 | **Rule** | a TROV element has an @id |
 | **Problem** | `@graph` 0 is missing the required member `@id` |
-| **Found** | `{"@type":"trov:TransparentResearchObject","trov:vocabularyVersion":"0.1","trov:signingMechanism":{…},…}` |
+| **Found** | `{"@type":"trov:TransparentResearchObject","trov:vocabularyVersion":"0.2","trov:signingMechanism":{…},…}` |
 | **Where** | `/@graph/0` |
