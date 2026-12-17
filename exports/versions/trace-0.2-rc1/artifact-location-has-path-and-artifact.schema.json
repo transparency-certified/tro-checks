@@ -1,0 +1,24 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/0.2-rc1/artifact-location-has-path-and-artifact.schema.json",
+    "title": "Artifact location has path and artifact",
+    "description": "An artifact location, a member of an arrangement's trov:hasArtifactLocation, has trov:path and trov:artifact.",
+    "summary": "An artifact location has a `trov:path` and a `trov:artifact`",
+    "requires": ["core-prefixes-pinned"],
+    "type": "object",
+    "properties": { "@graph": { "$ref": "#/$defs/sweep" } },
+    "$defs": {
+        "sweep": {
+            "properties": {
+                "trov:hasArtifactLocation": { "allOf": [{ "$ref": "#/$defs/artifact-location" }, { "$ref": "#/$defs/sweep" }] }
+            },
+            "additionalProperties": { "$ref": "#/$defs/sweep" },
+            "items": { "$ref": "#/$defs/sweep" }
+        },
+        "artifact-location": {
+            "required": ["trov:path", "trov:artifact"],
+            "errorMessage": { "required": "an artifact location has a trov:path and a trov:artifact" },
+            "items": { "$ref": "#/$defs/artifact-location" }
+        }
+    }
+}

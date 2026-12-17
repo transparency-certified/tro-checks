@@ -1,0 +1,67 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/0.2-rc1/procedure-subject-is-trp.schema.json",
+    "title": "Procedure subject is TRP",
+    "description": "Only a TRP has a trov:procedure.",
+    "summary": "Only a TRP has a `trov:procedure`",
+    "requires": [
+        "core-prefixes-pinned"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "items": {
+                "$ref": "#/$defs/top"
+            }
+        }
+    },
+    "$defs": {
+        "top": {
+            "$ref": "#/$defs/sweep"
+        },
+        "sweep": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "not": {
+                    "required": [
+                        "trov:procedure"
+                    ],
+                    "$comment": "a TRP"
+                },
+                "errorMessage": {
+                    "not": "only a TRP has a trov:procedure"
+                }
+            },
+            "properties": {
+                "trov:hasPerformance": {
+                    "items": {
+                        "$ref": "#/$defs/home"
+                    }
+                }
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/sweep"
+            },
+            "items": {
+                "$ref": "#/$defs/sweep"
+            }
+        },
+        "home": {
+            "properties": {
+                "trov:hasPerformance": {
+                    "items": {
+                        "$ref": "#/$defs/home"
+                    }
+                }
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/sweep"
+            },
+            "items": {
+                "$ref": "#/$defs/home"
+            }
+        }
+    }
+}

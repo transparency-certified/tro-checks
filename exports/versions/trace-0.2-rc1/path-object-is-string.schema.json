@@ -1,0 +1,44 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/0.2-rc1/path-object-is-string.schema.json",
+    "title": "Path object is string",
+    "description": "The value of a trov:path is a string.",
+    "summary": "The value of a `trov:path` is a string",
+    "requires": [
+        "core-prefixes-pinned"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "$ref": "#/$defs/sweep"
+        }
+    },
+    "$defs": {
+        "sweep": {
+            "properties": {
+                "trov:path": {
+                    "allOf": [
+                        {
+                            "$ref": "#/$defs/value"
+                        },
+                        {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    ]
+                }
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/sweep"
+            },
+            "items": {
+                "$ref": "#/$defs/sweep"
+            }
+        },
+        "value": {
+            "type": "string",
+            "errorMessage": {
+                "type": "the value of a trov:path is a string"
+            }
+        }
+    }
+}

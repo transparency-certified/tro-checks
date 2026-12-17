@@ -1,0 +1,32 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/0.2-rc1/multivalued-property-in-array.schema.json",
+    "title": "Multivalued property in array",
+    "description": "A property that can hold several values is written as an array, even when it holds one.",
+    "summary": "A property that can hold several values is written as an array, even when it holds one",
+    "requires": ["core-prefixes-pinned"],
+    "type": "object",
+    "properties": { "@graph": { "$ref": "#/$defs/sweep" } },
+    "$defs": {
+        "sweep": {
+            "properties": {
+                "trov:hasPerformance": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasAttribute": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasCapability": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasOperatingProcedure": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:limitation": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:customTerm": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasArtifactLocation": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] },
+                "trov:hasPerformanceAttribute": { "allOf": [{ "$ref": "#/$defs/listed" }, { "$ref": "#/$defs/sweep" }] }
+            },
+            "additionalProperties": { "$ref": "#/$defs/sweep" },
+            "items": { "$ref": "#/$defs/sweep" }
+        },
+        "listed": {
+            "type": "array",
+            "errorMessage": {
+                "type": "a property that can hold several values is written as an array, even when it holds one"
+            }
+        }
+    }
+}

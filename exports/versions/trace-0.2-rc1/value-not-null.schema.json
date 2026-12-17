@@ -1,0 +1,18 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/0.2-rc1/value-not-null.schema.json",
+    "title": "Value not null",
+    "description": "No member outside the @context has the value null.",
+    "summary": "A member value is not `null`",
+    "requires": ["disallowed-node-keywords-absent"],
+    "type": "object",
+    "properties": { "@graph": { "$ref": "#/$defs/value" } },
+    "$defs": {
+        "value": {
+            "not": { "type": "null" },
+            "errorMessage": { "not": "a member value is not null" },
+            "additionalProperties": { "$ref": "#/$defs/value" },
+            "items": { "$ref": "#/$defs/value" }
+        }
+    }
+}

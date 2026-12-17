@@ -16,6 +16,7 @@ on:
         type: choice
         options:
           - trace-main
+          - trace-0.2-rc1
           - trace-2026-04-19
       target-tier:
         description: The tier to check it for

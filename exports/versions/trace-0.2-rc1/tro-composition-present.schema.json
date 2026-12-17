@@ -1,0 +1,47 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/0.2-rc1/tro-composition-present.schema.json",
+    "title": "TRO composition present",
+    "description": "The TRO has a trov:hasComposition, whose value is its artifact composition.",
+    "summary": "The TRO has a composition",
+    "requires": [
+        "tro-top-level-in-graph"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "type": "array",
+            "items": {
+                "if": {
+                    "type": "object",
+                    "required": [
+                        "@type"
+                    ],
+                    "properties": {
+                        "@type": {
+                            "anyOf": [
+                                {
+                                    "const": "trov:TransparentResearchObject"
+                                },
+                                {
+                                    "type": "array",
+                                    "contains": {
+                                        "const": "trov:TransparentResearchObject"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                "then": {
+                    "required": [
+                        "trov:hasComposition"
+                    ],
+                    "errorMessage": {
+                        "required": "a TRO has a trov:hasComposition"
+                    }
+                }
+            }
+        }
+    }
+}

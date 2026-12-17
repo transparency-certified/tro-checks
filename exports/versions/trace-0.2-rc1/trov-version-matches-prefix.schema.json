@@ -1,0 +1,57 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/0.2-rc1/trov-version-matches-prefix.schema.json",
+    "title": "TROV version matches prefix",
+    "description": "The TRO's trov:vocabularyVersion names the TROV version whose namespace the trov prefix maps to.",
+    "summary": "The TRO's `trov:vocabularyVersion` names the TROV version whose namespace the `trov` prefix maps to",
+    "requires": ["trov-version-known"],
+    "type": "object",
+    "if": {
+        "required": ["@context"],
+        "properties": {
+            "@context": {
+                "anyOf": [
+                    { "$ref": "#/$defs/trovPrefix0.2" },
+                    { "type": "array", "contains": { "$ref": "#/$defs/trovPrefix0.2" } }
+                ]
+            }
+        }
+    },
+    "then": {
+        "properties": {
+            "@graph": {
+                "items": {
+                    "if": {
+                        "type": "object",
+                        "required": ["@type"],
+                        "properties": {
+                            "@type": {
+                                "anyOf": [
+                                    { "const": "trov:TransparentResearchObject" },
+                                    { "type": "array", "contains": { "const": "trov:TransparentResearchObject" } }
+                                ]
+                            }
+                        }
+                    },
+                    "then": {
+                        "properties": {
+                            "trov:vocabularyVersion": {
+                                "const": "0.2",
+                                "errorMessage": {
+                                    "const": "a TRO's trov:vocabularyVersion matches the version in its trov prefix"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "$defs": {
+        "trovPrefix0.2": {
+            "type": "object",
+            "required": ["trov"],
+            "properties": { "trov": { "const": "https://w3id.org/trace/trov/0.2#" } }
+        }
+    }
+}

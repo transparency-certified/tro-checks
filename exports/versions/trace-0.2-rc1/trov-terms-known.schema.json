@@ -1,0 +1,144 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/0.2-rc1/trov-terms-known.schema.json",
+    "title": "TROV terms known",
+    "description": "Where a property name or a string value uses the trov: prefix, it is a term TROV defines.",
+    "summary": "Every term with the `trov:` prefix is one TROV defines",
+    "requires": [
+        "core-prefixes-pinned"
+    ],
+    "$defs": {
+        "knownTrovTerm": {
+            "$comment": "Most terms are transcribed from the published Vocabulary Reference. trov:TRSCapabilityType and trov:TRPAttributeType are prescribed by the published Extension Guide and used in the Declaration Format; trov:SigningMechanism, trov:GPGSigning and trov:X509CMSSigning were announced separately; trov:OperatingProcedure, trov:hasOperatingProcedure, trov:procedure and trov:command were agreed on trace-specification issue #36 (2026-12-13); trov:disclaimer and trov:limitation come from issue #37. The performance and TRO attributes other than trov:InternetIsolation, trov:InternetAccessRecording and trov:IdentifiesAllInputData have the names tro-utils gives them.",
+            "if": {
+                "type": "string",
+                "pattern": "^trov:"
+            },
+            "then": {
+                "enum": [
+                    "trov:AllInputDataIncludedInTROPackage",
+                    "trov:ArrangementBinding",
+                    "trov:ArtifactArrangement",
+                    "trov:ArtifactCollection",
+                    "trov:ArtifactComposition",
+                    "trov:ArtifactLocation",
+                    "trov:CanEnforceCapabilitiesTechnically",
+                    "trov:CanEnsureCodeIncludedInTROPackage",
+                    "trov:CanEnsureInputDataIncludedInTROPackage",
+                    "trov:CanEnsureInputDataPersistsAfterRun",
+                    "trov:CanEnsureOutputDataIncludedInTROPackage",
+                    "trov:CanExcludeInputs",
+                    "trov:CanExcludeOutputs",
+                    "trov:CanIsolateEnvironment",
+                    "trov:CanPreventAuthorIntervention",
+                    "trov:CanProvideInternetIsolation",
+                    "trov:CanRecordInternetAccess",
+                    "trov:CanRecordSoftwareEnvironment",
+                    "trov:CanRequireInputDataLocalBeforeRun",
+                    "trov:CapabilitiesTechnicallyEnforced",
+                    "trov:CodeIncludedInTROPackage",
+                    "trov:CompositionFingerprint",
+                    "trov:EnvironmentIsolation",
+                    "trov:GPGSigning",
+                    "trov:IdentifiesAllInputData",
+                    "trov:InputDataPersistedAfterRun",
+                    "trov:InputsExcluded",
+                    "trov:InternetAccessRecording",
+                    "trov:InternetIsolation",
+                    "trov:NonInteractiveExecution",
+                    "trov:OperatingProcedure",
+                    "trov:OutputDataIncludedInTROPackage",
+                    "trov:OutputsExcluded",
+                    "trov:RequiredInputDataLocalBeforeRun",
+                    "trov:ResearchArtifact",
+                    "trov:SigningMechanism",
+                    "trov:SoftwareEnvironmentRecorded",
+                    "trov:TREAttribute",
+                    "trov:TROAttribute",
+                    "trov:TRPAttribute",
+                    "trov:TRPAttributeType",
+                    "trov:TRSAttribute",
+                    "trov:TRSCapability",
+                    "trov:TRSCapabilityType",
+                    "trov:TRSPolicy",
+                    "trov:TimeStampingAuthority",
+                    "trov:TransparentResearchObject",
+                    "trov:TrustedResearchElement",
+                    "trov:TrustedResearchPerformance",
+                    "trov:TrustedResearchSystem",
+                    "trov:X509CMSSigning",
+                    "trov:accessedArrangement",
+                    "trov:arrangement",
+                    "trov:artifact",
+                    "trov:boundTo",
+                    "trov:command",
+                    "trov:contributedToArrangement",
+                    "trov:createdWith",
+                    "trov:customTerm",
+                    "trov:disclaimer",
+                    "trov:endedAtTime",
+                    "trov:hasArrangement",
+                    "trov:hasArtifact",
+                    "trov:hasArtifactLocation",
+                    "trov:hasAttribute",
+                    "trov:hasCapability",
+                    "trov:hasComposition",
+                    "trov:hasFingerprint",
+                    "trov:hasOperatingProcedure",
+                    "trov:hasPerformance",
+                    "trov:hasPerformanceAttribute",
+                    "trov:hasPolicy",
+                    "trov:hash",
+                    "trov:hashAlgorithm",
+                    "trov:hashKeyId",
+                    "trov:hashValue",
+                    "trov:limitation",
+                    "trov:mimeType",
+                    "trov:path",
+                    "trov:procedure",
+                    "trov:publicKey",
+                    "trov:signingMechanism",
+                    "trov:startedAtTime",
+                    "trov:vocabularyVersion",
+                    "trov:warrantedBy",
+                    "trov:wasAssembledBy",
+                    "trov:wasConductedBy",
+                    "trov:wasTimestampedBy"
+                ],
+                "errorMessage": {
+                    "enum": "a term with the trov: prefix is one TROV defines"
+                }
+            }
+        },
+        "node": {
+            "if": {
+                "type": "object"
+            },
+            "then": {
+                "propertyNames": {
+                    "$ref": "#/$defs/knownTrovTerm"
+                },
+                "properties": {
+                    "@context": true
+                },
+                "additionalProperties": {
+                    "$ref": "#/$defs/node"
+                }
+            },
+            "else": {
+                "if": {
+                    "type": "array"
+                },
+                "then": {
+                    "items": {
+                        "$ref": "#/$defs/node"
+                    }
+                },
+                "else": {
+                    "$ref": "#/$defs/knownTrovTerm"
+                }
+            }
+        }
+    },
+    "$ref": "#/$defs/node"
+}

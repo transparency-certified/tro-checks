@@ -5,6 +5,11 @@
         "description": "The first release of the TRACE Specification, tagged trace-spec-2026-04-19"
     },
     {
+        "id": "trace-0.2-rc1",
+        "urlForm": "0.2-rc1",
+        "description": "Release candidate 1 of the TRACE Specification for TROV 0.2, tagged trace-0.2-rc1. Frozen."
+    },
+    {
         "id": "trace-main",
         "urlForm": "main",
         "description": "The Specification as it is being developed ahead of the 0.2 release; changes frequently."

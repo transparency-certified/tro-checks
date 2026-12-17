@@ -1,0 +1,24 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/0.2-rc1/custom-term-entry-identified.schema.json",
+    "title": "Custom term entry identified",
+    "description": "A trov:customTerm entry has an @id that identifies the term the entry defines.",
+    "summary": "A `trov:customTerm` entry has an `@id`",
+    "requires": ["core-prefixes-pinned"],
+    "type": "object",
+    "properties": { "@graph": { "$ref": "#/$defs/sweep" } },
+    "$defs": {
+        "sweep": {
+            "properties": {
+                "trov:customTerm": { "allOf": [{ "$ref": "#/$defs/entry" }, { "$ref": "#/$defs/sweep" }] }
+            },
+            "additionalProperties": { "$ref": "#/$defs/sweep" },
+            "items": { "$ref": "#/$defs/sweep" }
+        },
+        "entry": {
+            "required": ["@id"],
+            "errorMessage": { "required": "a trov:customTerm entry has an @id" },
+            "items": { "$ref": "#/$defs/entry" }
+        }
+    }
+}

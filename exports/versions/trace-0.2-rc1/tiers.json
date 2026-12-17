@@ -1,0 +1,155 @@
+[
+    {
+        "id": "SAFE-JSON",
+        "description": "JSON that every supported parser reads the same way",
+        "blocksHigherTiers": true,
+        "expectations": [
+            "utf8-encoded",
+            "json-parses",
+            "unicode-escapes-spell-whole-characters",
+            "duplicate-member-names-absent",
+            "numbers-within-range"
+        ]
+    },
+    {
+        "id": "SAFE-JSON-LD",
+        "description": "JSON-LD that uses only those constructs our supported JSON-LD processors handle consistently, and whose interpretation depends on nothing outside the file",
+        "blocksHigherTiers": true,
+        "expectations": [
+            "context-at-root-only",
+            "remote-contexts-absent",
+            "context-object-array-or-null",
+            "context-containers-absent",
+            "context-vocab-absent",
+            "context-protected-absent",
+            "context-propagate-absent",
+            "context-import-absent",
+            "context-id-coercion-absent",
+            "graph-at-root-only",
+            "graph-object-or-array",
+            "ids-and-types-strings",
+            "id-segments-portable"
+        ]
+    },
+    {
+        "id": "TRACE-PERMISSIBLE-JSON-LD",
+        "description": "JSON-LD that avoids constructs and practices TRACE disallows",
+        "blocksHigherTiers": true,
+        "expectations": [
+            "root-context-and-graph-only",
+            "composite-contexts-absent",
+            "disallowed-node-keywords-absent",
+            "disallowed-context-keywords-absent",
+            "base-web-scheme",
+            "base-simple-url",
+            "prefix-namespaces-terminated",
+            "context-aliases-absent",
+            "context-prefixes-and-base-only",
+            "types-prefixed-or-absolute",
+            "member-name-expands-to-iri",
+            "member-prefix-defined",
+            "value-not-null",
+            "array-value-not-repeated",
+            "node-defined-once",
+            "triples-match-member-values"
+        ]
+    },
+    {
+        "id": "TROV-TERMS-AND-VALUES-VALID",
+        "description": "JSON-LD whose TROV terms are ones TROV defines, under the prefix and version it declares, and whose literal values and references to TROV's own terms are written in the forms TRACE requires",
+        "expectations": [
+            "context-and-nonempty-graph-present",
+            "core-prefixes-pinned",
+            "trov-terms-known",
+            "trov-version-known",
+            "trov-version-matches-prefix",
+            "trov-capabilities-predefined",
+            "trov-performance-attributes-predefined",
+            "trov-tro-attributes-predefined",
+            "custom-terms-not-trov",
+            "custom-term-superclasses-extensible",
+            "trov-signing-mechanisms-predefined",
+            "hash-algorithms-permitted",
+            "hash-values-correct-form",
+            "hash-key-id-only-if-keyed",
+            "mime-types-two-part",
+            "times-iso-8601",
+            "times-zoned",
+            "tro-name-description-text",
+            "creators-person-or-organization",
+            "singleton-property-not-in-array",
+            "multivalued-property-in-array",
+            "path-object-is-string",
+            "public-key-object-is-string",
+            "command-object-is-string",
+            "disclaimer-object-is-string",
+            "limitation-object-is-string"
+        ]
+    },
+    {
+        "id": "TROV-RELATIONSHIPS-VALID",
+        "description": "JSON-LD in which each TROV property links a subject and a value of the classes TROV gives it",
+        "expectations": [
+            "has-operating-procedure-subject-is-trs",
+            "procedure-subject-is-trp",
+            "command-subject-is-trp",
+            "disclaimer-subject-is-trs",
+            "limitation-subject-is-trs",
+            "has-operating-procedure-object-is-operating-procedure",
+            "procedure-object-is-operating-procedure",
+            "artifact-object-is-research-artifact",
+            "performance-attribute-warranted-by-capability",
+            "tro-attribute-warranted-by-capability-or-performance-attribute"
+        ]
+    },
+    {
+        "id": "DEFINES-TRS",
+        "description": "JSON-LD that defines a Trusted Research System, identified by an absolute IRI",
+        "expectations": [
+            "trs-defined",
+            "trs-id-web-url",
+            "capability-ids-absolute"
+        ]
+    },
+    {
+        "id": "STANDALONE-TRO",
+        "description": "A TRO declaration with the structure the TRACE Specification requires, whose references resolve within it",
+        "expectations": [
+            "tro-top-level-in-graph",
+            "trov-element-identified",
+            "trov-element-typed",
+            "tro-assembled-by-trs",
+            "trs-reference-resolves-to-definition",
+            "procedure-reference-resolves-to-definition",
+            "performance-attribute-warrants-absolute",
+            "tro-composition-present",
+            "tro-composition-single",
+            "composition-has-fingerprint",
+            "composition-identifies-artifacts",
+            "artifact-hashes-present",
+            "tro-arrangements-present",
+            "artifact-location-has-path-and-artifact",
+            "performance-conducted-by-trs",
+            "binding-references-arrangement",
+            "performance-attribute-warranted",
+            "tro-attribute-warranted",
+            "custom-term-entry-identified",
+            "custom-term-entry-has-superclass",
+            "created-with-single-tool",
+            "trs-key-present-if-gpg-signed",
+            "tro-signing-mechanism-present"
+        ]
+    },
+    {
+        "id": "LINKABLE-TRO",
+        "description": "A TRO declaration whose element identifiers cannot collide with those in another TRO",
+        "expectations": [
+            "base-declared",
+            "base-has-path",
+            "base-host-lowercase",
+            "base-host-ownable",
+            "node-ids-present",
+            "blank-node-ids-absent"
+        ]
+    }
+]

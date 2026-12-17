@@ -1,0 +1,24 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/0.2-rc1/performance-attribute-warranted.schema.json",
+    "title": "Performance attribute warranted",
+    "description": "A performance attribute, a member of a performance's trov:hasPerformanceAttribute, has trov:warrantedBy.",
+    "summary": "A performance attribute has a `trov:warrantedBy`",
+    "requires": ["core-prefixes-pinned"],
+    "type": "object",
+    "properties": { "@graph": { "$ref": "#/$defs/sweep" } },
+    "$defs": {
+        "sweep": {
+            "properties": {
+                "trov:hasPerformanceAttribute": { "allOf": [{ "$ref": "#/$defs/performance-attribute" }, { "$ref": "#/$defs/sweep" }] }
+            },
+            "additionalProperties": { "$ref": "#/$defs/sweep" },
+            "items": { "$ref": "#/$defs/sweep" }
+        },
+        "performance-attribute": {
+            "required": ["trov:warrantedBy"],
+            "errorMessage": { "required": "a performance attribute names what warrants it, in trov:warrantedBy" },
+            "items": { "$ref": "#/$defs/performance-attribute" }
+        }
+    }
+}

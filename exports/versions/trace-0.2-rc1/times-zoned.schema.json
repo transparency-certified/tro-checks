@@ -1,0 +1,109 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/0.2-rc1/times-zoned.schema.json",
+    "title": "Times zoned",
+    "description": "Every trov:startedAtTime and trov:endedAtTime, and the TRO's schema:dateCreated where it gives a time, has a time zone: Z, or an offset of the form +hh:mm or -hh:mm.",
+    "summary": "Every `trov:startedAtTime` and `trov:endedAtTime`, and the TRO's `schema:dateCreated` if it gives a time, has a time zone",
+    "requires": [
+        "times-iso-8601"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/sweep"
+                },
+                {
+                    "items": {
+                        "$ref": "#/$defs/tro"
+                    }
+                }
+            ]
+        }
+    },
+    "$defs": {
+        "sweep": {
+            "allOf": [
+                {
+                    "if": {
+                        "type": "object"
+                    },
+                    "then": {
+                        "properties": {
+                            "trov:startedAtTime": {
+                                "$ref": "#/$defs/zoned"
+                            },
+                            "trov:endedAtTime": {
+                                "$ref": "#/$defs/zoned"
+                            }
+                        },
+                        "additionalProperties": {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    }
+                },
+                {
+                    "if": {
+                        "type": "array"
+                    },
+                    "then": {
+                        "items": {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    }
+                }
+            ]
+        },
+        "zoned": {
+            "if": {
+                "type": "string"
+            },
+            "then": {
+                "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$",
+                "errorMessage": {
+                    "pattern": "a time has a time zone: Z, or an offset +hh:mm or -hh:mm"
+                }
+            }
+        },
+        "tro": {
+            "if": {
+                "type": "object",
+                "required": [
+                    "@type"
+                ],
+                "properties": {
+                    "@type": {
+                        "anyOf": [
+                            {
+                                "const": "trov:TransparentResearchObject"
+                            },
+                            {
+                                "type": "array",
+                                "contains": {
+                                    "const": "trov:TransparentResearchObject"
+                                }
+                            }
+                        ]
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "schema:dateCreated": {
+                        "$ref": "#/$defs/zoned-if-time"
+                    }
+                }
+            }
+        },
+        "zoned-if-time": {
+            "if": {
+                "type": "string",
+                "pattern": "T"
+            },
+            "then": {
+                "$ref": "#/$defs/zoned"
+            }
+        }
+    }
+}

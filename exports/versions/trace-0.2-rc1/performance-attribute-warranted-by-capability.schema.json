@@ -1,0 +1,68 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://w3id.org/trace/tro/0.2-rc1/performance-attribute-warranted-by-capability.schema.json",
+    "title": "Performance attribute warranted by capability",
+    "description": "The value of a performance attribute's trov:warrantedBy is a reference to a TRS capability.",
+    "summary": "The value of a performance attribute's `trov:warrantedBy` is a reference to a TRS capability",
+    "requires": [
+        "core-prefixes-pinned"
+    ],
+    "type": "object",
+    "properties": {
+        "@graph": {
+            "$ref": "#/$defs/sweep"
+        }
+    },
+    "$defs": {
+        "sweep": {
+            "properties": {
+                "trov:hasPerformanceAttribute": {
+                    "allOf": [
+                        {
+                            "$ref": "#/$defs/attributes"
+                        },
+                        {
+                            "$ref": "#/$defs/sweep"
+                        }
+                    ]
+                }
+            },
+            "additionalProperties": {
+                "$ref": "#/$defs/sweep"
+            },
+            "items": {
+                "$ref": "#/$defs/sweep"
+            }
+        },
+        "attributes": {
+            "properties": {
+                "trov:warrantedBy": {
+                    "$ref": "#/$defs/value"
+                }
+            },
+            "items": {
+                "$ref": "#/$defs/attributes"
+            }
+        },
+        "value": {
+            "type": "object",
+            "required": [
+                "@id"
+            ],
+            "properties": {
+                "@id": {
+                    "type": "string",
+                    "errorMessage": {
+                        "type": "the value of a performance attribute's trov:warrantedBy is a reference to a TRS capability"
+                    }
+                }
+            },
+            "additionalProperties": false,
+            "errorMessage": {
+                "type": "the value of a performance attribute's trov:warrantedBy is a reference to a TRS capability",
+                "required": "the value of a performance attribute's trov:warrantedBy is a reference to a TRS capability",
+                "additionalProperties": "the value of a performance attribute's trov:warrantedBy is a reference to a TRS capability"
+            }
+        }
+    }
+}
