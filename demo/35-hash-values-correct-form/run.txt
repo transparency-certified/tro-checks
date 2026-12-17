@@ -1013,7 +1013,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: hash-values-correct-form
 Detailed expectation: Every trov:hash on the TRO's artifacts and composition fingerprint has a trov:hashValue written as its algorithm writes one: lowercase hexadecimal digits, 64 of them for sha256, sha3-256, blake2s, blake3 and hmac-sha256; 96 for sha384 and sha3-384; 128 for sha512, sha3-512 and blake2b.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |

@@ -539,7 +539,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the 2 Unmet Expectations
 ### Unmet expectation: array-value-not-repeated
 Detailed expectation: No array contains the same value twice.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -549,7 +549,7 @@ Expectation unmet in 1 place:
 | **Where** | `/@graph/0/trov:hasAttribute/1` |
 ### Unmet expectation: node-defined-once
 Detailed expectation: A node with an @id is defined in one place and referred to elsewhere by its @id alone.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 2 places:
 |  |  |
 | --- | --- |

@@ -1261,7 +1261,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: trov-terms-known
 Detailed expectation: Where a property name or a string value uses the trov: prefix, it is a term TROV defines.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |

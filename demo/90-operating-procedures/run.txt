@@ -570,7 +570,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: procedure-reference-resolves-to-definition
 Detailed expectation: The @id in a TRP's trov:procedure is the @id of an operating procedure the TRS declares in trov:hasOperatingProcedure.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -868,7 +868,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the 2 Unmet Expectations
 ### Unmet expectation: singleton-property-not-in-array
 Detailed expectation: A property that can hold only one value is written as that value, never as an array.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -878,7 +878,7 @@ Expectation unmet in 1 place:
 | **Where** | `/@graph/0/trov:hasPerformance/0/trov:command` |
 ### Unmet expectation: command-object-is-string
 Detailed expectation: The value of a trov:command is a string.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -1164,7 +1164,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the 2 Unmet Expectations
 ### Unmet expectation: multivalued-property-in-array
 Detailed expectation: A property that can hold several values is written as an array, even when it holds one.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -1174,7 +1174,7 @@ Expectation unmet in 1 place:
 | **Where** | `/@graph/0/trov:wasAssembledBy/trov:hasOperatingProcedure` |
 ### Unmet expectation: has-operating-procedure-object-is-operating-procedure
 Detailed expectation: The value of a trov:hasOperatingProcedure is an array of trov:OperatingProcedure.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -1466,7 +1466,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the 2 Unmet Expectations
 ### Unmet expectation: has-operating-procedure-object-is-operating-procedure
 Detailed expectation: The value of a trov:hasOperatingProcedure is an array of trov:OperatingProcedure.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -1476,7 +1476,7 @@ Expectation unmet in 1 place:
 | **Where** | `/@graph/0/trov:wasAssembledBy/trov:hasOperatingProcedure/1` |
 ### Unmet expectation: trov-element-typed
 Detailed expectation: A TROV element has an @type that references its TROV class.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -1775,7 +1775,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: has-operating-procedure-subject-is-trs
 Detailed expectation: Only the TRS has a trov:hasOperatingProcedure.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -2071,7 +2071,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: procedure-subject-is-trp
 Detailed expectation: Only a TRP has a trov:procedure.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -2365,7 +2365,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: command-subject-is-trp
 Detailed expectation: Only a TRP has a trov:command.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -2656,7 +2656,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: procedure-object-is-operating-procedure
 Detailed expectation: The value of a trov:procedure is a reference to a trov:OperatingProcedure, { "@id": … }.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -2949,7 +2949,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: command-object-is-string
 Detailed expectation: The value of a trov:command is a string.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -3243,7 +3243,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: has-operating-procedure-object-is-operating-procedure
 Detailed expectation: The value of a trov:hasOperatingProcedure is an array of trov:OperatingProcedure.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |

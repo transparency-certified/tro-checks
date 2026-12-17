@@ -603,7 +603,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: trov-signing-mechanisms-predefined
 Detailed expectation: Every value of trov:signingMechanism identifies its mechanism by reference, {"@id": …}, and that mechanism is one TROV predefines: trov:X509CMSSigning or trov:GPGSigning.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |

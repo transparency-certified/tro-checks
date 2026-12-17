@@ -404,7 +404,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: tro-arrangements-present
 Detailed expectation: The TRO has a trov:hasArrangement, an array that contains at least one artifact arrangement.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -607,7 +607,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: tro-arrangements-present
 Detailed expectation: The TRO has a trov:hasArrangement, an array that contains at least one artifact arrangement.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |

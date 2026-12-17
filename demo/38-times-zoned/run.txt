@@ -846,7 +846,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: times-zoned
 Detailed expectation: Every trov:startedAtTime and trov:endedAtTime, and the TRO's schema:dateCreated where it gives a time, has a time zone: Z, or an offset of the form +hh:mm or -hh:mm.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -1067,7 +1067,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: times-zoned
 Detailed expectation: Every trov:startedAtTime and trov:endedAtTime, and the TRO's schema:dateCreated where it gives a time, has a time zone: Z, or an offset of the form +hh:mm or -hh:mm.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |

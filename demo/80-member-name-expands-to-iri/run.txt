@@ -534,7 +534,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the 2 Unmet Expectations
 ### Unmet expectation: member-name-expands-to-iri
 Detailed expectation: A member name outside the @context is a JSON-LD keyword or expands to an absolute IRI.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 2 places:
 |  |  |
 | --- | --- |
@@ -547,7 +547,7 @@ Expectation unmet in 2 places:
 | **Where** | `/@graph/0/author` |
 ### Unmet expectation: triples-match-member-values
 Detailed expectation: No member value is lost or merged when the TRO is read as RDF.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -822,7 +822,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the 3 Unmet Expectations
 ### Unmet expectation: context-prefixes-and-base-only
 Detailed expectation: Every member of the @context other than @base maps a prefix to a namespace IRI, written as a string.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -832,7 +832,7 @@ Expectation unmet in 1 place:
 | **Where** | `/@context/author` |
 ### Unmet expectation: member-name-expands-to-iri
 Detailed expectation: A member name outside the @context is a JSON-LD keyword or expands to an absolute IRI.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -841,7 +841,7 @@ Expectation unmet in 1 place:
 | **Where** | `/@graph/0/author` |
 ### Unmet expectation: triples-match-member-values
 Detailed expectation: No member value is lost or merged when the TRO is read as RDF.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |

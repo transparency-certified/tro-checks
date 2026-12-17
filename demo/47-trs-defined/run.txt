@@ -1022,7 +1022,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: node-defined-once
 Detailed expectation: A node with an @id is defined in one place and referred to elsewhere by its @id alone.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 6 places:
 |  |  |
 | --- | --- |
@@ -1336,7 +1336,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: node-defined-once
 Detailed expectation: A node with an @id is defined in one place and referred to elsewhere by its @id alone.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 2 places:
 |  |  |
 | --- | --- |
@@ -1542,7 +1542,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: trs-defined
 Detailed expectation: The document defines one TRS, a node typed trov:TrustedResearchSystem with an @id, either at the top of the @graph or as the object of trov:wasAssembledBy.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 2 places:
 |  |  |
 | --- | --- |
@@ -1741,7 +1741,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: trs-defined
 Detailed expectation: The document defines one TRS, a node typed trov:TrustedResearchSystem with an @id, either at the top of the @graph or as the object of trov:wasAssembledBy.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |

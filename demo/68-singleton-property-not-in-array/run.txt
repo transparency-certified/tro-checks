@@ -534,7 +534,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the 2 Unmet Expectations
 ### Unmet expectation: singleton-property-not-in-array
 Detailed expectation: A property that can hold only one value is written as that value, never as an array.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -544,7 +544,7 @@ Expectation unmet in 1 place:
 | **Where** | `/@graph/0/trov:hasArrangement/0/trov:hasArtifactLocation/0/trov:path` |
 ### Unmet expectation: path-object-is-string
 Detailed expectation: The value of a trov:path is a string.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -820,7 +820,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: singleton-property-not-in-array
 Detailed expectation: A property that can hold only one value is written as that value, never as an array.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |

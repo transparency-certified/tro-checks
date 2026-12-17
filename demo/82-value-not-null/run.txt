@@ -534,7 +534,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the 2 Unmet Expectations
 ### Unmet expectation: value-not-null
 Detailed expectation: No member outside the @context has the value null.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -544,7 +544,7 @@ Expectation unmet in 1 place:
 | **Where** | `/@graph/0/schema:name` |
 ### Unmet expectation: triples-match-member-values
 Detailed expectation: No member value is lost or merged when the TRO is read as RDF.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |

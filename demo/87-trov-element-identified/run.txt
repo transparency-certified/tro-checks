@@ -532,7 +532,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: trov-element-identified
 Detailed expectation: A TROV element has an @id.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -804,7 +804,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the 2 Unmet Expectations
 ### Unmet expectation: trov-element-identified
 Detailed expectation: A TROV element has an @id.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -814,7 +814,7 @@ Expectation unmet in 1 place:
 | **Where** | `/@graph/0/trov:hasArrangement/0/trov:hasArtifactLocation/0` |
 ### Unmet expectation: trov-element-typed
 Detailed expectation: A TROV element has an @type that references its TROV class.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -1087,7 +1087,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: trov-element-identified
 Detailed expectation: A TROV element has an @id.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |

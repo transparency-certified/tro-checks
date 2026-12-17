@@ -529,7 +529,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: performance-conducted-by-trs
 Detailed expectation: A performance, a member of the TRO's trov:hasPerformance, has trov:wasConductedBy.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |

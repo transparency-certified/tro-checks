@@ -533,7 +533,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: path-object-is-string
 Detailed expectation: The value of a trov:path is a string.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -805,7 +805,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: artifact-object-is-research-artifact
 Detailed expectation: The value of a trov:artifact is a reference to a trov:ResearchArtifact.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -1077,7 +1077,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: performance-attribute-warranted-by-capability
 Detailed expectation: The value of a performance attribute's trov:warrantedBy is a reference to a TRS capability.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -1614,7 +1614,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: tro-attribute-warranted-by-capability-or-performance-attribute
 Detailed expectation: The value of a TRO attribute's trov:warrantedBy is a reference to a TRS capability or a performance attribute, or an array of such references.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
@@ -1889,7 +1889,7 @@ The sections below give the status of each tier, then the status of each expecta
 ## Diagnostics for the Unmet Expectation
 ### Unmet expectation: public-key-object-is-string
 Detailed expectation: The value of a trov:publicKey is a string.
-Defined in version: `trace-main`
+Defined in version: `trace-0.2-rc1`
 Expectation unmet in 1 place:
 |  |  |
 | --- | --- |
