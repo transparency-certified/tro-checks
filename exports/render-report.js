@@ -959,8 +959,6 @@ function renderSummaryAsMarkdown(writtenReports) {
         } else {
             summaryLines.push('', `## ${codeSpan(name ?? candidateFileName)}`)
         }
-        summaryLines.push('', `Created with: ${candidateReports[0].candidate.createdWith
-            ? codeSpan(candidateReports[0].candidate.createdWith) : 'not stated'}`)
         if (description) summaryLines.push('', writable(description))
         summaryLines.push('', expectationSentence(candidateReports.map((report) => (
             { tier: report.candidate.targetTier, version: report.candidate.targetVersion }))))
