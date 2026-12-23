@@ -147,3 +147,4 @@ versions/trace-0.2-rc1/trs-reference-resolves-to-definition.parse.json versions/
 versions/trace-0.2-rc1/value-not-null.schema.json versions/trace-0.2-rc1/value-not-null.schema.json versions/trace-0.2-rc1/value-not-null.schema.json
 versions/trace-0.2-rc1/core-prefixes-pinned.schema.json versions/trace-0.2-rc1/core-prefixes-pinned.schema.json versions/trace-0.2-rc1/core-prefixes-pinned.schema.json
 versions/trace-0.2-rc1/trov-version-known.schema.json versions/trace-0.2-rc1/trov-version-known.schema.json versions/trace-0.2-rc1/trov-version-known.schema.json
+versions/trace-main/trov-terms-known.schema.json versions/trace-main/trov-terms-known.schema.json versions/trace-main/trov-terms-known.schema.json
