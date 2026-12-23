@@ -18,7 +18,6 @@ const checkTro = require('./check-tro.js')
 /** @typedef {import('./render-report.js').Band} Band */
 /** @typedef {import('./types.js').Version} Version */
 /** @typedef {import('./types.js').Tier} Tier */
-/** @typedef {import('./types.js').Expectation} Expectation */
 /** @typedef {ReturnType<checkTro.resolveVersion>} Resolution */
 
 const TIER_SUMMARY = 'tier-summary'
@@ -34,24 +33,18 @@ function markersOf(region) {
 }
 
 /**
- * @param {string}       name
+ * @param {string}       name         an expectation of the latest version
  * @param {Resolution[]} resolutions  every version's, in order
- * @returns {string}  the versions the expectation is listed under and those that redefine it, in the
- *   README's own Markdown: `all` where every version lists it with one implementation
+ * @returns {string}  the first version that checks the expectation, in the README's own Markdown;
+ *   where that is the latest, which is the current draft, it says so
+ * @throws {Error} if no version checks it.
  */
 function versionsColumnOf(name, resolutions) {
-    /** @type {string[]} */ const notes = []
-    /** @type {Expectation|undefined} */ let previous
-    resolutions.forEach((resolution, index) => {
-        const expectation = resolution.expectations.find((each) => each.name === name)
-        if (expectation && !previous && index > 0) notes.push(`from \`${resolution.version.id}\``)
-        if (!expectation && previous) notes.push(`retired in \`${resolution.version.id}\``)
-        if (expectation && previous && expectation.definitionPath !== previous.definitionPath) {
-            notes.push(`redefined in \`${resolution.version.id}\``)
-        }
-        previous = expectation
-    })
-    return notes.length > 0 ? notes.join(', ') : 'all'
+    const first = resolutions.find((resolution) => resolution.expectations.some((each) => each.name === name))
+    if (!first) throw new Error(`no version checks ${name}`)
+    const latest = resolutions[resolutions.length - 1]
+    if (first === latest) return `in the current draft (\`${latest.version.id}\`)`
+    return `from \`${first.version.id}\``
 }
 
 /**
