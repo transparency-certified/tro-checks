@@ -9,7 +9,7 @@ report_on() {
     cat "$1"
     echo
     local tier=USES-TROV-CORRECTLY
-    [ "$version" = trace-main ] && tier=TROV-TERMS-AND-VALUES-VALID
+    [ "$version" != trace-2026-04-19 ] && tier=TROV-TERMS-AND-VALUES-VALID
     check-tro --target-tier "$tier" --target-version "$version" --compact --candidate "$1" --report "tmp/${1%.jsonld}__to__tier-4__of__${version}.md"
     echo
     cat "tmp/${1%.jsonld}__to__tier-4__of__${version}.md"
@@ -52,5 +52,11 @@ show "expectation unmet at version trace-2026-04-19: trov:hashKeyId on a keyed h
 
 show "expectation met at version trace-main: trov:hashKeyId is defined by TROV" \
     report_on instance-hash-key-id__trace-main.jsonld trace-main
+
+show "expectation met at version trace-0.2-rc1: the TRS's trov:hasPolicy and trov:TRSPolicy are terms that version admits" \
+    report_on instance-trs-policy.jsonld trace-0.2-rc1
+
+show "expectation unmet at version trace-main: trov:hasPolicy and trov:TRSPolicy are not defined by TROV" \
+    report_on instance-trs-policy.jsonld trace-main
 
 exit 0
